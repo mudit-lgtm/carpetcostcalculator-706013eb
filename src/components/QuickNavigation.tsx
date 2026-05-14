@@ -1,11 +1,12 @@
 import { Calculator, ArrowUpDown, Grid3X3, Store, Building2 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const navItems = [
-  { id: 'calculator', label: 'Cost Calculator', icon: Calculator, highlight: true },
-  { id: 'stair-carpet-calculator', label: 'Stair Calculator', icon: ArrowUpDown },
-  { id: 'multi-room', label: 'Multi-Room', icon: Grid3X3 },
-  { id: 'comparison-tool', label: 'Price Comparison', icon: Store },
-  { id: 'retailers', label: 'Retailers', icon: Building2 },
+  { to: '/calculator/', label: 'Cost Calculator', icon: Calculator, highlight: true },
+  { to: '/stairs/', label: 'Stair Calculator', icon: ArrowUpDown },
+  { to: '/multi-room/', label: 'Multi-Room', icon: Grid3X3 },
+  { to: '/lowes-vs-home-depot/', label: 'Price Comparison', icon: Store },
+  { to: '/retailers/', label: 'Retailers', icon: Building2 },
 ];
 
 export const QuickNavigation = () => {
@@ -16,9 +17,9 @@ export const QuickNavigation = () => {
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
+              <Link
+                key={item.to}
+                to={item.to}
                 className={`
                   inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium
                   transition-all duration-200 hover:scale-105
@@ -31,22 +32,22 @@ export const QuickNavigation = () => {
                 <Icon className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{item.label}</span>
                 <span className="sm:hidden">{item.label.split(' ')[0]}</span>
-              </a>
+              </Link>
             );
           })}
         </div>
         
         <div className="flex flex-wrap justify-center gap-1 mt-3 text-xs text-muted-foreground">
           <span>Popular:</span>
-          <a href="#calculator" className="text-primary hover:underline">10×12 Room</a>
+          <Link to="/10x12-room/" className="text-primary hover:underline">10×12 Room</Link>
           <span>•</span>
-          <a href="#calculator" className="text-primary hover:underline">12×12 Room</a>
+          <Link to="/12x12-room/" className="text-primary hover:underline">12×12 Room</Link>
           <span>•</span>
-          <a href="#calculator" className="text-primary hover:underline">20×20 Room</a>
+          <Link to="/20x20-room/" className="text-primary hover:underline">20×20 Room</Link>
           <span>•</span>
-          <a href="#stair-carpet-calculator" className="text-primary hover:underline">13 Stairs</a>
+          <Link to="/stairs/" className="text-primary hover:underline">13 Stairs</Link>
           <span>•</span>
-          <a href="#comparison-tool" className="text-primary hover:underline">Lowe's Prices</a>
+          <Link to="/lowes-carpet-installation/" className="text-primary hover:underline">Lowe's Prices</Link>
         </div>
       </div>
     </nav>
