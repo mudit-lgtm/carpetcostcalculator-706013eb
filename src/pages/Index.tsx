@@ -1,5 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { SEO } from "@/components/SEO";
+import { getRoute } from "@/lib/routes";
 import { QuickNavigation } from "@/components/QuickNavigation";
 import { FlagshipCalculator } from "@/components/FlagshipCalculator";
 import { AdBanner } from "@/components/AdBanner";
@@ -14,8 +16,10 @@ import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 
 const Index = () => {
+  const route = getRoute("/");
   return (
     <div className="min-h-screen bg-background">
+      <SEO route={route} />
       <Header />
       
       <main>
