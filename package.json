@@ -9,6 +9,8 @@
     "prebuild": "tsx scripts/generate-sitemap.ts",
     "build": "vite build && tsx scripts/prerender.ts",
     "build:dev": "vite build --mode development && tsx scripts/prerender.ts",
+    "seo:review": "tsx scripts/seo-review.ts",
+    "predeploy": "npm run build && npm run seo:review",
     "lint": "eslint .",
     "preview": "vite preview"
   },
