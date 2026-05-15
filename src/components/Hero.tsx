@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Calculator, TrendingUp, Sparkles, Users, Timer, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   const scrollToCalculator = () => {
@@ -24,9 +25,11 @@ export const Hero = () => {
           
           <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Enter your room size and stairs — get an instant <strong>carpet + padding + installation cost estimate</strong> for US homes.
-            Calculate <a href="#calculator" className="text-primary hover:underline">10×12, 12×12, 20×20 rooms</a>,{' '}
-            <a href="#stair-carpet-calculator" className="text-primary hover:underline">stair carpet costs</a>, and{' '}
-            compare <a href="#comparison-tool" className="text-primary hover:underline">Lowe's &amp; Home Depot prices</a>.
+            Calculate <Link to="/10x12-room/" className="text-primary hover:underline">10×12</Link>,{' '}
+            <Link to="/12x12-room/" className="text-primary hover:underline">12×12</Link>,{' '}
+            <Link to="/20x20-room/" className="text-primary hover:underline">20×20</Link> rooms,{' '}
+            <Link to="/stairs/" className="text-primary hover:underline">stair carpet costs</Link>, and{' '}
+            compare <Link to="/lowes-vs-home-depot/" className="text-primary hover:underline">Lowe's &amp; Home Depot prices</Link>.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -46,11 +49,11 @@ export const Hero = () => {
           </div>
 
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <a href="#calculator" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">10×12 Room</a>
-            <a href="#calculator" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">12×12 Room</a>
-            <a href="#calculator" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">20×20 Room</a>
-            <a href="#stair-carpet-calculator" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">13 Stairs</a>
-            <a href="#calculator" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">Whole House</a>
+            <Link to="/10x12-room/" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">10×12 Room</Link>
+            <Link to="/12x12-room/" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">12×12 Room</Link>
+            <Link to="/20x20-room/" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">20×20 Room</Link>
+            <Link to="/stairs/" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">13 Stairs</Link>
+            <Link to="/whole-house/" className="text-xs px-3 py-1 bg-secondary/50 hover:bg-primary/10 rounded-full transition-smooth">Whole House</Link>
           </div>
 
           <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-border/50">
