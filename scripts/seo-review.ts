@@ -34,7 +34,7 @@ function check(routePath: string) {
     issues.push({ route: routePath, level: "error", msg: `title mismatch (got "${titleMatch?.[1] ?? "none"}")` });
   } else ok(routePath, `title (${titleMatch[1].length} chars)`);
 
-  const desc = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
+  const desc = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
   if (!desc || desc[1] !== route.description) {
     issues.push({ route: routePath, level: "error", msg: "description missing/wrong" });
   } else ok(routePath, `description (${desc[1].length} chars)`);
