@@ -1,124 +1,191 @@
-## SEO + Discoverability Overhaul Plan
+# Full SEO + UX overhaul plan
 
-### Top SC keywords (last 28 days, from your upload)
+Based on your GSC export (top winners: "carpet installation near me", "how much to carpet a 20x20 room", "3 rooms of carpet for $399", "lowes carpet install", "how much to carpet 13 stairs", "carpet replacement cost calculator"; biggest zero-click impressions: "carpet calculator" 709, "carpet installation cost calculator" 682, "carpet cost calculator" 606, "home depot carpet installation cost per square foot 2026" 592, "12x12 room" 505, "stair carpet calculator" 84). The plan is built around capturing those keywords properly.
 
-"carpet installation near me" (163 imp, pos 2.16), "carpet sales near me" (93, 2.11), "3 rooms of carpet for $399" (110, 10.9), "lowes carpet install" (34, 2.09), "how much to carpet a 20x20 room" (215, 4.05), "how much to carpet 13 stairs" (98, 6.0), "lowe's carpet installation cost", "home depot carpet cost calculator", "how much to carpet a 10x12 room", "carpet cost per square foot", "labor cost to install carpet per square foot", "$99 carpet installation", "cheap carpet installation near me". These shape new pages and metadata.
+## 1. One calculator per page (kill duplication)
 
-Also: 6 "Pages" in GSC are all `#calculator`, `#stair-carpet-calculator`, `#comparison-tool`, `#retailers`, `#faq` — Google treats hashes as the same URL, so they get 0 clicks. We'll convert those to real routes with proper redirects.
+Refactor `src/pages/Index.tsx` so the homepage shows ONLY the unified `FlagshipCalculator` (room mode) plus hero, trust signals, and a "Pick your calculator" grid linking to the dedicated tools. Remove from the homepage: `StairCalculatorSection`, `MultiRoomCalculator`, `CarpetTileCalculator`, `CarpetMaintenanceCalculator`, `CarpetComparisonTool`, `RetailerComparison`, `FloorComparisonTool`, `CarpetTypeGuide`, `StepByStepGuide`, `BrandSpecificNotes`, `ConversionTables`, `CostRangesTable`, `QuickCostReference`. Each of those moves to exactly one dedicated page (the page where it ranks).
 
----
+Mapping (component → owning page):
 
-### 1 — Pre-rendering for Vercel (real HTML for Google/ChatGPT/Perplexity)
+- Stair calculator → `/stair-carpet-calculator/`
+- Multi-room calculator → `/multi-room-carpet-calculator/`
+- Carpet tile calculator → `/carpet-tile-calculator/`
+- Maintenance calculator → `/carpet-maintenance-cost-calculator/`
+- Comparison tool (Lowe's vs HD) → `/lowes-vs-home-depot-carpet-installation/`
+- Retailer comparison → `/best-carpet-retailers/`
+- Floor comparison → `/carpet-vs-hardwood-vs-vinyl-cost/`
 
-- Add `vite-plugin-prerender-spa` (or `vite-plugin-ssg` style: `vite-plugin-prerender`) so each route ships as static HTML at build time. Output: `dist/index.html`, `dist/calculator/index.html`, `dist/13-stairs/index.html`, etc.
-- Wrap app in `react-helmet-async` so each page emits its own `<title>`, description, canonical, Open Graph, Twitter, and route-scoped JSON-LD into the static HTML.
+## 2. Keyword-rich slugs + safe redirects (no loops, no 404s)
 
-### 2 — vercel.json (rewrites, redirects, headers)
+New slugs (chosen from GSC queries with real impressions):
 
-Create `vercel.json`:
+```text
+old slug                          → new slug
+/calculator/                      → /carpet-installation-cost-calculator/
+/stairs/                          → /stair-carpet-calculator/
+/10x12-room/                      → /how-much-to-carpet-a-10x12-room/
+/12x12-room/                      → /how-much-to-carpet-a-12x12-room/
+/15x15-room/                      → /how-much-to-carpet-a-15x15-room/
+/20x20-room/                      → /how-much-to-carpet-a-20x20-room/
+/lowes-vs-home-depot/             → /lowes-vs-home-depot-carpet-installation/
+/lowes-carpet-installation/       → /lowes-carpet-installation-cost-calculator/
+/installation-cost-per-sq-ft/     → /carpet-installation-cost-per-square-foot-2026/
+/cheap-carpet-installation/       → /99-dollar-carpet-installation-near-me/
+/3-rooms-carpet-399/              → /3-rooms-of-carpet-for-399-deals/
+/replace-carpet-cost/             → /carpet-replacement-cost-calculator/
+/whole-house/                     → /cost-to-carpet-a-whole-house/
+/multi-room/                      → /multi-room-carpet-calculator/
+/retailers/                       → /best-carpet-retailers-compared/
+/faq/                             → /carpet-installation-faq/
+```
 
-- 301 redirects from old hash URLs to new clean routes:
-  - `/#calculator` → `/calculator/`
-  - `/#stair-carpet-calculator` → `/stairs/`
-  - `/#multi-room` → `/multi-room/`
-  - `/#comparison-tool` → `/lowes-vs-home-depot/`
-  - `/#retailers` → `/retailers/`
-  - `/#faq` → `/faq/`
-  *(Note: hash fragments aren't sent to the server, so we'll also add JS in `App.tsx` to detect `location.hash` on load and `router.navigate` to the new path. This makes existing Google-indexed hash links work.)*
-- SPA fallback rewrite (`/(.*)` → `/index.html`) only for routes without a prerendered file.
-- Cache headers: `Cache-Control: public, max-age=0, must-revalidate` for HTML, `immutable, max-age=31536000` for `/assets/*`.
-- Security headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
+New pages added (high-impression keywords with zero clicks today):
 
-### 3 — New route pages (targeting top GSC + opportunity keywords)
+- `/home-depot-carpet-installation-cost-calculator/` (covers HD calculator + cost queries)
+- `/carpet-cost-per-square-foot/` 
+- `/carpet-vs-hardwood-vs-vinyl-cost/`
+- `/carpet-tile-calculator/`
+- `/carpet-maintenance-cost-calculator/`
+- `/carpet-installation-near-me/` (geo hub linking to state pages)
 
-Each is a real `/path/` route with prerendered HTML, unique H1, schema, and a deep-link to the matching tool:
+Redirect strategy (loop-safe, single hop):
 
+- `vercel.json` gets a `redirects` array with `permanent: true` mapping each OLD path → NEW path. Vercel processes these BEFORE rewrites, so React never sees the old URL → no client-side loop possible.
+- The `HashMigrator` in `App.tsx` is updated to map old `#hash` → NEW slug (single hop) and is guarded by `if (location.hash && !location.pathname.startsWith(target))` to prevent re-firing.
+- Old routes are REMOVED from `App.tsx` so they can't be matched after the 308 redirect resolves.
+- `scripts/prerender.ts` writes static HTML at the new slug only; the build verifies no two routes share the same target.
 
-| Route                           | Target keyword (impressions / position)                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `/calculator/`                  | hub for "carpet cost calculator"                                                                  |
-| `/stairs/`                      | "how much to carpet 13 stairs" (98 imp), "how much to carpet stairs" (72)                         |
-| `/10x12-room/`                  | "how much does it cost to carpet a 10x12 room" (93)                                               |
-| `/12x12-room/`                  | "how much to carpet a 12x12 room"                                                                 |
-| `/15x15-room/`                  | "how much to carpet a 15x15 room"                                                                 |
-| `/20x20-room/`                  | "how much to carpet a 20x20 room" (215 imp)                                                       |
-| `/lowes-vs-home-depot/`         | "lowe's carpet installation cost" (52), "carpet calculator home depot" (40)                       |
-| `/lowes-carpet-installation/`   | "lowes carpet install" (34, pos 2 — easy CTR win)                                                 |
-| `/installation-cost-per-sq-ft/` | "carpet installation cost per square foot", "labor cost to install carpet per square foot"        |
-| `/cheap-carpet-installation/`   | "$99 carpet installation" (11), "cheap carpet installation near me" (9), "affordable carpet" (14) |
-| `/3-rooms-carpet-399/`          | "3 rooms of carpet for $399" (110 imp)                                                            |
-| `/replace-carpet-cost/`         | "carpet replacement cost calculator" (13), "how to replace carpet" (10)                           |
-| `/whole-house/`                 | "1500 sq ft", "2000 sq ft" cost queries                                                           |
-| `/faq/`                         | move existing FAQ to its own page                                                                 |
+## 3. Hash URL preservation (already-indexed pages)
 
+Current indexed hashes (`/#calculator`, `/#stair-carpet-calculator`, `/#comparison-tool`, `/#retailers`, `/#faq`, `/#multi-room`) get explicit JS redirects in `HashMigrator` to the new keyword slugs above. Plus a `<noscript>` fallback `<meta http-equiv="refresh">` injected by the prerender for the homepage so non-JS crawlers (LinkedIn/Slack) follow the hash too.
 
-Each page = ~600-1000 words of unique content + the relevant calculator embedded + internal links + FAQ schema. AdSense + Adsterra slots reused (ad density unchanged so AdSense approval safe). with adding all pages in proper navigation
+## 4. Per-page unique SEO/AEO/GEO content + schema
 
-### 4 — Per-page metadata (react-helmet-async)
+`src/lib/routes.ts` becomes the data source. For EACH route I add:
 
-- Unique `<title>` (≤60 chars) and `<meta description>` (≤160) per route.
-- Per-route `og:title`, `og:description`, `og:url`, `og:image`, `twitter:card` so LinkedIn/Slack/WhatsApp/X show unique previews.
-- Per-route canonical (and remove the hard-coded canonical from `index.html`).
-- Per-route JSON-LD: `Article` + `BreadcrumbList` + `FAQPage` (route-specific).
-- Keep sitewide Organization/WebApplication schema in `index.html`.
+- Unique `title` (≤60 chars, primary keyword first)
+- Unique `description` (≤160 chars, secondary keyword + USD price range + "2026")
+- `h1` matching the head query (e.g., "How Much Does It Cost to Carpet a 12x12 Room in 2026?")
+- `geo`: `{ country: "US", priceCurrency: "USD", areaServed: ["United States"] }` injected into schema
+- `aeo` block: 4-6 first-person/voice-style Q&As specific to the keyword (e.g., for /20x20: "How much does a 20x20 carpeted room cost?"). NOT the generic FAQ.
+- Per-page `Article` + `BreadcrumbList` + `FAQPage` + (where relevant) `HowTo`, `Product` (for retailer pages), `Service` (for "near me" page) JSON-LD
+- `keywords` (used for internal-link relevance ranking, not meta keywords)
+- `relatedSlugs[]` — the 5-7 most contextually relevant other pages (used by the contextual interlink component)
 
-### 5 — Sitemap + robots
+`SeoPageShell.tsx` is split:
 
-- Replace static `public/sitemap.xml` with `scripts/generate-sitemap.ts` (predev/prebuild hook) listing every real route with proper `<lastmod>`/`<priority>`. Domain: `https://carpetcostcalculator.vercel.app`.
-- Update `robots.txt` to point at the new sitemap.
+- Generic chrome stays
+- The body becomes `<PageContent route={route} />` that pulls a per-route MDX-like content module from `src/content/<slug>.tsx`. Each module has: intro paragraph, the owning calculator component, a 2026 price-table specific to the keyword, geo notes (US national + 5 highest-impression states), AEO Q&A block, and a "Related calculators" interlink grid (NOT the generic FAQ).
 
-### 6 — Optimize existing homepage
+## 5. Professional in-content interlinking (not in footer)
 
-- Tighten H1 to include top intent: "Carpet Installation Cost Calculator — Free 2026 Estimator (US)".
-- Add internal-link grid above the fold linking to the new room/stair pages (helps both users and crawl depth).
-- Add semantic `<article>`/`<section>` wrappers and ensure single H1, correct H2/H3 hierarchy.
-- Audit and fix `alt` text on every `<img>`.
+New component `src/components/RelatedCalculators.tsx`:
 
-### 7 — Remove Lovable branding (keep platform required bits)
+- Icon-box grid (3-col desktop, 2-col tablet, 1-col mobile)
+- Each card: lucide icon + title + 1-line benefit + "Use calculator →"
+- Pulls from `route.relatedSlugs` so links are contextual, not generic
+- Rendered mid-content (after the calculator, before FAQ) on every SEO page
 
-- Rewrite `README.md` to a project-specific readme.
-- Remove the "Edit with Lovable" badge via `set_badge_visibility(true)` (requires Pro).
-- **Keep** `lovable-tagger` in devDependencies — it's dev-only, doesn't ship to production, and removing it breaks the editor.
-- **Keep** AdSense + Adsterra + Search Console verification file (`googlec82d6afc7dc0824a.html`) + `ads.txt` exactly as they are.
+New component `src/components/InfoBoxLink.tsx` for inline contextual links inside prose paragraphs — used in the per-page content modules so paragraphs naturally link "see our [stair carpet calculator](…)" style.
 
-### 8 — Vercel deployment fix
+Footer is stripped to: legal links, contact, social, single "Sitemap" link to a clean `/sitemap/` HTML page that lists all 20+ pages grouped by category. No more dumped link wall in the footer.
 
-- Add `vercel.json` with `framework: "vite"`, `outputDirectory: "dist"`, `buildCommand: "npm run build"`. (Most common Vercel build failure on Vite + Lovable repos is missing build/output config or the prerender plugin failing — we'll verify a clean `npm run build` locally before publishing.)
-- Add `.npmrc` with `legacy-peer-deps=true` to avoid peer-dep install failures on Vercel.
+## 6. Header/footer redesign (mobile-first, professional)
 
-### 9 — Pre-publish review
+Header — calculator pages only:
 
-- Run the SEO Review (covers metadata, headings, alt text, canonical, OG, robots, sitemap) and fix every actionable finding before publishing.
+```
+Logo | Calculators ▾ | Compare ▾ | Guides | Sign in (placeholder)
+```
 
----
+- "Calculators" mega-menu: Room, Stairs, Multi-Room, Whole House, Tile, Maintenance, Replacement
+- "Compare" dropdown: Lowe's vs HD, Retailers, Carpet vs Hardwood
+- Mobile: full-screen sheet drawer (shadcn `Sheet`), 44px touch targets, accordion sections, sticky "Open Calculator" CTA at bottom
 
-### Technical / file-level changes
+Footer — all pages, organized:
 
+- Column 1: Calculators (7 links)
+- Column 2: Compare & Guides (5 links)
+- Column 3: 2026 Prices by Room (5 links)
+- Column 4: Company (About, Contact, Privacy, Terms, Sitemap)
+- Bottom bar: copyright, ads disclosure
 
-| File                          | Change                                                                                                                                                                                              |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json`                | add `react-helmet-async`, `vite-plugin-prerender` (or equivalent)                                                                                                                                   |
-| `vite.config.ts`              | wire prerender plugin with route list                                                                                                                                                               |
-| `src/main.tsx`                | wrap `<App>` in `<HelmetProvider>`                                                                                                                                                                  |
-| `src/App.tsx`                 | add new routes; add hash→path migration effect                                                                                                                                                      |
-| `src/pages/*.tsx`             | new page components (Stairs, Room10x12, Room12x12, Room15x15, Room20x20, LowesVsHomeDepot, LowesInstallation, CostPerSqFt, CheapInstall, ThreeRooms399, ReplaceCarpet, WholeHouse, FAQ, Calculator) |
-| `src/components/SEO.tsx`      | shared Helmet wrapper (title, desc, canonical, OG, JSON-LD)                                                                                                                                         |
-| `index.html`                  | remove route-specific meta/canonical (kept only sitewide), keep AdSense/Adsterra/GSC tags untouched                                                                                                 |
-| `vercel.json`                 | NEW — redirects, rewrites, headers, build config                                                                                                                                                    |
-| `.npmrc`                      | NEW — `legacy-peer-deps=true`                                                                                                                                                                       |
-| `scripts/generate-sitemap.ts` | NEW — generates sitemap from route list                                                                                                                                                             |
-| `public/sitemap.xml`          | regenerated by script                                                                                                                                                                               |
-| `public/robots.txt`           | minor update (sitemap line)                                                                                                                                                                         |
-| `README.md`                   | rewrite, remove Lovable references                                                                                                                                                                  |
+## 7. AdSense approval pages (required policy pages)
 
+New routes with full prerendered content:
 
-Existing FlagshipCalculator, StairCalculatorSection, MultiRoomCalculator, etc. **stay unchanged** — they are simply embedded in the new pages.
+- `/about-us/` — E-E-A-T: who we are, methodology, data sources (BLS, HomeAdvisor, Lowe's/HD public pricing), update cadence
+- `/contact-us/` — real form (mailto for now) + business email + response-time SLA
+- `/privacy-policy/` — GDPR + CCPA + Google AdSense disclosure (cookies, DoubleClick, personalized ads opt-out link)
+- `/terms-and-conditions/` — estimates are informational, no warranty, affiliate disclosure
+- `/disclaimer/` — pricing accuracy disclaimer
+- `/editorial-policy/` — how prices are sourced and reviewed (boosts E-E-A-T)
 
----
+All four are added to `routes.ts`, prerendered, linked from footer, and added to sitemap.
 
-### Open questions before I build
+## 8. Ads cleanup
 
-1. The badge removal and some prerender plugins need a Pro plan / paid action — OK to skip badge removal if you're not on Pro? no
-2. Do you want me to also pull live Semrush keyword opportunities (slower, costs API calls) or proceed with the GSC keywords I already have above? GSC alone is plenty of signal for the new pages. no
+- Remove `src/components/NativeBanner.tsx` (Adsterra) and all imports
+- Strip Adsterra `<script>` tags from `index.html`
+- Strip Adsterra-specific CSS guards from `src/index.css`
+- `src/components/AdBanner.tsx` becomes a pure AdSense `<ins class="adsbygoogle">` slot with `data-ad-client="ca-pub-9275267797924945"` and `data-ad-format="auto"` + `data-full-width-responsive="true"`
+- Confirm Auto Ads stays enabled in `index.html`
+- Keep `public/ads.txt` as-is
 
-If you're good with this scope I'll implement it after you approve.
+## 9. Sitemap + robots fix
+
+- `scripts/generate-sitemap.ts` rewritten to emit ONLY new slugs (no old paths), with `<lastmod>` = today, correct priorities, and the `xmlns:xhtml` namespace removed (Search Console rejected it — that's the submission error).
+- `public/sitemap.xml` is generated at predev/prebuild AND copied to `dist/` (verified in build step).
+- `vercel.json` adds a `headers` rule serving sitemap as `application/xml; charset=utf-8` (already there — verified).
+- `public/robots.txt` adds explicit disallow for `/api/`, `/_*`, and old hash patterns; keeps single Sitemap line.
+- Add `scripts/validate-sitemap.ts` run in `predeploy` that fetches each URL from dist/, asserts 200 + presence of canonical + JSON-LD. Fails the build on regression.
+
+## 10. Color palette refresh
+
+Current red/maroon → switch to a more trustworthy financial-tool palette while keeping warmth (carpet ≠ cold blue):
+
+- Primary: `hsl(15 75% 42%)` — burnt sienna (warm, premium, distinct from Lowe's blue & HD orange)
+- Accent: `hsl(35 85% 55%)` — amber CTA
+- Background: `hsl(30 25% 98%)` — warm off-white
+- Surface: `hsl(30 15% 96%)`
+- Foreground: `hsl(20 15% 12%)`
+- Muted: `hsl(30 10% 45%)`
+- Success: `hsl(150 55% 38%)`
+- All applied via `index.css` HSL tokens; no component changes needed because everything already uses semantic tokens.
+
+I'll confirm this palette before applying — see "Decisions needed" below.
+
+## 11. Mobile polish
+
+- Audit every SEO page at 375×667 and 414×896 in the preview
+- Remove blank space: replace `py-16` → `py-8 md:py-16` everywhere; collapse empty grids
+- Calculator inputs: 16px font (no iOS zoom), 44px height
+- Sticky bottom "Calculate" CTA on mobile calculator pages
+- Tables → horizontal-scroll wrapper on mobile, never overflow viewport
+- Lazy-load below-fold images, `loading="lazy"` on all `<img>`
+
+## Technical details (for the engineer pass)
+
+- `routes.ts`: extend `RouteMeta` with `aeo`, `geo`, `relatedSlugs`, `keywords`, `contentModule` fields
+- `src/content/*.tsx`: one file per SEO page, exports `{ Intro, PriceTable, GeoNotes, AeoBlock }`
+- `src/components/RelatedCalculators.tsx`, `src/components/InfoBoxLink.tsx`: new
+- `src/components/Header.tsx`: rewritten with `NavigationMenu` (shadcn) + `Sheet` for mobile
+- `src/components/Footer.tsx`: 4-column grid, no link dump
+- `src/pages/policies/*`: AboutUs, ContactUs, PrivacyPolicy, Terms, Disclaimer, EditorialPolicy
+- `src/App.tsx`: routes updated to new slugs + 6 policy routes; old routes deleted
+- `vercel.json`: `redirects[]` array (308) for every old slug, BEFORE rewrites
+- `scripts/prerender.ts`: reads contentModule, injects per-route Article+FAQ+Breadcrumb+geo schema
+- `scripts/generate-sitemap.ts`: emits new slugs only
+- `scripts/seo-review.ts`: extended to assert unique title, description, h1, canonical, ≥1 FAQPage schema, ≥3 contextual internal links per page
+- Adsterra removal: delete file, grep imports, strip `index.html`
+- `index.css`: palette swap
+
+## Decisions needed before I start
+
+(I will not start implementation until you answer.)
+
+1. **Color palette** — go with the burnt sienna / amber I proposed, or want to pick from preset palettes (e.g., Navy Trust, Emerald Prestige, Forest & Moss)? approved
+2. **Contact form** — mailto only (zero backend, fastest), or enable Lovable Cloud and store submissions + email notification?: yes
+3. **Old slug retention** — confirm I should fully remove `/calculator/`, `/stairs/`, etc. and only serve the new keyword-rich slugs (with 308 redirects from old → new). This is what GSC + Google guidelines recommend; just confirming you accept losing the old URLs.: YES
+4. **Domain in canonical** — keep `https://carpetcostcalculator.vercel.app` (current) or do you want me to switch to a different domain you plan to attach? continue with `ttps://carpetcostcalculator.vercel.app`
