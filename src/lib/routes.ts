@@ -16,7 +16,7 @@ export interface RouteMeta {
   category?: "calculator" | "compare" | "guide" | "policy";
   faq?: { q: string; a: string }[];
   priority?: string;
-  changefreq?: "daily" | "weekly" | "monthly";
+  changefreq?: "daily" | "weekly" | "monthly" | "yearly";
 }
 
 const US: RouteMeta["geo"] = { country: "US", currency: "USD", areaServed: ["United States"] };
@@ -138,6 +138,37 @@ export const ROUTES: RouteMeta[] = [
     h1: "Carpet Cost & Installation FAQ (2026)",
     geo: US, priority: "0.6", changefreq: "monthly",
     relatedSlugs: ["/calculator/", "/installation-cost-per-sq-ft/", "/lowes-vs-home-depot/", "/stairs/"],
+  },
+  // ── Policy / trust pages (required for AdSense + E-E-A-T) ──
+  { path: "/about/", component: "AboutPage", category: "policy",
+    title: "About Carpet Cost Calculator — Independent US Pricing Research",
+    description: "Who we are, how we research US carpet prices, and our editorial standards. Independent, ad-supported, updated 3× per year.",
+    h1: "About Carpet Cost Calculator",
+    geo: US, priority: "0.4", changefreq: "monthly",
+  },
+  { path: "/contact/", component: "ContactPage", category: "policy",
+    title: "Contact Us — Carpet Cost Calculator",
+    description: "Reach our editorial team for corrections, partnerships, or press inquiries about US carpet installation pricing.",
+    h1: "Contact",
+    geo: US, priority: "0.3", changefreq: "yearly",
+  },
+  { path: "/privacy/", component: "PrivacyPage", category: "policy",
+    title: "Privacy Policy — Carpet Cost Calculator",
+    description: "How Carpet Cost Calculator handles data, analytics, advertising cookies, and your privacy rights under GDPR and CCPA.",
+    h1: "Privacy Policy",
+    geo: US, priority: "0.3", changefreq: "yearly",
+  },
+  { path: "/terms/", component: "TermsPage", category: "policy",
+    title: "Terms of Use — Carpet Cost Calculator",
+    description: "Terms for using the free Carpet Cost Calculator estimates, calculators, and editorial content.",
+    h1: "Terms of Use",
+    geo: US, priority: "0.3", changefreq: "yearly",
+  },
+  { path: "/editorial-policy/", component: "EditorialPage", category: "policy",
+    title: "Editorial Policy — How We Research Carpet Prices",
+    description: "Our research process, expert review workflow, refresh cadence, corrections policy, and advertising disclosure.",
+    h1: "Editorial Policy",
+    geo: US, priority: "0.4", changefreq: "monthly",
   },
 ];
 

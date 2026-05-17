@@ -21,9 +21,15 @@ const ICON_MAP: Record<string, any> = {
 const blurbFor = (r: RouteMeta) =>
   r.aeo?.[0]?.a.split(/[.!?]/)[0]?.slice(0, 120) ?? r.description.slice(0, 110);
 
-export const RelatedCalculators = ({ slugs, title = "Related calculators & guides" }: { slugs?: string[]; title?: string }) => {
-  if (!slugs?.length) return null;
-  const items = slugs.map(s => ROUTES.find(r => r.path === s)).filter(Boolean) as RouteMeta[];
+const DEFAULT_SLUGS = [
+  "/calculator/", "/stairs/", "/multi-room/", "/whole-house/",
+  "/lowes-vs-home-depot/", "/installation-cost-per-sq-ft/",
+];
+
+export const RelatedCalculators = ({ slugs, title = "Specialized carpet calculators" }: { slugs?: string[]; title?: string }) => {
+  const list = slugs?.length ? slugs : DEFAULT_SLUGS;
+  const items = list.map(s => ROUTES.find(r => r.path === s)).filter(Boolean) as RouteMeta[];
+  if (!items.length) return null;
   return (
     <section aria-labelledby="related-heading" className="mt-10">
       <h2 id="related-heading" className="text-2xl font-bold mb-4">{title}</h2>
