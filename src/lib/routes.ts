@@ -16,7 +16,7 @@ export interface RouteMeta {
   category?: "calculator" | "compare" | "guide" | "policy";
   faq?: { q: string; a: string }[];
   priority?: string;
-  changefreq?: "daily" | "weekly" | "monthly";
+  changefreq?: "daily" | "weekly" | "monthly" | "yearly";
 }
 
 const US: RouteMeta["geo"] = { country: "US", currency: "USD", areaServed: ["United States"] };
@@ -150,19 +150,19 @@ export const ROUTES: RouteMeta[] = [
     title: "Contact Us — Carpet Cost Calculator",
     description: "Reach our editorial team for corrections, partnerships, or press inquiries about US carpet installation pricing.",
     h1: "Contact",
-    geo: US, priority: "0.3", changefreq: "yearly" as any,
+    geo: US, priority: "0.3", changefreq: "yearly",
   },
   { path: "/privacy/", component: "PrivacyPage", category: "policy",
     title: "Privacy Policy — Carpet Cost Calculator",
     description: "How Carpet Cost Calculator handles data, analytics, advertising cookies, and your privacy rights under GDPR and CCPA.",
     h1: "Privacy Policy",
-    geo: US, priority: "0.3", changefreq: "yearly" as any,
+    geo: US, priority: "0.3", changefreq: "yearly",
   },
   { path: "/terms/", component: "TermsPage", category: "policy",
     title: "Terms of Use — Carpet Cost Calculator",
     description: "Terms for using the free Carpet Cost Calculator estimates, calculators, and editorial content.",
     h1: "Terms of Use",
-    geo: US, priority: "0.3", changefreq: "yearly" as any,
+    geo: US, priority: "0.3", changefreq: "yearly",
   },
   { path: "/editorial-policy/", component: "EditorialPage", category: "policy",
     title: "Editorial Policy — How We Research Carpet Prices",
