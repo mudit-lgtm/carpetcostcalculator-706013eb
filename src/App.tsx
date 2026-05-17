@@ -11,6 +11,8 @@ import {
   LowesVsHomeDepotPage, LowesPage, CostPerSqFtPage, CheapInstallPage, ThreeRooms399Page,
   ReplaceCarpetPage, WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
 } from "./pages/seo";
+import { AboutPage, ContactPage, PrivacyPage, TermsPage, EditorialPage } from "./pages/policy";
+import { getRoute } from "./lib/routes";
 
 const queryClient = new QueryClient();
 
@@ -75,6 +77,16 @@ const App = () => (
           <Route path="/retailers/" element={<RetailersPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/faq/" element={<FaqPage />} />
+          <Route path="/about" element={<AboutPage route={getRoute("/about/")} />} />
+          <Route path="/about/" element={<AboutPage route={getRoute("/about/")} />} />
+          <Route path="/contact" element={<ContactPage route={getRoute("/contact/")} />} />
+          <Route path="/contact/" element={<ContactPage route={getRoute("/contact/")} />} />
+          <Route path="/privacy" element={<PrivacyPage route={getRoute("/privacy/")} />} />
+          <Route path="/privacy/" element={<PrivacyPage route={getRoute("/privacy/")} />} />
+          <Route path="/terms" element={<TermsPage route={getRoute("/terms/")} />} />
+          <Route path="/terms/" element={<TermsPage route={getRoute("/terms/")} />} />
+          <Route path="/editorial-policy" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
+          <Route path="/editorial-policy/" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

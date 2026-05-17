@@ -68,19 +68,15 @@ export const Footer = () => {
 
           {/* Retailers - External Links */}
           <div>
-            <h4 className="font-semibold mb-3">Retailers & Help</h4>
+            <h4 className="font-semibold mb-3">About & Help</h4>
             <nav className="flex flex-col space-y-2">
-              <Link to="/retailers/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Compare All Retailers</Link>
+              <Link to="/retailers/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Compare Retailers</Link>
               <Link to="/faq/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">FAQ</Link>
-              <a href="https://www.lowes.com/l/floors/carpet" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
-                Lowe's Carpet →
-              </a>
-              <a href="https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
-                Home Depot Carpet →
-              </a>
-              <a href="https://www.costco.com/carpet-flooring.html" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
-                Costco Carpet →
-              </a>
+              <Link to="/about/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">About Us</Link>
+              <Link to="/editorial-policy/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Editorial Policy</Link>
+              <Link to="/contact/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Contact</Link>
+              <Link to="/privacy/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Privacy Policy</Link>
+              <Link to="/terms/" className="text-sm text-muted-foreground hover:text-primary transition-smooth">Terms of Use</Link>
             </nav>
           </div>
         </div>
@@ -97,8 +93,9 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; 2026 Carpet Cost Calculator. Free tool for estimating carpet installation costs. Last Updated: March 2026</p>
+        <div className="border-t pt-6 text-center text-sm text-muted-foreground space-y-1">
+          <p>&copy; 2026 Carpet Cost Calculator — Independent US carpet pricing research. Last updated March 2026.</p>
+          <p className="text-xs">Estimates are informational and based on national averages. Confirm with a licensed installer before purchase.</p>
         </div>
       </div>
     </footer>
