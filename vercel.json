@@ -5,6 +5,24 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/calculator", "destination": "/carpet-installation-cost-calculator/", "statusCode": 308 },
+    { "source": "/stairs", "destination": "/stair-carpet-calculator/", "statusCode": 308 },
+    { "source": "/multi-room", "destination": "/multi-room-carpet-calculator/", "statusCode": 308 },
+    { "source": "/whole-house", "destination": "/cost-to-carpet-a-whole-house/", "statusCode": 308 },
+    { "source": "/lowes-vs-home-depot", "destination": "/lowes-vs-home-depot-carpet-installation/", "statusCode": 308 },
+    { "source": "/lowes-carpet-installation", "destination": "/lowes-carpet-installation-cost-calculator/", "statusCode": 308 },
+    { "source": "/installation-cost-per-sq-ft", "destination": "/carpet-installation-cost-per-square-foot-2026/", "statusCode": 308 },
+    { "source": "/cheap-carpet-installation", "destination": "/99-dollar-carpet-installation-near-me/", "statusCode": 308 },
+    { "source": "/3-rooms-carpet-399", "destination": "/3-rooms-of-carpet-for-399-deals/", "statusCode": 308 },
+    { "source": "/replace-carpet-cost", "destination": "/carpet-replacement-cost-calculator/", "statusCode": 308 },
+    { "source": "/retailers", "destination": "/best-carpet-retailers-compared/", "statusCode": 308 },
+    { "source": "/faq", "destination": "/carpet-cost-and-installation-faq/", "statusCode": 308 },
+    { "source": "/10x12-room", "destination": "/10x12-room-carpet-cost/", "statusCode": 308 },
+    { "source": "/12x12-room", "destination": "/12x12-room-carpet-cost/", "statusCode": 308 },
+    { "source": "/15x15-room", "destination": "/15x15-room-carpet-cost/", "statusCode": 308 },
+    { "source": "/20x20-room", "destination": "/20x20-room-carpet-cost/", "statusCode": 308 }
+  ],
   "rewrites": [
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ],
