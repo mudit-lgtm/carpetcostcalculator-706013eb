@@ -2,11 +2,11 @@ import { Calculator, ArrowUpDown, Grid3X3, Store, Building2 } from "lucide-react
 import { Link } from "react-router-dom";
 
 const navItems = [
-  { to: '/calculator/', label: 'Cost Calculator', icon: Calculator, highlight: true },
-  { to: '/stairs/', label: 'Stair Calculator', icon: ArrowUpDown },
-  { to: '/multi-room/', label: 'Multi-Room', icon: Grid3X3 },
-  { to: '/lowes-vs-home-depot/', label: 'Price Comparison', icon: Store },
-  { to: '/retailers/', label: 'Retailers', icon: Building2 },
+  { to: '/carpet-installation-cost-calculator/', label: 'Cost Calculator', icon: Calculator, highlight: true },
+  { to: '/stair-carpet-calculator/', label: 'Stair Calculator', icon: ArrowUpDown },
+  { to: '/multi-room-carpet-calculator/', label: 'Multi-Room', icon: Grid3X3 },
+  { to: '/lowes-vs-home-depot-carpet-installation/', label: 'Price Comparison', icon: Store },
+  { to: '/best-carpet-retailers-compared/', label: 'Retailers', icon: Building2 },
 ];
 
 export const QuickNavigation = () => {
@@ -36,18 +36,18 @@ export const QuickNavigation = () => {
             );
           })}
         </div>
-        
+
         <div className="flex flex-wrap justify-center gap-1 mt-3 text-xs text-muted-foreground">
           <span>Popular:</span>
-          <Link to="/10x12-room/" className="text-primary hover:underline">10×12 Room</Link>
+          <Link to="/10x12-room-carpet-cost/" className="text-primary hover:underline">10×12 Room</Link>
           <span>•</span>
-          <Link to="/12x12-room/" className="text-primary hover:underline">12×12 Room</Link>
+          <Link to="/12x12-room-carpet-cost/" className="text-primary hover:underline">12×12 Room</Link>
           <span>•</span>
-          <Link to="/20x20-room/" className="text-primary hover:underline">20×20 Room</Link>
+          <Link to="/20x20-room-carpet-cost/" className="text-primary hover:underline">20×20 Room</Link>
           <span>•</span>
-          <Link to="/stairs/" className="text-primary hover:underline">13 Stairs</Link>
+          <Link to="/stair-carpet-calculator/" className="text-primary hover:underline">13 Stairs</Link>
           <span>•</span>
-          <Link to="/lowes-carpet-installation/" className="text-primary hover:underline">Lowe's Prices</Link>
+          <Link to="/lowes-carpet-installation-cost-calculator/" className="text-primary hover:underline">Lowe's Prices</Link>
         </div>
       </div>
     </nav>
