@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -12,29 +12,39 @@ import {
   ReplaceCarpetPage, WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
 } from "./pages/seo";
 import { AboutPage, ContactPage, PrivacyPage, TermsPage, EditorialPage } from "./pages/policy";
-import { getRoute } from "./lib/routes";
+import { getRoute, LEGACY_SLUG_MAP } from "./lib/routes";
 
 const queryClient = new QueryClient();
 
 const HASH_REDIRECTS: Record<string, string> = {
-  "#calculator": "/calculator/",
-  "#stair-carpet-calculator": "/stairs/",
-  "#multi-room": "/multi-room/",
-  "#comparison-tool": "/lowes-vs-home-depot/",
-  "#retailers": "/retailers/",
-  "#faq": "/faq/",
+  "#calculator": "/carpet-installation-cost-calculator/",
+  "#stair-carpet-calculator": "/stair-carpet-calculator/",
+  "#multi-room": "/multi-room-carpet-calculator/",
+  "#comparison-tool": "/lowes-vs-home-depot-carpet-installation/",
+  "#retailers": "/best-carpet-retailers-compared/",
+  "#faq": "/carpet-cost-and-installation-faq/",
 };
 
-const HashMigrator = () => {
-  const navigate = useNavigate();
+// In-app safety net for old slugs (vercel.json handles hard navigations with 308).
+const SlugRedirector = () => {
+  const location = useLocation();
   useEffect(() => {
     const hash = window.location.hash;
     if (hash && HASH_REDIRECTS[hash]) {
-      navigate(HASH_REDIRECTS[hash], { replace: true });
+      window.history.replaceState(null, "", HASH_REDIRECTS[hash]);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      return;
     }
-  }, [navigate]);
+    const target = LEGACY_SLUG_MAP[location.pathname];
+    if (target) {
+      window.history.replaceState(null, "", target);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  }, [location.pathname]);
   return null;
 };
+
+const legacyRedirect = (to: string) => <Navigate to={to} replace />;
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -42,41 +52,79 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <HashMigrator />
+        <SlugRedirector />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/calculator" element={<CalculatorPage />} />
-          <Route path="/calculator/" element={<CalculatorPage />} />
-          <Route path="/stairs" element={<StairsPage />} />
-          <Route path="/stairs/" element={<StairsPage />} />
-          <Route path="/10x12-room" element={<Room10x12Page />} />
-          <Route path="/10x12-room/" element={<Room10x12Page />} />
-          <Route path="/12x12-room" element={<Room12x12Page />} />
-          <Route path="/12x12-room/" element={<Room12x12Page />} />
-          <Route path="/15x15-room" element={<Room15x15Page />} />
-          <Route path="/15x15-room/" element={<Room15x15Page />} />
-          <Route path="/20x20-room" element={<Room20x20Page />} />
-          <Route path="/20x20-room/" element={<Room20x20Page />} />
-          <Route path="/lowes-vs-home-depot" element={<LowesVsHomeDepotPage />} />
-          <Route path="/lowes-vs-home-depot/" element={<LowesVsHomeDepotPage />} />
-          <Route path="/lowes-carpet-installation" element={<LowesPage />} />
-          <Route path="/lowes-carpet-installation/" element={<LowesPage />} />
-          <Route path="/installation-cost-per-sq-ft" element={<CostPerSqFtPage />} />
-          <Route path="/installation-cost-per-sq-ft/" element={<CostPerSqFtPage />} />
-          <Route path="/cheap-carpet-installation" element={<CheapInstallPage />} />
-          <Route path="/cheap-carpet-installation/" element={<CheapInstallPage />} />
-          <Route path="/3-rooms-carpet-399" element={<ThreeRooms399Page />} />
-          <Route path="/3-rooms-carpet-399/" element={<ThreeRooms399Page />} />
-          <Route path="/replace-carpet-cost" element={<ReplaceCarpetPage />} />
-          <Route path="/replace-carpet-cost/" element={<ReplaceCarpetPage />} />
-          <Route path="/whole-house" element={<WholeHousePage />} />
-          <Route path="/whole-house/" element={<WholeHousePage />} />
-          <Route path="/multi-room" element={<MultiRoomPage />} />
-          <Route path="/multi-room/" element={<MultiRoomPage />} />
-          <Route path="/retailers" element={<RetailersPage />} />
-          <Route path="/retailers/" element={<RetailersPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/faq/" element={<FaqPage />} />
+
+          {/* New keyword-rich slugs */}
+          <Route path="/carpet-installation-cost-calculator" element={<CalculatorPage />} />
+          <Route path="/carpet-installation-cost-calculator/" element={<CalculatorPage />} />
+          <Route path="/stair-carpet-calculator" element={<StairsPage />} />
+          <Route path="/stair-carpet-calculator/" element={<StairsPage />} />
+          <Route path="/multi-room-carpet-calculator" element={<MultiRoomPage />} />
+          <Route path="/multi-room-carpet-calculator/" element={<MultiRoomPage />} />
+          <Route path="/cost-to-carpet-a-whole-house" element={<WholeHousePage />} />
+          <Route path="/cost-to-carpet-a-whole-house/" element={<WholeHousePage />} />
+          <Route path="/lowes-vs-home-depot-carpet-installation" element={<LowesVsHomeDepotPage />} />
+          <Route path="/lowes-vs-home-depot-carpet-installation/" element={<LowesVsHomeDepotPage />} />
+          <Route path="/lowes-carpet-installation-cost-calculator" element={<LowesPage />} />
+          <Route path="/lowes-carpet-installation-cost-calculator/" element={<LowesPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026" element={<CostPerSqFtPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026/" element={<CostPerSqFtPage />} />
+          <Route path="/99-dollar-carpet-installation-near-me" element={<CheapInstallPage />} />
+          <Route path="/99-dollar-carpet-installation-near-me/" element={<CheapInstallPage />} />
+          <Route path="/3-rooms-of-carpet-for-399-deals" element={<ThreeRooms399Page />} />
+          <Route path="/3-rooms-of-carpet-for-399-deals/" element={<ThreeRooms399Page />} />
+          <Route path="/carpet-replacement-cost-calculator" element={<ReplaceCarpetPage />} />
+          <Route path="/carpet-replacement-cost-calculator/" element={<ReplaceCarpetPage />} />
+          <Route path="/best-carpet-retailers-compared" element={<RetailersPage />} />
+          <Route path="/best-carpet-retailers-compared/" element={<RetailersPage />} />
+          <Route path="/10x12-room-carpet-cost" element={<Room10x12Page />} />
+          <Route path="/10x12-room-carpet-cost/" element={<Room10x12Page />} />
+          <Route path="/12x12-room-carpet-cost" element={<Room12x12Page />} />
+          <Route path="/12x12-room-carpet-cost/" element={<Room12x12Page />} />
+          <Route path="/15x15-room-carpet-cost" element={<Room15x15Page />} />
+          <Route path="/15x15-room-carpet-cost/" element={<Room15x15Page />} />
+          <Route path="/20x20-room-carpet-cost" element={<Room20x20Page />} />
+          <Route path="/20x20-room-carpet-cost/" element={<Room20x20Page />} />
+          <Route path="/carpet-cost-and-installation-faq" element={<FaqPage />} />
+          <Route path="/carpet-cost-and-installation-faq/" element={<FaqPage />} />
+
+          {/* Legacy slug 301-style client redirects (vercel.json handles edge 308) */}
+          <Route path="/calculator" element={legacyRedirect("/carpet-installation-cost-calculator/")} />
+          <Route path="/calculator/" element={legacyRedirect("/carpet-installation-cost-calculator/")} />
+          <Route path="/stairs" element={legacyRedirect("/stair-carpet-calculator/")} />
+          <Route path="/stairs/" element={legacyRedirect("/stair-carpet-calculator/")} />
+          <Route path="/multi-room" element={legacyRedirect("/multi-room-carpet-calculator/")} />
+          <Route path="/multi-room/" element={legacyRedirect("/multi-room-carpet-calculator/")} />
+          <Route path="/whole-house" element={legacyRedirect("/cost-to-carpet-a-whole-house/")} />
+          <Route path="/whole-house/" element={legacyRedirect("/cost-to-carpet-a-whole-house/")} />
+          <Route path="/lowes-vs-home-depot" element={legacyRedirect("/lowes-vs-home-depot-carpet-installation/")} />
+          <Route path="/lowes-vs-home-depot/" element={legacyRedirect("/lowes-vs-home-depot-carpet-installation/")} />
+          <Route path="/lowes-carpet-installation" element={legacyRedirect("/lowes-carpet-installation-cost-calculator/")} />
+          <Route path="/lowes-carpet-installation/" element={legacyRedirect("/lowes-carpet-installation-cost-calculator/")} />
+          <Route path="/installation-cost-per-sq-ft" element={legacyRedirect("/carpet-installation-cost-per-square-foot-2026/")} />
+          <Route path="/installation-cost-per-sq-ft/" element={legacyRedirect("/carpet-installation-cost-per-square-foot-2026/")} />
+          <Route path="/cheap-carpet-installation" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
+          <Route path="/cheap-carpet-installation/" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
+          <Route path="/3-rooms-carpet-399" element={legacyRedirect("/3-rooms-of-carpet-for-399-deals/")} />
+          <Route path="/3-rooms-carpet-399/" element={legacyRedirect("/3-rooms-of-carpet-for-399-deals/")} />
+          <Route path="/replace-carpet-cost" element={legacyRedirect("/carpet-replacement-cost-calculator/")} />
+          <Route path="/replace-carpet-cost/" element={legacyRedirect("/carpet-replacement-cost-calculator/")} />
+          <Route path="/retailers" element={legacyRedirect("/best-carpet-retailers-compared/")} />
+          <Route path="/retailers/" element={legacyRedirect("/best-carpet-retailers-compared/")} />
+          <Route path="/faq" element={legacyRedirect("/carpet-cost-and-installation-faq/")} />
+          <Route path="/faq/" element={legacyRedirect("/carpet-cost-and-installation-faq/")} />
+          <Route path="/10x12-room" element={legacyRedirect("/10x12-room-carpet-cost/")} />
+          <Route path="/10x12-room/" element={legacyRedirect("/10x12-room-carpet-cost/")} />
+          <Route path="/12x12-room" element={legacyRedirect("/12x12-room-carpet-cost/")} />
+          <Route path="/12x12-room/" element={legacyRedirect("/12x12-room-carpet-cost/")} />
+          <Route path="/15x15-room" element={legacyRedirect("/15x15-room-carpet-cost/")} />
+          <Route path="/15x15-room/" element={legacyRedirect("/15x15-room-carpet-cost/")} />
+          <Route path="/20x20-room" element={legacyRedirect("/20x20-room-carpet-cost/")} />
+          <Route path="/20x20-room/" element={legacyRedirect("/20x20-room-carpet-cost/")} />
+
+          {/* Policy */}
           <Route path="/about" element={<AboutPage route={getRoute("/about/")} />} />
           <Route path="/about/" element={<AboutPage route={getRoute("/about/")} />} />
           <Route path="/contact" element={<ContactPage route={getRoute("/contact/")} />} />
@@ -87,7 +135,7 @@ const App = () => (
           <Route path="/terms/" element={<TermsPage route={getRoute("/terms/")} />} />
           <Route path="/editorial-policy" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
           <Route path="/editorial-policy/" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
