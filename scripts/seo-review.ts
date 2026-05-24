@@ -71,6 +71,26 @@ function check(routePath: string) {
   if (!noscriptH1) {
     issues.push({ route: routePath, level: "warn", msg: "no <noscript><h1> shell" });
   } else ok(routePath, `noscript H1: "${noscriptH1[1].slice(0, 60)}"`);
+
+  // word count guard for tool/guide pages (skip policy + faq hub)
+  const isLongFormPage = !/^\/(about|contact|privacy|terms|editorial-policy)\//.test(routePath) && routePath !== "/";
+  if (isLongFormPage) {
+    const componentSrc = "src/pages/seo/index.tsx";
+    try {
+      const src = readFileSync(componentSrc, "utf8");
+      // Match content for this slug by locating its getRoute("…") block boundaries
+      const slugLiteral = `getRoute("${routePath}")`;
+      const idx = src.indexOf(slugLiteral);
+      if (idx >= 0) {
+        // crude: grab ~6000 chars of source after the route ref; strip tags; count words
+        const slice = src.slice(idx, idx + 8000).replace(/<[^>]+>/g, " ").replace(/[{}\[\]()'`",;:=]/g, " ");
+        const words = slice.split(/\s+/).filter(w => w.length > 2 && /[a-z]/i.test(w)).length;
+        if (words < 600) {
+          issues.push({ route: routePath, level: "warn", msg: `content appears thin (~${words} source-tokens)` });
+        } else ok(routePath, `content rich (~${words} source-tokens)`);
+      }
+    } catch { /* ignore */ }
+  }
 }
 
 console.log(`SEO Pre-Publish Review — ${ROUTES.length} routes\n${"=".repeat(60)}`);

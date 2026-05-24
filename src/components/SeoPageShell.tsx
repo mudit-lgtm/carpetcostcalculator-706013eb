@@ -14,9 +14,11 @@ interface Props {
   children: React.ReactNode;
   faq?: { q: string; a: string }[];
   breadcrumbName?: string;
+  howTo?: { name: string; steps: { name: string; text: string }[] };
+  webApp?: boolean;
 }
 
-export const SeoPageShell = ({ route, children, faq, breadcrumbName }: Props) => {
+export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webApp }: Props) => {
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -44,6 +46,26 @@ export const SeoPageShell = ({ route, children, faq, breadcrumbName }: Props) =>
 
   const ld: object[] = [breadcrumbLd, articleLd];
   if (faqLd) ld.push(faqLd);
+  if (howTo) {
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: howTo.name,
+      step: howTo.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
+    });
+  }
+  if (webApp) {
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: route.h1 ?? route.title,
+      url: `${SITE_URL}${route.path}`,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "All",
+      browserRequirements: "Requires JavaScript",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    });
+  }
 
   return (
     <div className="min-h-screen bg-background">
