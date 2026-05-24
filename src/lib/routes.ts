@@ -67,6 +67,10 @@ export const ROUTES: RouteMeta[] = [
     aeo: [
       { q: "How much does carpet installation cost in 2026?", a: "Carpet installation costs $3.50-$11.00 per square foot installed in 2026 across the United States, including carpet, padding, and professional labor. A 12x12 room costs about $500-$1,300 installed." },
       { q: "Is carpet cheaper at Lowe's or Home Depot?", a: "Lowe's averages $0.50-$2.00/sq ft for installation labor; Home Depot averages $0.60-$2.10/sq ft. Lowe's is generally 5-10% cheaper but Home Depot runs more $99 install promotions." },
+      { q: "What is the average cost to carpet a 3 bedroom house?", a: "A typical 3-bedroom house (1,200-1,800 sq ft of carpeted area) costs $4,200-$16,200 installed in 2026, depending on carpet tier, padding, and number of stairs." },
+      { q: "How long does carpet installation take?", a: "Professional installers typically install 200-300 sq ft per hour. A 12x12 room takes 1-2 hours; a 1,500 sq ft house takes 6-10 hours, often split across two days." },
+      { q: "Do I need to remove furniture before carpet installation?", a: "Most retailers move standard furniture for $25-$75 per room. Beds, dressers and couches are moved; you should remove fragile items, electronics, and clear closets." },
+      { q: "Is carpet still popular in 2026?", a: "Yes — carpet remains the #1 floor covering in US bedrooms and basements. New stain-resistant nylon and recycled-PET fibers have improved durability and sustainability significantly." },
     ],
   },
   { path: "/carpet-installation-cost-calculator/", component: "CalculatorPage", category: "calculator",
