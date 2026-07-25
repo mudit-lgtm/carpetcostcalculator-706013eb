@@ -3,6 +3,7 @@
 // Validates per-route metadata, headings, canonical, OG, Twitter, JSON-LD,
 // and verifies every ROUTES entry produced a real prerendered HTML file.
 import { readFileSync, existsSync } from "fs";
+import { readdirSync, statSync } from "fs";
 import { join, resolve } from "path";
 import { ROUTES, SITE_URL } from "../src/lib/routes";
 
@@ -95,6 +96,62 @@ function check(routePath: string) {
 
 console.log(`SEO Pre-Publish Review — ${ROUTES.length} routes\n${"=".repeat(60)}`);
 for (const r of ROUTES) check(r.path);
+
+// ── Cross-route uniqueness ─────────────────────────────────────
+console.log("\n→ uniqueness checks");
+const seen = <T,>(get: (r: typeof ROUTES[number]) => T | undefined, label: string) => {
+  const map = new Map<T, string[]>();
+  for (const r of ROUTES) {
+    const v = get(r);
+    if (!v) continue;
+    const list = map.get(v) ?? [];
+    list.push(r.path);
+    map.set(v, list);
+  }
+  for (const [val, paths] of map) {
+    if (paths.length > 1) {
+      issues.push({ route: paths.join(","), level: "error", msg: `duplicate ${label}: "${String(val).slice(0, 60)}"` });
+    }
+  }
+};
+seen(r => r.title, "title");
+seen(r => r.description, "description");
+
+const faqSeen = new Map<string, string[]>();
+for (const r of ROUTES) {
+  for (const qa of r.aeo ?? []) {
+    const list = faqSeen.get(qa.q) ?? [];
+    list.push(r.path);
+    faqSeen.set(qa.q, list);
+  }
+}
+for (const [q, paths] of faqSeen) {
+  if (paths.length > 1) issues.push({ route: paths.join(","), level: "warn", msg: `duplicate FAQ question across pages: "${q.slice(0, 60)}"` });
+}
+ok("uniqueness", "titles/descriptions/FAQ questions scanned");
+
+// ── dist/ old-domain sweep ─────────────────────────────────────
+console.log("\n→ dist/ old-domain sweep");
+const OLD_HOST = "carpetcostcalculator.vercel.app";
+function walk(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    const s = statSync(p);
+    if (s.isDirectory()) out.push(...walk(p));
+    else if (/\.(html|xml|txt|json|js|css|webmanifest)$/i.test(name)) out.push(p);
+  }
+  return out;
+}
+let oldHits = 0;
+for (const f of walk(dist)) {
+  const content = readFileSync(f, "utf8");
+  if (content.includes(OLD_HOST)) {
+    issues.push({ route: f.replace(dist, ""), level: "error", msg: `old-domain reference in dist/ (${OLD_HOST})` });
+    oldHits++;
+  }
+}
+if (oldHits === 0) ok("dist", `no references to ${OLD_HOST}`);
 
 console.log("\n" + "=".repeat(60));
 const errors = issues.filter(i => i.level === "error");

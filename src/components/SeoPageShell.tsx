@@ -5,6 +5,7 @@ import { QuickNavigation } from "@/components/QuickNavigation";
 import { AdBanner } from "@/components/AdBanner";
 import { NativeBanner } from "@/components/NativeBanner";
 import { SEO } from "@/components/SEO";
+import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { RouteMeta, SITE_URL } from "@/lib/routes";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
@@ -81,6 +82,7 @@ export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webA
       <main>
         <article className="container mx-auto px-4 py-6 max-w-5xl">
           {children}
+          {route.keyTakeaways?.length ? <KeyTakeaways items={route.keyTakeaways} /> : null}
         </article>
         <div className="py-4 hidden md:block"><AdBanner size="728x90" /></div>
         <div className="py-4 md:hidden"><AdBanner size="468x60" /></div>
