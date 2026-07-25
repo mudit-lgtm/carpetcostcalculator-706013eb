@@ -96,6 +96,12 @@ export const ROUTES: RouteMeta[] = [
     h1: "Carpet Installation Cost Calculator (2026)",
     geo: US, priority: "0.9", changefreq: "weekly",
     relatedSlugs: ["/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/lowes-carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
+    summary: "This calculator returns an all-in 2026 US carpet installation estimate — carpet, 6-8 lb pad, professional labor and a built-in 10% waste factor. Enter length and width in feet, pick a tier (budget polyester, standard nylon, premium wool), and get a range that lands within 10-15% of a real installer quote.",
+    commonErrors: [
+      { mistake: "Measuring only usable floor area", fix: "Measure wall-to-wall including under toe kicks. Carpet is cut to the walls, not to the furniture footprint." },
+      { mistake: "Choosing the cheapest pad", fix: "A $0.30/sq ft pad kills a $6/sq ft carpet in 3 years. Match the pad to the fiber warranty (usually 6-8 lb rebond)." },
+      { mistake: "Ignoring old-carpet removal", fix: "Removal + haul-away adds $0.25-$0.50/sq ft plus $50-$150 disposal. Ask if it's included before signing." },
+    ],
     keyTakeaways: [
       "Every estimate includes carpet, 6-8 lb pad, pro labor, and a 10% waste factor.",
       "Budget tier: $3.50-$5/sq ft installed. Standard nylon: $5-$7. Premium wool: $7-$9.",
