@@ -1,101 +1,109 @@
 ## Goal
 
-Migrate the site from `carpetcostcalculator.vercel.app` → `carpetcostcalc.site` with zero references to the old domain, then apply an SEO/AEO/GEO pass driven by the Search Console data you shared (stairs, room-size, Home Depot/Lowe's, installation-cost queries). Ship 301 redirects, updated canonicals/schema/sitemap/robots, Quick Answer + Key Takeaways blocks on every tool page, CTR-rewritten titles and descriptions, and expanded unique FAQs per page.
+Finish the `carpetcostcalculator.vercel.app` → `carpetcostcalc.site` migration and ship the SEO/AEO work driven by the latest Search Console export. End state: zero old-domain references anywhere (source + built `dist/`), self-referencing canonicals, valid schema on the new domain, clean sitemap/robots, CTR-rewritten titles/descriptions, Quick Answer + Key Takeaways blocks on every tool page, and a green `npm run seo:review`.
 
 ---
 
-## 1. Domain migration to `carpetcostcalc.site`
+## 1. Domain sweep (source + build output)
 
-Single source of truth: `SITE_URL` in `src/lib/routes.ts`.
+- Grep the whole repo for `carpetcostcalculator.vercel.app` and every substring variant (`carpetcostcalculator`, `.vercel.app`) across `src/`, `public/`, `scripts/`, `index.html`, `vercel.json`, `README.md`, JSON-LD blocks, manifest, service worker (if any), `.env*`, image alt/URLs, and memory-referenced constants. Replace with `https://carpetcostcalc.site`.
+- Re-run `npm run build` and grep `dist/` — must return 0 matches. Add a hard assertion in `scripts/seo-review.ts` that fails the build if any file under `dist/` contains the old host.
 
-- Change `SITE_URL` to `https://carpetcostcalc.site`.
-- Grep the whole repo for `carpetcostcalculator.vercel.app` and replace every occurrence (comments, `vercel.json`, `robots.txt`, `sitemap.xml`, prerender/seo-review scripts, JSON-LD blocks, OG/Twitter tags, memory notes referenced in code).
-- Update `index.html` static tags (`og:url`, `twitter:url`, canonical fallback, JSON-LD Organization/WebSite/SearchAction, `logo`, `@id`).
-- Verify prerender output uses new domain by re-running `npm run build` and grepping `dist/` for the old host — must return 0 matches.
+## 2. 301 redirects from the old Vercel host
 
-## 2. 301 redirects from the old Vercel host to the new domain
+- Add a host-based permanent redirect in `vercel.json`: any request whose `host` header is `carpetcostcalculator.vercel.app` → `https://carpetcostcalc.site/<same-path>` with status 301, single hop.
+- Keep the existing in-app path aliases as 308 (already correct). Verify no chain: old-host `/calculator` should 301 straight to `https://carpetcostcalc.site/carpet-installation-cost-calculator/`, not via the aliases file.
 
-Vercel serves both hostnames until DNS cuts over. Add a host-based permanent redirect in `vercel.json` so any hit on `carpetcostcalculator.vercel.app/*` 301s to `carpetcostcalc.site/*` on the same path (no chains, no loops). Keep existing in-app path aliases (`/calculator` → `/carpet-installation-cost-calculator/` etc.) as 308 as they already are.
+## 3. Canonical + og:url audit
 
-## 3. Sitemap + robots
+- Confirm every prerendered `dist/<slug>/index.html` has `<link rel="canonical" href="https://carpetcostcalc.site<path>">` matching its own route and a matching `og:url` / `twitter:url`.
+- `scripts/seo-review.ts` already checks canonical per-route; extend it to also assert `og:url` equals canonical and that neither contains `vercel.app`.
 
-- Regenerate `public/sitemap.xml` from `scripts/generate-sitemap.ts` using the new `SITE_URL`. Only canonical, indexable URLs — drop any that are only reachable via redirect. Keep `<lastmod>` as-is (see project sitemap-lastmod policy) unless we're touching page content, in which case update those specific rows only.
-- `public/robots.txt`: replace the `Sitemap:` line with `https://carpetcostcalc.site/sitemap.xml`. Leave crawl rules unchanged.
+## 4. Internal link audit
 
-## 4. Structured data audit
+- Grep `src/` for `href=`, `to=`, and raw `https://` strings; ensure every internal link is a React Router `<Link to="/...">` with a path from `ROUTES`, not an absolute URL to either domain.
+- Check `Header`, `Footer`, `QuickNavigation`, `RelatedCalculators`, `Hero`, `FAQ`, breadcrumb in `SeoPageShell`, and in-prose links inside `src/pages/seo/index.tsx`.
+- Any absolute URL that must stay absolute (JSON-LD, OG) reads from `SITE_URL` — no hardcoded hosts.
 
-Update every JSON-LD block (in `SeoPageShell`, `scripts/prerender.ts`, `index.html`) so `url`, `@id`, `logo`, `image`, `mainEntityOfPage`, `publisher.logo`, `Organization`, `WebSite`, `WebApplication`, `SearchAction`, `BreadcrumbList`, `FAQPage` all reference the new domain. Validate FAQPage uniqueness — no duplicate `Question.name` across pages after step 6.
+## 5. Sitemap
 
-## 5. CTR-focused titles and meta descriptions (data-driven)
+- Regenerate `public/sitemap.xml` from `scripts/generate-sitemap.ts` using the new `SITE_URL`. Include only canonical indexable routes (drop aliases, policy pages that shouldn't be indexed if any, `NotFound`).
+- Per the project's sitemap-lastmod policy: the current generator writes `today` for every entry, which is a non-page-specific fallback — remove `<lastmod>` from the generator entirely rather than shipping identical build-time dates on every URL.
+- Validate the output parses as XML and every `<loc>` starts with `https://carpetcostcalc.site`.
 
-Rewrite per-route `title` / `description` in `src/lib/routes.ts` targeting the actual GSC queries you shared. Constraints: title 50–60 chars, description 145–160 chars, primary keyword up front, "Free" + "2026" where natural, unique across all pages.
+## 6. robots.txt
 
-Priority rewrites:
-- Home → cluster: `carpet cost calculator`, `carpet estimate`, `carpet price calculator`
-- `/stair-carpet-calculator/` → `how much to carpet stairs`, `13 stairs`, `cost to carpet stairs home depot`
-- `/carpet-installation-cost-calculator/` → `carpet installation cost calculator`, `cost to install carpet`
-- `/multi-room-carpet-calculator/`, `/cost-to-carpet-a-whole-house/`, `/lowes-vs-home-depot-carpet-installation/`, `/best-carpet-retailers-compared/`, `/10x12-room-carpet-cost/`, `/lowes-carpet-installation-cost-calculator/`, `/carpet-installation-cost-per-square-foot-2026/` — matched to their query clusters.
+- `public/robots.txt` already points `Sitemap:` at the new domain — verify no stray references, leave crawl rules unchanged.
 
-## 6. AEO / GEO on-page blocks
+## 7. Structured data audit
 
-Add two reusable components and mount them via `SeoPageShell` on every tool page:
+- Walk every JSON-LD emitter: `index.html` (Organization, WebSite, SearchAction), `scripts/prerender.ts` (BreadcrumbList, Article), `SeoPageShell.tsx` (BreadcrumbList, Article, FAQPage, HowTo, WebApplication).
+- Ensure every `url`, `@id`, `logo`, `image`, `mainEntityOfPage`, `publisher.logo`, and `BreadcrumbList.item` uses `SITE_URL` — no literal hosts.
+- Assert FAQ question uniqueness across pages (no duplicate `Question.name`) via `seo-review.ts`.
 
-- `QuickAnswer` — 40–60 word direct answer immediately below the H1 (snippet target). Data lives in `src/lib/routes.ts` next to each route as `quickAnswer: string`.
-- `KeyTakeaways` — 4–6 bullet fact summary (GEO-friendly).
+## 8. Metadata / social / manifest
 
-Existing `AeoBlock` (Q&A) stays. Expand `aeo` in `routes.ts` to 8–15 unique Q&A per major page (no cross-page duplicates). Add `HowTo` JSON-LD on calculator pages (already scaffolded in shell) where a real step list applies.
+- `index.html`: title, description, og:*, twitter:*, canonical, JSON-LD all on new domain.
+- Check for `site.webmanifest` / `manifest.json`, favicon links, `apple-touch-icon`, `og:image`, `twitter:image` — all absolute URLs must be `https://carpetcostcalc.site/...`.
+- If no manifest exists, don't add one.
 
-## 7. Thin-content expansion targeted at real queries
+## 9. Search Console-driven CTR + content
 
-Extend `LongFormContent` sections for the high-impression pages to cover the intents GSC shows:
-- Stair calc: 10 / 13 / 15 stair math, pie/winder, home-depot pricing note, metres conversion.
-- Installation cost calc: labor vs material vs padding vs removal, regional table, room-size worked examples (10×10, 10×12, 12×12, 12×15).
-- Retailer/Lowe's/HD pages: side-by-side pricing, install fee, warranty, financing, disclaimers that prices vary by ZIP.
-- Room-size pages: add worked examples table, per-tier pricing, waste %.
+Parse the attached XLSX to get the current top queries and impressions. Then, using that data:
 
-No new pages; no blog posts.
+- Rewrite per-route `title` (50–60 chars) and `description` (145–160 chars) in `src/lib/routes.ts` to lead with the highest-impression query for that page. Enforce uniqueness across all routes via `seo-review.ts`.
+- Add two new components mounted in `SeoPageShell` on every tool page:
+  - `QuickAnswer` — 40–60-word direct answer under H1 (featured-snippet target). Copy lives in `routes.ts` as `quickAnswer`.
+  - `KeyTakeaways` — 4–6 bullet fact summary (GEO/AEO friendly).
+- Expand `aeo` Q&A in `routes.ts` to 8–15 unique entries per major page, worded to match GSC queries (stairs counts, 10×12 / 10×10 / 12×15 room math, Home Depot vs Lowe's pricing, $99 install, 3-rooms-$399, per-sq-ft install cost).
+- Extend `LongFormContent` sections for the highest-impression pages with worked examples and regional pricing where the data supports it. No new pages, no blog posts.
 
-## 8. Internal linking + navigation
+## 10. Indexing hygiene
 
-- Header/Footer: confirm every link uses the new absolute-safe React Router `<Link>` (already done); no anchors point at the old host.
-- Add contextual in-prose links (2 sibling calculators per page) with descriptive anchor text — no "click here".
-- Keep `RelatedCalculators` on every tool page.
+- Ensure every route in `ROUTES` is linked from at least two other pages (Header/Footer/RelatedCalculators + one in-prose link) — no orphans.
+- Add 2 contextual sibling-calculator links per tool page inside prose, with descriptive anchor text.
+- Confirm `NotFound`, policy pages, and internal-only routes are excluded from the sitemap and carry `noindex` where appropriate.
+- Verify prerender still emits unique `<title>`/`<meta description>`/canonical per route (no duplicates) via `seo-review.ts`.
 
-## 9. Core Web Vitals quick wins
+## 11. Final verification
 
-Scope limited to safe changes only:
-- Add `loading="lazy"` + explicit width/height to any non-hero `<img>` missing them.
-- Preload the primary font if self-hosted; otherwise skip.
-- Confirm no CLS from ad slots (Adsterra was removed; AdSense containers already have reserved height — verify).
+Extend `scripts/seo-review.ts` to also assert:
+- No file in `dist/` contains `carpetcostcalculator.vercel.app`.
+- No two routes share `title`, `description`, or any FAQ `question`.
+- Every tool route has a non-empty `quickAnswer` and at least 4 `keyTakeaways`.
 
-## 10. Pre-publish verification
-
-Extend `scripts/seo-review.ts` to fail the build if any file in `dist/` contains `carpetcostcalculator.vercel.app`, if any route is missing `QuickAnswer`, or if any two pages share a title/description/FAQ question. Then:
+Then run:
 
 ```text
-npm run build         # runs prerender
-npm run seo:review    # asserts new-domain-only + uniqueness + word counts
+npm run build
+npm run seo:review
 ```
+
+Both must pass. Report the checklist in the final message:
+
+- Zero old-domain references (grep proof from `dist/`)
+- Old-host → new-host 301 configured in `vercel.json`
+- Canonicals + og:url self-referencing on new domain (per-route count)
+- Sitemap regenerated, only indexable URLs, all on new domain
+- robots.txt clean
+- Structured data validated
+- Metadata / social / manifest updated
+- CTR titles + descriptions shipped (per-route diff summary)
+- QuickAnswer + KeyTakeaways + expanded FAQ live on all tool pages
+- `npm run seo:review` green
 
 ## Files touched
 
-- `src/lib/routes.ts` — SITE_URL, per-route title/description rewrites, quickAnswer, keyTakeaways, expanded aeo
+- `src/lib/routes.ts` — rewrites, `quickAnswer`, `keyTakeaways`, expanded `aeo`
 - `src/components/QuickAnswer.tsx`, `src/components/KeyTakeaways.tsx` — new
-- `src/components/SeoPageShell.tsx` — mount QuickAnswer + KeyTakeaways
-- `src/pages/seo/index.tsx`, `src/pages/Index.tsx` — pass new props, extend copy
-- `src/components/LongFormContent.tsx` — targeted content extensions
-- `index.html` — sitewide JSON-LD + OG/Twitter URLs
-- `scripts/prerender.ts`, `scripts/generate-sitemap.ts`, `scripts/seo-review.ts` — new domain + assertions
-- `public/robots.txt`, `public/sitemap.xml` (regenerated)
-- `vercel.json` — host-based 301 from old Vercel domain
+- `src/components/SeoPageShell.tsx` — mount new blocks
+- `src/pages/seo/index.tsx`, `src/components/LongFormContent.tsx` — targeted content extensions
+- `src/pages/Index.tsx` — pass new props for home
+- `index.html` — final sweep of URLs / JSON-LD
+- `scripts/prerender.ts`, `scripts/generate-sitemap.ts`, `scripts/seo-review.ts` — new-domain + uniqueness + `dist/` grep + drop `<lastmod>`
+- `public/sitemap.xml` (regenerated), `public/robots.txt` (verify)
+- `vercel.json` — host-based 301
 
-## Acceptance
+## Out of scope (honest)
 
-- `rg carpetcostcalculator.vercel.app` returns 0 results in `src/`, `public/`, `scripts/`, `index.html`, `vercel.json`, and `dist/` after build.
-- Every prerendered `dist/<slug>/index.html` has unique title, description, canonical (`https://carpetcostcalc.site...`), FAQPage JSON-LD, and a visible Quick Answer block.
-- Old `carpetcostcalculator.vercel.app/<path>` responds 301 → `carpetcostcalc.site/<path>` (verified via `curl -I` after deploy).
-- `npm run seo:review` passes.
-
-## Out of scope (call out honestly)
-
-- DNS/registrar setup, GSC property verification for the new domain, and the "Change of Address" tool submission must be done by you in the Google Search Console UI — I can't do those from the sandbox. I'll tell you exactly which steps to click after deploy.
+- DNS/registrar changes, GSC property verification for `carpetcostcalc.site`, and submitting the "Change of Address" in Search Console must be done by you in the Google UI — I can't do those from the sandbox. I'll give you the exact clicks after deploy.
