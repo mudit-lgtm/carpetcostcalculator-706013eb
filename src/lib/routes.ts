@@ -67,6 +67,13 @@ export const ROUTES: RouteMeta[] = [
     description: "Free carpet installation cost calculator. Get instant 2026 estimates for rooms, stairs, and whole homes. Compare Lowe's & Home Depot prices.",
     geo: US, priority: "1.0", changefreq: "weekly",
     relatedSlugs: ["/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/lowes-vs-home-depot-carpet-installation/", "/cost-to-carpet-a-whole-house/"],
+    summary: "Carpet installation in the US costs $3.50-$11.00 per square foot installed in 2026, all-in with carpet, 6-8 lb pad, and pro labor. A 12×12 bedroom runs $500-$1,300, a full 1,500 sq ft home $5,250-$13,500, and 13 stairs $260-$910. Lowe's labor averages 5-10% cheaper than Home Depot; Home Depot wins on lifetime install warranty for LifeProof carpet.",
+    commonErrors: [
+      { mistake: "Forgetting the 10% waste factor", fix: "Always order 10% more carpet than raw room sq ft to cover seams, pattern matches and pull-in during stretch." },
+      { mistake: "Comparing carpet-only prices", fix: "Compare installed prices (carpet + pad + labor + removal). A $2/sq ft carpet quote can easily double once pad and labor are added." },
+      { mistake: "Skipping padding upgrade on stairs", fix: "Stairs need 7-8 lb rebond pad. Standard 6 lb pad voids most install warranties on staircases." },
+      { mistake: "Getting only one quote", fix: "Get 3 quotes — big-box (Lowe's or Home Depot) plus one local independent. Independents beat big-box by 10-20% on average." },
+    ],
     keyTakeaways: [
       "Carpet installation costs $3.50-$11.00 per sq ft installed in 2026 (carpet + pad + labor).",
       "A 12×12 room costs $500-$1,300; a 1,500 sq ft home runs $5,250-$13,500 installed.",
