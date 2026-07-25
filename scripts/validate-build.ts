@@ -1,0 +1,80 @@
+// Post-build guard: fails the deploy if sitemap, robots, or JSON-LD is broken.
+// Run: `tsx scripts/validate-build.ts` (wired into `predeploy` alongside seo-review).
+import { readFileSync, existsSync, readdirSync, statSync } from "fs";
+import { join, resolve } from "path";
+import { SITE_URL, ROUTES } from "../src/lib/routes";
+
+const dist = resolve("dist");
+const errors: string[] = [];
+const warn = (m: string) => console.log(`  ! ${m}`);
+const ok = (m: string) => console.log(`  ✓ ${m}`);
+const err = (m: string) => { errors.push(m); console.log(`  ✗ ${m}`); };
+
+if (!existsSync(dist)) { console.error("dist/ missing — run npm run build first"); process.exit(1); }
+
+// ── sitemap.xml ────────────────────────────────────────────────
+console.log("\n→ sitemap.xml");
+const sm = readFileSync(join(dist, "sitemap.xml"), "utf8");
+if (!/^<\?xml/.test(sm)) err("sitemap missing XML declaration");
+if (!sm.includes("<urlset")) err("sitemap missing <urlset>");
+const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (!locs.length) err("sitemap has no <loc> entries");
+for (const loc of locs) {
+  if (!loc.startsWith(SITE_URL)) err(`sitemap loc not on ${SITE_URL}: ${loc}`);
+  if (/carpetcostcalculator\.vercel\.app/.test(loc)) err(`sitemap references old domain: ${loc}`);
+}
+const dupSm = locs.filter((v, i) => locs.indexOf(v) !== i);
+if (dupSm.length) err(`duplicate sitemap entries: ${dupSm.join(", ")}`);
+const routePaths = new Set(ROUTES.map(r => `${SITE_URL}${r.path}`));
+for (const loc of locs) if (!routePaths.has(loc)) warn(`sitemap loc not in ROUTES: ${loc}`);
+ok(`${locs.length} URLs, all on ${SITE_URL}`);
+
+// ── robots.txt ─────────────────────────────────────────────────
+console.log("\n→ robots.txt");
+const robots = readFileSync(join(dist, "robots.txt"), "utf8");
+if (!/User-agent:\s*\*/i.test(robots)) err("robots.txt missing User-agent: *");
+if (/Disallow:\s*\/\s*$/m.test(robots)) err("robots.txt globally disallows /");
+const sitemapDirective = robots.match(/Sitemap:\s*(\S+)/i);
+if (!sitemapDirective) err("robots.txt missing Sitemap: directive");
+else if (!sitemapDirective[1].startsWith(SITE_URL)) err(`robots.txt sitemap wrong host: ${sitemapDirective[1]}`);
+ok("robots.txt valid");
+
+// ── JSON-LD across every prerendered HTML ──────────────────────
+console.log("\n→ JSON-LD");
+function walk(d: string): string[] {
+  const o: string[] = [];
+  for (const n of readdirSync(d)) {
+    const p = join(d, n); const s = statSync(p);
+    if (s.isDirectory()) o.push(...walk(p));
+    else if (n.endsWith(".html")) o.push(p);
+  }
+  return o;
+}
+const required = new Set(["BreadcrumbList"]);
+for (const file of walk(dist)) {
+  const html = readFileSync(file, "utf8");
+  const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  if (!blocks.length) { err(`${file}: no JSON-LD`); continue; }
+  const types = new Set<string>();
+  for (const b of blocks) {
+    try {
+      const parsed = JSON.parse(b[1]);
+      const items = Array.isArray(parsed) ? parsed : (parsed["@graph"] ? parsed["@graph"] : [parsed]);
+      for (const it of items) if (it && it["@type"]) types.add(String(it["@type"]));
+    } catch (e) { err(`${file}: invalid JSON-LD (${(e as Error).message})`); }
+  }
+  for (const t of required) if (!types.has(t)) err(`${file}: missing ${t}`);
+  const isTool = /\/(carpet-installation-cost-calculator|stair-carpet-calculator|multi-room-carpet-calculator|carpet-replacement-cost-calculator|lowes-carpet-installation-cost-calculator|\d+x\d+-room-carpet-cost|cost-to-carpet-a-whole-house)\//.test(file);
+  if (isTool && !types.has("SoftwareApplication") && !types.has("WebApplication")) {
+    warn(`${file}: tool page lacks SoftwareApplication/WebApplication`);
+  }
+  // URL sanity
+  for (const b of blocks) {
+    if (b[1].includes("carpetcostcalculator.vercel.app")) err(`${file}: JSON-LD references old domain`);
+  }
+}
+ok(`scanned all prerendered HTML files`);
+
+console.log("\n" + "=".repeat(60));
+if (errors.length) { console.error(`\n✗ Build validation FAILED — ${errors.length} error(s)`); process.exit(1); }
+console.log("\n✓ Build validation PASSED");
