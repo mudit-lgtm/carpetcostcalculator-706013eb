@@ -12,6 +12,8 @@ export interface RouteMeta {
   keywords?: string;
   aeo?: AeoQA[];
   keyTakeaways?: string[];
+  summary?: string;
+  commonErrors?: { mistake: string; fix: string }[];
   geo?: { country: string; currency: string; areaServed: string[] };
   relatedSlugs?: string[];
   category?: "calculator" | "compare" | "guide" | "policy";
