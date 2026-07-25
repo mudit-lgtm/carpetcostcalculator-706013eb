@@ -125,6 +125,12 @@ export const ROUTES: RouteMeta[] = [
     h1: "Stair Carpet Calculator — Cost to Carpet 13 Stairs (2026)",
     geo: US, priority: "0.9", changefreq: "weekly",
     relatedSlugs: ["/carpet-installation-cost-calculator/", "/multi-room-carpet-calculator/", "/cost-to-carpet-a-whole-house/", "/lowes-carpet-installation-cost-calculator/"],
+    summary: "Stair carpet is priced per step, not per square foot. 13 standard straight stairs cost $260-$910 installed in 2026 ($20-$70 per step) including carpet, 8 lb stair-rated pad and labor. Pie or winder treads add $10-$25 per step; runners save carpet but add skill premium.",
+    commonErrors: [
+      { mistake: "Pricing stairs per square foot", fix: "Stairs are priced per step. A 13-stair install is $20-$70/step regardless of tread width up to 36 inches." },
+      { mistake: "Using standard 6 lb pad on stairs", fix: "Use 7-8 lb stair-rated rebond pad. Standard pad compresses too fast under nosing traffic and voids most warranties." },
+      { mistake: "Choosing frieze or shag for stairs", fix: "Pick low-profile loop or short cut pile (28-40 oz nylon). High-pile styles show wear paths within 12 months." },
+    ],
     keyTakeaways: [
       "13 stairs cost $260-$910 to carpet installed — $20-$70 per step.",
       "Full coverage uses ~30 sq ft of carpet; a runner uses ~20 sq ft.",
