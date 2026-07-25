@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "carpetcostcalculator.vercel.app" }], "destination": "https://carpetcostcalc.site/:path*", "statusCode": 301 },
     { "source": "/calculator", "destination": "/carpet-installation-cost-calculator/", "statusCode": 308 },
     { "source": "/stairs", "destination": "/stair-carpet-calculator/", "statusCode": 308 },
     { "source": "/multi-room", "destination": "/multi-room-carpet-calculator/", "statusCode": 308 },
