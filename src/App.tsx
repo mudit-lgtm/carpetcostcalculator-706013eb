@@ -10,6 +10,7 @@ import {
   CalculatorPage, StairsPage, Room10x12Page, Room12x12Page, Room15x15Page, Room20x20Page,
   LowesVsHomeDepotPage, LowesPage, CostPerSqFtPage, CheapInstallPage, ThreeRooms399Page,
   ReplaceCarpetPage, WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
+  CommercialPage, CarpetVsHardwoodPage, PaddingPage,
 } from "./pages/seo";
 import { AboutPage, ContactPage, PrivacyPage, TermsPage, EditorialPage } from "./pages/policy";
 import { getRoute, LEGACY_SLUG_MAP } from "./lib/routes";
@@ -89,6 +90,14 @@ const App = () => (
           <Route path="/20x20-room-carpet-cost/" element={<Room20x20Page />} />
           <Route path="/carpet-cost-and-installation-faq" element={<FaqPage />} />
           <Route path="/carpet-cost-and-installation-faq/" element={<FaqPage />} />
+
+          {/* Newly added keyword pages (no year in slug) */}
+          <Route path="/commercial-carpet-installation-cost" element={<CommercialPage />} />
+          <Route path="/commercial-carpet-installation-cost/" element={<CommercialPage />} />
+          <Route path="/carpet-vs-hardwood-flooring-cost" element={<CarpetVsHardwoodPage />} />
+          <Route path="/carpet-vs-hardwood-flooring-cost/" element={<CarpetVsHardwoodPage />} />
+          <Route path="/carpet-padding-cost-guide" element={<PaddingPage />} />
+          <Route path="/carpet-padding-cost-guide/" element={<PaddingPage />} />
 
           {/* Legacy slug 301-style client redirects (vercel.json handles edge 308) */}
           <Route path="/calculator" element={legacyRedirect("/carpet-installation-cost-calculator/")} />

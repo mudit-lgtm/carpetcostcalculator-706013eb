@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Calculator, ArrowUpDown, Grid3X3, Home, Store, DollarSign, Repeat, Building2, MapPin, Tag, Percent } from "lucide-react";
+import { Calculator, ArrowUpDown, Grid3X3, Home, Store, DollarSign, Repeat, Building2, MapPin, Tag, Percent, Briefcase, Layers, Split } from "lucide-react";
 import { ROUTES, RouteMeta } from "@/lib/routes";
 
 const ICON_MAP: Record<string, any> = {
@@ -16,6 +16,9 @@ const ICON_MAP: Record<string, any> = {
   "/carpet-installation-near-me/": MapPin,
   "/3-rooms-of-carpet-for-399-deals/": Tag,
   "/99-dollar-carpet-installation-near-me/": Percent,
+  "/commercial-carpet-installation-cost/": Briefcase,
+  "/carpet-padding-cost-guide/": Layers,
+  "/carpet-vs-hardwood-flooring-cost/": Split,
 };
 
 const blurbFor = (r: RouteMeta) =>

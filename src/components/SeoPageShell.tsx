@@ -7,6 +7,7 @@ import { NativeBanner } from "@/components/NativeBanner";
 import { SEO } from "@/components/SEO";
 import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { SummaryBlock, CommonErrorsBlock } from "@/components/AnswerBlocks";
+import { ContextualLinks } from "@/components/ContextualLinks";
 import { RouteMeta, SITE_URL } from "@/lib/routes";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calculator, ShieldCheck, BadgeCheck } from "lucide-react";
@@ -87,6 +88,7 @@ export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webA
             <article className="min-w-0">
               {/* H1 + tool render first (from children), then supporting content */}
               {children}
+              <ContextualLinks currentPath={route.path} />
               <SummaryBlock text={route.summary} />
               {route.keyTakeaways?.length ? <KeyTakeaways items={route.keyTakeaways} /> : null}
               <CommonErrorsBlock items={route.commonErrors} />

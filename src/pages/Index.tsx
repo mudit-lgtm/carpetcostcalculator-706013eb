@@ -6,6 +6,7 @@ import { QuickNavigation } from "@/components/QuickNavigation";
 import { FlagshipCalculator } from "@/components/FlagshipCalculator";
 import { QuickCostReference } from "@/components/QuickCostReference";
 import { RelatedCalculators } from "@/components/RelatedCalculators";
+import { ROUTES } from "@/lib/routes";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -39,7 +40,12 @@ const Index = () => {
 
         {/* Related calculators — interlinking grid (replaces inline tools) */}
         <section className="py-8 px-4">
-          <div className="container mx-auto"><RelatedCalculators /></div>
+          <div className="container mx-auto">
+            <RelatedCalculators
+              title="All carpet calculators & guides"
+              slugs={ROUTES.filter(r => r.category === "calculator" || r.category === "compare" || r.category === "guide").filter(r => r.path !== "/").map(r => r.path)}
+            />
+          </div>
         </section>
 
         <FAQ />
