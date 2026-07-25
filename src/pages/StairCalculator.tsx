@@ -139,10 +139,10 @@ export const StairCalculator = () => {
 
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-4">
-            <h1 className="text-4xl font-bold flex items-center justify-center gap-3">
+            <h2 className="text-4xl font-bold flex items-center justify-center gap-3">
               <ArrowUpDown className="h-10 w-10 text-primary" />
               Stair Carpet Installation Cost Calculator 2026
-            </h1>
+            </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Calculate the cost to carpet stairs including straight, curved, L-shaped, and spiral staircases. 
               Get accurate estimates for runners and full coverage installations.
