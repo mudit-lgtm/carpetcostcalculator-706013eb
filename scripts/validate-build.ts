@@ -52,6 +52,8 @@ function walk(d: string): string[] {
 }
 const required = new Set(["BreadcrumbList"]);
 for (const file of walk(dist)) {
+  // Skip Google Search Console verification files and other tiny fixtures.
+  if (/google[0-9a-f]+\.html$/i.test(file)) continue;
   const html = readFileSync(file, "utf8");
   const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (!blocks.length) { err(`${file}: no JSON-LD`); continue; }
