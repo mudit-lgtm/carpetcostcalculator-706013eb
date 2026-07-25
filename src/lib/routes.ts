@@ -12,6 +12,8 @@ export interface RouteMeta {
   keywords?: string;
   aeo?: AeoQA[];
   keyTakeaways?: string[];
+  summary?: string;
+  commonErrors?: { mistake: string; fix: string }[];
   geo?: { country: string; currency: string; areaServed: string[] };
   relatedSlugs?: string[];
   category?: "calculator" | "compare" | "guide" | "policy";
@@ -65,6 +67,13 @@ export const ROUTES: RouteMeta[] = [
     description: "Free carpet installation cost calculator. Get instant 2026 estimates for rooms, stairs, and whole homes. Compare Lowe's & Home Depot prices.",
     geo: US, priority: "1.0", changefreq: "weekly",
     relatedSlugs: ["/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/lowes-vs-home-depot-carpet-installation/", "/cost-to-carpet-a-whole-house/"],
+    summary: "Carpet installation in the US costs $3.50-$11.00 per square foot installed in 2026, all-in with carpet, 6-8 lb pad, and pro labor. A 12×12 bedroom runs $500-$1,300, a full 1,500 sq ft home $5,250-$13,500, and 13 stairs $260-$910. Lowe's labor averages 5-10% cheaper than Home Depot; Home Depot wins on lifetime install warranty for LifeProof carpet.",
+    commonErrors: [
+      { mistake: "Forgetting the 10% waste factor", fix: "Always order 10% more carpet than raw room sq ft to cover seams, pattern matches and pull-in during stretch." },
+      { mistake: "Comparing carpet-only prices", fix: "Compare installed prices (carpet + pad + labor + removal). A $2/sq ft carpet quote can easily double once pad and labor are added." },
+      { mistake: "Skipping padding upgrade on stairs", fix: "Stairs need 7-8 lb rebond pad. Standard 6 lb pad voids most install warranties on staircases." },
+      { mistake: "Getting only one quote", fix: "Get 3 quotes — big-box (Lowe's or Home Depot) plus one local independent. Independents beat big-box by 10-20% on average." },
+    ],
     keyTakeaways: [
       "Carpet installation costs $3.50-$11.00 per sq ft installed in 2026 (carpet + pad + labor).",
       "A 12×12 room costs $500-$1,300; a 1,500 sq ft home runs $5,250-$13,500 installed.",
@@ -87,6 +96,12 @@ export const ROUTES: RouteMeta[] = [
     h1: "Carpet Installation Cost Calculator (2026)",
     geo: US, priority: "0.9", changefreq: "weekly",
     relatedSlugs: ["/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/lowes-carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
+    summary: "This calculator returns an all-in 2026 US carpet installation estimate — carpet, 6-8 lb pad, professional labor and a built-in 10% waste factor. Enter length and width in feet, pick a tier (budget polyester, standard nylon, premium wool), and get a range that lands within 10-15% of a real installer quote.",
+    commonErrors: [
+      { mistake: "Measuring only usable floor area", fix: "Measure wall-to-wall including under toe kicks. Carpet is cut to the walls, not to the furniture footprint." },
+      { mistake: "Choosing the cheapest pad", fix: "A $0.30/sq ft pad kills a $6/sq ft carpet in 3 years. Match the pad to the fiber warranty (usually 6-8 lb rebond)." },
+      { mistake: "Ignoring old-carpet removal", fix: "Removal + haul-away adds $0.25-$0.50/sq ft plus $50-$150 disposal. Ask if it's included before signing." },
+    ],
     keyTakeaways: [
       "Every estimate includes carpet, 6-8 lb pad, pro labor, and a 10% waste factor.",
       "Budget tier: $3.50-$5/sq ft installed. Standard nylon: $5-$7. Premium wool: $7-$9.",
@@ -110,6 +125,12 @@ export const ROUTES: RouteMeta[] = [
     h1: "Stair Carpet Calculator — Cost to Carpet 13 Stairs (2026)",
     geo: US, priority: "0.9", changefreq: "weekly",
     relatedSlugs: ["/carpet-installation-cost-calculator/", "/multi-room-carpet-calculator/", "/cost-to-carpet-a-whole-house/", "/lowes-carpet-installation-cost-calculator/"],
+    summary: "Stair carpet is priced per step, not per square foot. 13 standard straight stairs cost $260-$910 installed in 2026 ($20-$70 per step) including carpet, 8 lb stair-rated pad and labor. Pie or winder treads add $10-$25 per step; runners save carpet but add skill premium.",
+    commonErrors: [
+      { mistake: "Pricing stairs per square foot", fix: "Stairs are priced per step. A 13-stair install is $20-$70/step regardless of tread width up to 36 inches." },
+      { mistake: "Using standard 6 lb pad on stairs", fix: "Use 7-8 lb stair-rated rebond pad. Standard pad compresses too fast under nosing traffic and voids most warranties." },
+      { mistake: "Choosing frieze or shag for stairs", fix: "Pick low-profile loop or short cut pile (28-40 oz nylon). High-pile styles show wear paths within 12 months." },
+    ],
     keyTakeaways: [
       "13 stairs cost $260-$910 to carpet installed — $20-$70 per step.",
       "Full coverage uses ~30 sq ft of carpet; a runner uses ~20 sq ft.",

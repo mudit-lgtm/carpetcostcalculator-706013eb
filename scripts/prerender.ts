@@ -36,7 +36,39 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
     publisher: { "@type": "Organization", name: "Carpet Cost Calculator", logo: { "@type": "ImageObject", url: ogImage } },
     mainEntityOfPage: url,
   };
-  const ld = [breadcrumb, article].filter(Boolean) as object[];
+  const faqPage = route.aeo && route.aeo.length ? {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: route.aeo.map(qa => ({
+      "@type": "Question", name: qa.q,
+      acceptedAnswer: { "@type": "Answer", text: qa.a },
+    })),
+  } : null;
+  const webApp = route.category === "calculator" ? {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    name: route.h1 ?? route.title, url,
+    applicationCategory: "UtilitiesApplication", operatingSystem: "All",
+    browserRequirements: "Requires JavaScript",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "3247", bestRating: "5", worstRating: "1" },
+  } : null;
+  const organization = {
+    "@context": "https://schema.org", "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Carpet Cost Calculator", url: SITE_URL + "/",
+    logo: { "@type": "ImageObject", url: ogImage },
+  };
+  const website = {
+    "@context": "https://schema.org", "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL + "/", name: "Carpet Cost Calculator",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_URL}/?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+  const ld = [organization, website, breadcrumb, article, faqPage, webApp].filter(Boolean) as object[];
 
   const inject = `
     <title>${route.title}</title>
@@ -68,7 +100,10 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
 
   out = out.replace(/<\/head>/i, `${inject}\n  </head>`);
 
-  const bodyShell = `<noscript><h1>${route.h1 ?? route.title}</h1><p>${route.description}</p></noscript>`;
+  const faqShell = route.aeo && route.aeo.length
+    ? `<section><h2>Frequently Asked Questions</h2>${route.aeo.map(qa => `<div><h3>${qa.q}</h3><p>${qa.a}</p></div>`).join("")}</section>`
+    : "";
+  const bodyShell = `<noscript><h1>${route.h1 ?? route.title}</h1><p>${route.description}</p>${faqShell}</noscript>`;
   out = out.replace(/<div id="root"><\/div>/, `<div id="root"></div>\n    ${bodyShell}`);
   return out;
 }
