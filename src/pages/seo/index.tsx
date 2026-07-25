@@ -23,6 +23,103 @@ const HOWTO_CALCULATOR = {
 };
 
 // ============================================================
+// /commercial-carpet-installation-cost/
+// ============================================================
+export const CommercialPage = () => {
+  const r = getRoute("/commercial-carpet-installation-cost/");
+  return (
+    <SeoPageShell route={r} faq={r.aeo} webApp>
+      <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Estimate <Highlight>commercial carpet installation cost</Highlight> for offices, retail, churches, gyms and hospitality — glue-down broadloom or carpet tile.</p>
+      <div className="mt-6"><FlagshipCalculator /></div>
+      <InstantAnswer>
+        Commercial carpet installation costs <Highlight>$2.50-$7.00 per square foot installed</Highlight> in 2026 — offices $3.50-$5.50, retail/churches $2.50-$4.50, hospitality $5.00-$7.00. Carpet tile runs $3-$6/sq ft installed; broadloom $2.50-$5.50.
+      </InstantAnswer>
+      <ProseBlock>
+        <h2>Commercial vs residential carpet pricing</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Space</th><th>$/sq ft installed</th><th>Typical spec</th></tr></thead>
+          <tbody>
+            <tr><td>Office (open plan)</td><td>$3.50-$5.50</td><td>Carpet tile, 26-32 oz nylon</td></tr>
+            <tr><td>Retail store</td><td>$2.50-$4.50</td><td>Glue-down broadloom, olefin/nylon</td></tr>
+            <tr><td>Church / school</td><td>$3.00-$5.00</td><td>Direct glue, 28 oz nylon</td></tr>
+            <tr><td>Hospitality / lobby</td><td>$5.00-$7.00</td><td>Patterned broadloom, wool blend</td></tr>
+            <tr><td>Gym / fitness</td><td>$3.00-$5.00</td><td>Solution-dyed olefin tile</td></tr>
+          </tbody>
+        </ResponsiveTable>
+        <p>Need residential pricing instead? Use our <InternalLink to="/carpet-installation-cost-calculator/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. For office or retail floors that already have carpet, see the <InternalLink to="/carpet-replacement-cost-calculator/">carpet replacement cost calculator</InternalLink>.</p>
+      </ProseBlock>
+      <AeoBlock qa={r.aeo!} />
+      <RelatedCalculators slugs={r.relatedSlugs} />
+    </SeoPageShell>
+  );
+};
+
+// ============================================================
+// /carpet-vs-hardwood-flooring-cost/
+// ============================================================
+export const CarpetVsHardwoodPage = () => {
+  const r = getRoute("/carpet-vs-hardwood-flooring-cost/");
+  return (
+    <SeoPageShell route={r} faq={r.aeo}>
+      <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Side-by-side <Highlight>carpet vs hardwood flooring cost</Highlight> — up-front price, lifespan, resale value, and where each flooring wins in a US home.</p>
+      <div className="mt-6"><FlagshipCalculator /></div>
+      <InstantAnswer>
+        Carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is 50-70% cheaper up front, but hardwood lasts 3-5× longer and adds 3-5% to home resale value.
+      </InstantAnswer>
+      <ProseBlock>
+        <h2>Cost comparison at a glance</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Factor</th><th>Carpet</th><th>Hardwood</th></tr></thead>
+          <tbody>
+            <tr><td>Installed cost</td><td>$3.50-$11/sq ft</td><td>$8-$25/sq ft</td></tr>
+            <tr><td>Lifespan</td><td>7-12 years</td><td>25-100 years</td></tr>
+            <tr><td>Resale value add</td><td>0-1%</td><td>3-5%</td></tr>
+            <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
+          </tbody>
+        </ResponsiveTable>
+        <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
+      </ProseBlock>
+      <AeoBlock qa={r.aeo!} />
+      <RelatedCalculators slugs={r.relatedSlugs} />
+    </SeoPageShell>
+  );
+};
+
+// ============================================================
+// /carpet-padding-cost-guide/
+// ============================================================
+export const PaddingPage = () => {
+  const r = getRoute("/carpet-padding-cost-guide/");
+  return (
+    <SeoPageShell route={r} faq={r.aeo}>
+      <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Full 2026 <Highlight>carpet padding cost guide</Highlight> — rebond vs memory foam pricing by density, thickness, and warranty spec.</p>
+      <div className="mt-6"><FlagshipCalculator /></div>
+      <InstantAnswer>
+        Carpet padding costs <Highlight>$0.30-$1.20 per square foot</Highlight> in 2026. Standard 6-8 lb rebond is $0.30-$0.80; memory foam and moisture-barrier pads run $0.80-$1.20. Most warranties require a 6 lb minimum density, and stairs need 7-8 lb.
+      </InstantAnswer>
+      <ProseBlock>
+        <h2>Padding price by density and type</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Type</th><th>Density</th><th>$/sq ft</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td>Standard rebond</td><td>6 lb</td><td>$0.30-$0.50</td><td>Bedrooms, low traffic</td></tr>
+            <tr><td>Premium rebond</td><td>8 lb</td><td>$0.50-$0.80</td><td>Stairs, family rooms</td></tr>
+            <tr><td>Memory foam</td><td>4-5 lb</td><td>$0.80-$1.20</td><td>Master suite, offices</td></tr>
+            <tr><td>Moisture-barrier</td><td>8 lb</td><td>$0.80-$1.20</td><td>Basements, pets</td></tr>
+          </tbody>
+        </ResponsiveTable>
+        <p>Padding is baked into every quote in the <InternalLink to="/carpet-installation-cost-calculator/">carpet installation cost calculator</InternalLink>. If you're re-carpeting stairs, check the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> which auto-selects 8 lb stair-rated pad.</p>
+      </ProseBlock>
+      <AeoBlock qa={r.aeo!} />
+      <RelatedCalculators slugs={r.relatedSlugs} />
+    </SeoPageShell>
+  );
+};
+
+// ============================================================
 // /carpet-installation-cost-calculator/
 // ============================================================
 export const CalculatorPage = () => {
