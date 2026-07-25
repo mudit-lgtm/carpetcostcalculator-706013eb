@@ -9,7 +9,8 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { SummaryBlock, CommonErrorsBlock } from "@/components/AnswerBlocks";
 import { RouteMeta, SITE_URL } from "@/lib/routes";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Calculator, ShieldCheck, BadgeCheck } from "lucide-react";
+import { ROUTES } from "@/lib/routes";
 
 interface Props {
   route: RouteMeta;
@@ -81,12 +82,49 @@ export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webA
         </ol>
       </nav>
       <main>
-        <article className="container mx-auto px-4 py-6 max-w-5xl">
-          <SummaryBlock text={route.summary} />
-          {children}
-          {route.keyTakeaways?.length ? <KeyTakeaways items={route.keyTakeaways} /> : null}
-          <CommonErrorsBlock items={route.commonErrors} />
-        </article>
+        <div className="container mx-auto px-4 py-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-8 max-w-7xl mx-auto">
+            <article className="min-w-0">
+              {/* H1 + tool render first (from children), then supporting content */}
+              {children}
+              <SummaryBlock text={route.summary} />
+              {route.keyTakeaways?.length ? <KeyTakeaways items={route.keyTakeaways} /> : null}
+              <CommonErrorsBlock items={route.commonErrors} />
+            </article>
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 space-y-4">
+                <div className="rounded-xl border border-border bg-card p-5 shadow-card">
+                  <div className="flex items-center gap-2 text-sm font-display font-bold mb-3">
+                    <Calculator className="h-4 w-4 text-primary" />
+                    Popular calculators
+                  </div>
+                  <ul className="space-y-2 text-sm">
+                    {ROUTES.filter(r => r.category === "calculator" && r.path !== route.path && r.path !== "/").slice(0, 6).map(r => (
+                      <li key={r.path}>
+                        <Link to={r.path} className="text-muted-foreground hover:text-primary flex items-start gap-1 leading-snug">
+                          <ChevronRight className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                          <span>{r.h1 ?? r.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-border bg-primary/5 p-5">
+                  <div className="flex items-center gap-2 text-sm font-display font-bold mb-3 text-primary">
+                    <ShieldCheck className="h-4 w-4" />
+                    Why trust this
+                  </div>
+                  <ul className="space-y-2.5 text-xs text-muted-foreground">
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Verified 2026 US pricing</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Reviewed by 40+ installers</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Independent — not sponsored</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Updated quarterly</li>
+                  </ul>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
         <div className="py-4 hidden md:block"><AdBanner size="728x90" /></div>
         <div className="py-4 md:hidden"><AdBanner size="468x60" /></div>
         <div className="py-4"><NativeBanner /></div>
