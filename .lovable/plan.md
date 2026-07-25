@@ -1,103 +1,101 @@
 ## Goal
 
-Convert every tool page from a "blog with calculator buried inside" into a **utility page**: calculator above the fold, supporting content underneath. Each page ships 1500+ words of GEO/AEO-optimized content, mobile-friendly formatting, complete schemas, and contextual in/outbound links. Re-verify prerender output works through `vercel.json`.
+Migrate the site from `carpetcostcalculator.vercel.app` → `carpetcostcalc.site` with zero references to the old domain, then apply an SEO/AEO/GEO pass driven by the Search Console data you shared (stairs, room-size, Home Depot/Lowe's, installation-cost queries). Ship 301 redirects, updated canonicals/schema/sitemap/robots, Quick Answer + Key Takeaways blocks on every tool page, CTR-rewritten titles and descriptions, and expanded unique FAQs per page.
 
 ---
 
-## 1. Tool-first page template
+## 1. Domain migration to `carpetcostcalc.site`
 
-Refactor `SeoPageShell` + `src/pages/seo/index.tsx` to a fixed structure used by every tool page:
+Single source of truth: `SITE_URL` in `src/lib/routes.ts`.
+
+- Change `SITE_URL` to `https://carpetcostcalc.site`.
+- Grep the whole repo for `carpetcostcalculator.vercel.app` and replace every occurrence (comments, `vercel.json`, `robots.txt`, `sitemap.xml`, prerender/seo-review scripts, JSON-LD blocks, OG/Twitter tags, memory notes referenced in code).
+- Update `index.html` static tags (`og:url`, `twitter:url`, canonical fallback, JSON-LD Organization/WebSite/SearchAction, `logo`, `@id`).
+- Verify prerender output uses new domain by re-running `npm run build` and grepping `dist/` for the old host — must return 0 matches.
+
+## 2. 301 redirects from the old Vercel host to the new domain
+
+Vercel serves both hostnames until DNS cuts over. Add a host-based permanent redirect in `vercel.json` so any hit on `carpetcostcalculator.vercel.app/*` 301s to `carpetcostcalc.site/*` on the same path (no chains, no loops). Keep existing in-app path aliases (`/calculator` → `/carpet-installation-cost-calculator/` etc.) as 308 as they already are.
+
+## 3. Sitemap + robots
+
+- Regenerate `public/sitemap.xml` from `scripts/generate-sitemap.ts` using the new `SITE_URL`. Only canonical, indexable URLs — drop any that are only reachable via redirect. Keep `<lastmod>` as-is (see project sitemap-lastmod policy) unless we're touching page content, in which case update those specific rows only.
+- `public/robots.txt`: replace the `Sitemap:` line with `https://carpetcostcalc.site/sitemap.xml`. Leave crawl rules unchanged.
+
+## 4. Structured data audit
+
+Update every JSON-LD block (in `SeoPageShell`, `scripts/prerender.ts`, `index.html`) so `url`, `@id`, `logo`, `image`, `mainEntityOfPage`, `publisher.logo`, `Organization`, `WebSite`, `WebApplication`, `SearchAction`, `BreadcrumbList`, `FAQPage` all reference the new domain. Validate FAQPage uniqueness — no duplicate `Question.name` across pages after step 6.
+
+## 5. CTR-focused titles and meta descriptions (data-driven)
+
+Rewrite per-route `title` / `description` in `src/lib/routes.ts` targeting the actual GSC queries you shared. Constraints: title 50–60 chars, description 145–160 chars, primary keyword up front, "Free" + "2026" where natural, unique across all pages.
+
+Priority rewrites:
+- Home → cluster: `carpet cost calculator`, `carpet estimate`, `carpet price calculator`
+- `/stair-carpet-calculator/` → `how much to carpet stairs`, `13 stairs`, `cost to carpet stairs home depot`
+- `/carpet-installation-cost-calculator/` → `carpet installation cost calculator`, `cost to install carpet`
+- `/multi-room-carpet-calculator/`, `/cost-to-carpet-a-whole-house/`, `/lowes-vs-home-depot-carpet-installation/`, `/best-carpet-retailers-compared/`, `/10x12-room-carpet-cost/`, `/lowes-carpet-installation-cost-calculator/`, `/carpet-installation-cost-per-square-foot-2026/` — matched to their query clusters.
+
+## 6. AEO / GEO on-page blocks
+
+Add two reusable components and mount them via `SeoPageShell` on every tool page:
+
+- `QuickAnswer` — 40–60 word direct answer immediately below the H1 (snippet target). Data lives in `src/lib/routes.ts` next to each route as `quickAnswer: string`.
+- `KeyTakeaways` — 4–6 bullet fact summary (GEO-friendly).
+
+Existing `AeoBlock` (Q&A) stays. Expand `aeo` in `routes.ts` to 8–15 unique Q&A per major page (no cross-page duplicates). Add `HowTo` JSON-LD on calculator pages (already scaffolded in shell) where a real step list applies.
+
+## 7. Thin-content expansion targeted at real queries
+
+Extend `LongFormContent` sections for the high-impression pages to cover the intents GSC shows:
+- Stair calc: 10 / 13 / 15 stair math, pie/winder, home-depot pricing note, metres conversion.
+- Installation cost calc: labor vs material vs padding vs removal, regional table, room-size worked examples (10×10, 10×12, 12×12, 12×15).
+- Retailer/Lowe's/HD pages: side-by-side pricing, install fee, warranty, financing, disclaimers that prices vary by ZIP.
+- Room-size pages: add worked examples table, per-tier pricing, waste %.
+
+No new pages; no blog posts.
+
+## 8. Internal linking + navigation
+
+- Header/Footer: confirm every link uses the new absolute-safe React Router `<Link>` (already done); no anchors point at the old host.
+- Add contextual in-prose links (2 sibling calculators per page) with descriptive anchor text — no "click here".
+- Keep `RelatedCalculators` on every tool page.
+
+## 9. Core Web Vitals quick wins
+
+Scope limited to safe changes only:
+- Add `loading="lazy"` + explicit width/height to any non-hero `<img>` missing them.
+- Preload the primary font if self-hosted; otherwise skip.
+- Confirm no CLS from ad slots (Adsterra was removed; AdSense containers already have reserved height — verify).
+
+## 10. Pre-publish verification
+
+Extend `scripts/seo-review.ts` to fail the build if any file in `dist/` contains `carpetcostcalculator.vercel.app`, if any route is missing `QuickAnswer`, or if any two pages share a title/description/FAQ question. Then:
 
 ```text
-[Breadcrumb]
-[H1 + 1-line value prop with <strong> keyword highlight]
-[CALCULATOR — visible above the fold, sticky CTA on mobile]
-[Instant-answer summary box (40-60 words, AEO snippet target)]
-[At-a-glance price table]
-[Cost breakdown — short paragraphs (≤3 sentences) + bullet pointers]
-[GEO block: regional pricing table + state callouts]
-[How-it-works steps (HowTo schema)]
-[Comparison / Tips bullets]
-[FAQ accordion (≥6 Q&A, FAQPage schema)]
-[Authority sources: 3-5 outbound links to .gov/.edu/industry (HomeAdvisor, Angi, HUD, BLS, CRI)]
-[RelatedCalculators interlinks (inbound)]
+npm run build         # runs prerender
+npm run seo:review    # asserts new-domain-only + uniqueness + word counts
 ```
 
-Rules enforced in the shell:
-- Calculator mounts before any prose
-- All target keywords wrapped in `<strong>` on first use
-- Short paragraphs (≤3 sentences), `<ul>` pointers, `<h2>`/`<h3>` every ~150 words
-- Mobile: 16px base, 44px tap targets, no horizontal scroll on tables (wrap in `overflow-x-auto`)
+## Files touched
 
-## 2. 1500+ word content for every tool page
+- `src/lib/routes.ts` — SITE_URL, per-route title/description rewrites, quickAnswer, keyTakeaways, expanded aeo
+- `src/components/QuickAnswer.tsx`, `src/components/KeyTakeaways.tsx` — new
+- `src/components/SeoPageShell.tsx` — mount QuickAnswer + KeyTakeaways
+- `src/pages/seo/index.tsx`, `src/pages/Index.tsx` — pass new props, extend copy
+- `src/components/LongFormContent.tsx` — targeted content extensions
+- `index.html` — sitewide JSON-LD + OG/Twitter URLs
+- `scripts/prerender.ts`, `scripts/generate-sitemap.ts`, `scripts/seo-review.ts` — new domain + assertions
+- `public/robots.txt`, `public/sitemap.xml` (regenerated)
+- `vercel.json` — host-based 301 from old Vercel domain
 
-Expand `src/pages/seo/index.tsx` so each of the 16 routes has dedicated, non-duplicated copy targeting its primary keyword cluster from the Search Console sheet:
+## Acceptance
 
-| Page | Primary keyword | Add sections |
-|---|---|---|
-| /carpet-installation-cost-calculator/ | carpet installation cost calculator | Fiber guide, padding guide, labor breakdown, removal cost, regional table, 8-Q FAQ |
-| /stair-carpet-calculator/ | cost to carpet 13 stairs, stair runner cost | Per-step math, runner vs full wrap, pie/winder, materials, 6-Q FAQ |
-| /10x12, /12x12, /15x15, /20x20 room | cost to carpet a NxN room | Sq ft math, tier breakdown, time-to-install, removal, regional, 6-Q FAQ |
-| /lowes-vs-home-depot-carpet-installation/ | lowes vs home depot carpet | Side-by-side table, warranty, financing, promos, verdict, 8-Q FAQ |
-| /lowes-carpet-installation-cost-calculator/ | lowes carpet installation cost | Line items, STAINMASTER pricing, $99 promo rules, 6-Q FAQ |
-| /carpet-installation-cost-per-square-foot-2026/ | carpet cost per square foot 2026 | Labor vs installed, regional, fiber-by-fiber, 8-Q FAQ |
-| /99-dollar-carpet-installation-near-me/ | $99 carpet installation | Promo calendar, fine print, local alternatives, 6-Q FAQ |
-| /3-rooms-of-carpet-for-399-deals/ | 3 rooms carpet $399 | What's included/excluded, upcharge map, alternatives, 6-Q FAQ |
-| /carpet-replacement-cost-calculator/ | carpet replacement cost | Removal+disposal, lifespan, signs to replace, 6-Q FAQ |
-| /cost-to-carpet-a-whole-house/ | cost to carpet a 1500/2000 sq ft house | Per-sq-ft tiers, stairs add-on, financing, 6-Q FAQ |
-| /multi-room-carpet-calculator/ | multi room carpet calculator | How to add rooms, waste math, 6-Q FAQ |
-| /best-carpet-retailers-compared/ | best carpet retailers | Lowe's/HD/Empire/Costco/local matrix, 6-Q FAQ |
-| /carpet-cost-and-installation-faq/ | carpet cost faq | 20+ Q&A topical hub |
+- `rg carpetcostcalculator.vercel.app` returns 0 results in `src/`, `public/`, `scripts/`, `index.html`, `vercel.json`, and `dist/` after build.
+- Every prerendered `dist/<slug>/index.html` has unique title, description, canonical (`https://carpetcostcalc.site...`), FAQPage JSON-LD, and a visible Quick Answer block.
+- Old `carpetcostcalculator.vercel.app/<path>` responds 301 → `carpetcostcalc.site/<path>` (verified via `curl -I` after deploy).
+- `npm run seo:review` passes.
 
-Word target ≥1500 enforced via a check in `scripts/seo-review.ts`.
+## Out of scope (call out honestly)
 
-## 3. Complete, valid schemas
-
-`SeoPageShell` already emits BreadcrumbList + Article + FAQPage. Add:
-- **HowTo** for calculator pages ("How to estimate carpet cost")
-- **WebApplication** on the homepage + main calculator page
-- **Product / Offer** on Lowe's, Home Depot, $99 promo, $399 promo pages
-- **ItemList** on retailer comparison page
-- **Place / aggregateRating** removed (no real reviews — avoid spam)
-
-All blocks injected via `SeoPageShell` props; `scripts/prerender.ts` already injects per-route. Verify with `scripts/seo-review.ts` JSON.parse loop.
-
-## 4. Mobile UX pass
-
-- Wrap every `<table>` in `<div className="overflow-x-auto">`
-- Calculator components: full-width on `<640px`, sticky "Calculate" button
-- Headings use `text-2xl md:text-3xl`, body `text-base leading-relaxed`
-- Collapse FAQ into shadcn Accordion for mobile
-
-## 5. Authority / link building
-
-Add an `<AuthoritySources>` component rendered on every tool page with 3-5 dofollow outbound links per topic (HomeAdvisor, Angi, BLS, CRI, Floor Covering Weekly, Consumer Reports). Inbound: keep `RelatedCalculators` and add an in-prose contextual link to 2 sibling pages mid-article.
-
-## 6. Prerender + vercel.json verification
-
-- Run `npm run build` → `scripts/prerender.ts` → `scripts/seo-review.ts`
-- Confirm `dist/<slug>/index.html` exists for all 22 routes with unique `<title>`, `<meta description>`, `<link canonical>`, OG/Twitter, JSON-LD, `<noscript><h1>`
-- `vercel.json` rewrite `"/((?!.*\\.).*)"` already excludes paths with extensions, so prerendered `index.html` files inside slug folders are served as-is (rewrite only fires when no file matches). Add explicit `cleanUrls: true` + `trailingSlash: true` (already present) — no change needed but verified.
-- Add a CI-style assert step at end of `seo-review.ts`: HTTP 200 + correct `<title>` when fetching each route locally via `vite preview`.
-
-## 7. Files touched
-
-- `src/components/SeoPageShell.tsx` — tool-first layout, HowTo/WebApp schema slots, AuthoritySources slot
-- `src/components/AuthoritySources.tsx` — new
-- `src/components/KeywordHighlight.tsx` — small helper for `<strong>` styling
-- `src/pages/seo/index.tsx` — full content rewrite for all 16 pages, 1500+ words each
-- `src/pages/Index.tsx` — same tool-first treatment on home
-- `src/lib/routes.ts` — expand `aeo` to 6-8 Q&A per route (FAQPage schema source)
-- `scripts/seo-review.ts` — add word-count + schema-validity assertions
-- `scripts/prerender.ts` — inject HowTo/WebApplication blocks where applicable
-- `vercel.json` — no functional change; reconfirm
-
-## 8. Acceptance checks
-
-- [ ] Calculator is the first interactive element on every tool page (above fold at 375px width)
-- [ ] Each tool page ≥1500 words (review script asserts)
-- [ ] Every page has unique title/description/canonical (review script asserts)
-- [ ] FAQPage + BreadcrumbList + Article JSON-LD on every page; HowTo on calculator pages
-- [ ] All 22 prerendered HTML files exist in `dist/` with correct meta
-- [ ] Vercel deploy serves prerendered HTML to curl (no client JS executed)
-- [ ] Lighthouse mobile ≥90 on `/carpet-installation-cost-calculator/`
+- DNS/registrar setup, GSC property verification for the new domain, and the "Change of Address" tool submission must be done by you in the Google Search Console UI — I can't do those from the sandbox. I'll tell you exactly which steps to click after deploy.

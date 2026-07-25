@@ -1,6 +1,6 @@
 // Single source of truth for all routes — used by SEO, sitemap, prerender, header, footer.
 
-export const SITE_URL = "https://carpetcostcalculator.vercel.app";
+export const SITE_URL = "https://carpetcostcalc.site";
 
 export interface AeoQA { q: string; a: string }
 export interface RouteMeta {
