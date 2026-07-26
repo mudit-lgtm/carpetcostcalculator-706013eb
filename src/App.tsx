@@ -45,6 +45,13 @@ const SlugRedirector = () => {
   return null;
 };
 
+// Reset scroll to top on every route change so pages don't open mid-scroll (near footer).
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [pathname]);
+  return null;
+};
+
 const legacyRedirect = (to: string) => <Navigate to={to} replace />;
 
 const App = () => (
@@ -53,6 +60,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <SlugRedirector />
         <Routes>
           <Route path="/" element={<Index />} />
@@ -72,6 +80,8 @@ const App = () => (
           <Route path="/lowes-carpet-installation-cost-calculator/" element={<LowesPage />} />
           <Route path="/carpet-installation-cost-per-square-foot" element={<CostPerSqFtPage />} />
           <Route path="/carpet-installation-cost-per-square-foot/" element={<CostPerSqFtPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026/" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
           <Route path="/99-dollar-carpet-installation-near-me" element={<CheapInstallPage />} />
           <Route path="/99-dollar-carpet-installation-near-me/" element={<CheapInstallPage />} />
           <Route path="/3-rooms-of-carpet-for-399-deals" element={<ThreeRooms399Page />} />
