@@ -14,6 +14,7 @@
     { "source": "/lowes-vs-home-depot", "destination": "/lowes-vs-home-depot-carpet-installation/", "statusCode": 308 },
     { "source": "/lowes-carpet-installation", "destination": "/lowes-carpet-installation-cost-calculator/", "statusCode": 308 },
     { "source": "/installation-cost-per-sq-ft", "destination": "/carpet-installation-cost-per-square-foot/", "statusCode": 308 },
+    { "source": "/carpet-installation-cost-per-square-foot-2026", "destination": "/carpet-installation-cost-per-square-foot/", "statusCode": 308 },
     { "source": "/cheap-carpet-installation", "destination": "/99-dollar-carpet-installation-near-me/", "statusCode": 308 },
     { "source": "/3-rooms-carpet-399", "destination": "/3-rooms-of-carpet-for-399-deals/", "statusCode": 308 },
     { "source": "/replace-carpet-cost", "destination": "/carpet-replacement-cost-calculator/", "statusCode": 308 },

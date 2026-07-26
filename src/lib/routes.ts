@@ -59,6 +59,9 @@ export const LEGACY_SLUG_MAP: Record<string, string> = {
   "/20x20-room": "/20x20-room-carpet-cost/",
   "/faq/": "/carpet-cost-and-installation-faq/",
   "/faq": "/carpet-cost-and-installation-faq/",
+  // Removed year from slug — old indexed URL still redirects
+  "/carpet-installation-cost-per-square-foot-2026/": "/carpet-installation-cost-per-square-foot/",
+  "/carpet-installation-cost-per-square-foot-2026": "/carpet-installation-cost-per-square-foot/",
 };
 
 export const ROUTES: RouteMeta[] = [
