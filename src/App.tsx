@@ -45,6 +45,13 @@ const SlugRedirector = () => {
   return null;
 };
 
+// Reset scroll to top on every route change so pages don't open mid-scroll (near footer).
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [pathname]);
+  return null;
+};
+
 const legacyRedirect = (to: string) => <Navigate to={to} replace />;
 
 const App = () => (
@@ -53,6 +60,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <SlugRedirector />
         <Routes>
           <Route path="/" element={<Index />} />
@@ -70,8 +78,10 @@ const App = () => (
           <Route path="/lowes-vs-home-depot-carpet-installation/" element={<LowesVsHomeDepotPage />} />
           <Route path="/lowes-carpet-installation-cost-calculator" element={<LowesPage />} />
           <Route path="/lowes-carpet-installation-cost-calculator/" element={<LowesPage />} />
-          <Route path="/carpet-installation-cost-per-square-foot-2026" element={<CostPerSqFtPage />} />
-          <Route path="/carpet-installation-cost-per-square-foot-2026/" element={<CostPerSqFtPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot" element={<CostPerSqFtPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot/" element={<CostPerSqFtPage />} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
+          <Route path="/carpet-installation-cost-per-square-foot-2026/" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
           <Route path="/99-dollar-carpet-installation-near-me" element={<CheapInstallPage />} />
           <Route path="/99-dollar-carpet-installation-near-me/" element={<CheapInstallPage />} />
           <Route path="/3-rooms-of-carpet-for-399-deals" element={<ThreeRooms399Page />} />
@@ -112,8 +122,8 @@ const App = () => (
           <Route path="/lowes-vs-home-depot/" element={legacyRedirect("/lowes-vs-home-depot-carpet-installation/")} />
           <Route path="/lowes-carpet-installation" element={legacyRedirect("/lowes-carpet-installation-cost-calculator/")} />
           <Route path="/lowes-carpet-installation/" element={legacyRedirect("/lowes-carpet-installation-cost-calculator/")} />
-          <Route path="/installation-cost-per-sq-ft" element={legacyRedirect("/carpet-installation-cost-per-square-foot-2026/")} />
-          <Route path="/installation-cost-per-sq-ft/" element={legacyRedirect("/carpet-installation-cost-per-square-foot-2026/")} />
+          <Route path="/installation-cost-per-sq-ft" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
+          <Route path="/installation-cost-per-sq-ft/" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
           <Route path="/cheap-carpet-installation" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
           <Route path="/cheap-carpet-installation/" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
           <Route path="/3-rooms-carpet-399" element={legacyRedirect("/3-rooms-of-carpet-for-399-deals/")} />

@@ -15,11 +15,26 @@ interface Room {
   width: string;
 }
 
-export const MultiRoomCalculator = () => {
-  const [rooms, setRooms] = useState<Room[]>([
-    { id: '1', name: 'Living Room', length: '', width: '' },
-    { id: '2', name: 'Bedroom 1', length: '', width: '' }
-  ]);
+interface MultiRoomCalculatorProps {
+  mode?: "multi" | "whole-house";
+}
+
+const WHOLE_HOUSE_SEED: Room[] = [
+  { id: '1', name: 'Living Room',   length: '18', width: '14' },
+  { id: '2', name: 'Master Bedroom', length: '14', width: '13' },
+  { id: '3', name: 'Bedroom 2',     length: '12', width: '11' },
+  { id: '4', name: 'Bedroom 3',     length: '11', width: '10' },
+  { id: '5', name: 'Hallway',       length: '18', width: '4' },
+];
+
+export const MultiRoomCalculator = ({ mode = "multi" }: MultiRoomCalculatorProps = {}) => {
+  const isWholeHouse = mode === "whole-house";
+  const [rooms, setRooms] = useState<Room[]>(
+    isWholeHouse ? WHOLE_HOUSE_SEED : [
+      { id: '1', name: 'Living Room', length: '', width: '' },
+      { id: '2', name: 'Bedroom 1', length: '', width: '' }
+    ]
+  );
   const [carpetType, setCarpetType] = useState<string>('nylon');
   const [retailer, setRetailer] = useState<string>('lowes');
   const [result, setResult] = useState<{
@@ -123,9 +138,9 @@ export const MultiRoomCalculator = () => {
 <CardHeader className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
             <Home className="h-6 w-6 text-primary" />
-            <CardTitle className="text-2xl">Multi-Room Carpet Calculator</CardTitle>
+            <CardTitle className="text-2xl">{isWholeHouse ? "Whole-House Carpet Cost Calculator" : "Multi-Room Carpet Calculator"}</CardTitle>
           </div>
-          <h3 className="text-lg text-muted-foreground mb-2">How Much Carpet Do I Need for My House?</h3>
+          <h3 className="text-lg text-muted-foreground mb-2">{isWholeHouse ? "Pre-seeded with a typical 3-bedroom US home" : "How Much Carpet Do I Need for My House?"}</h3>
           
           {/* Quick whole-house cost reference */}
           <div className="flex flex-wrap justify-center gap-2 mb-3">

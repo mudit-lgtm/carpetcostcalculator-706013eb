@@ -75,11 +75,44 @@ interface Estimate {
 
 // ─── Component ──────────────────────────────────────────────────
 
-export const FlagshipCalculator = () => {
+export type CalculatorPreset =
+  | "standard"
+  | "perSqFt"
+  | "replacement"
+  | "lowes"
+  | "promo99"
+  | "deal399"
+  | "commercial"
+  | "compare"
+  | "padding";
+
+interface FlagshipCalculatorProps {
+  preset?: CalculatorPreset;
+}
+
+const PRESET_META: Record<CalculatorPreset, { title: string; description: string; badge?: string }> = {
+  standard:   { title: "Carpet & Installation Cost Calculator",             description: "Enter your room size — get an instant carpet + padding + installation estimate." },
+  perSqFt:    { title: "Cost per Square Foot Calculator",                    description: "Enter total sq ft — see the $/sq ft breakdown for carpet, pad, labor and waste.", badge: "$/sq ft view" },
+  replacement:{ title: "Carpet Replacement Cost Calculator",                 description: "Includes old carpet removal, disposal haul-away and new carpet install.", badge: "Removal included" },
+  lowes:      { title: "Lowe's Carpet Installation Cost Calculator",         description: "Locked to Lowe's 2026 labor band ($0.50–$2.00/sq ft) with STAINMASTER pricing.", badge: "Lowe's pricing" },
+  promo99:    { title: "$99 Carpet Installation Estimator",                  description: "Flat $99 install labor on qualifying whole-home purchase — carpet + pad priced separately.", badge: "$99 promo" },
+  deal399:    { title: "3 Rooms for $399 — Real Cost Estimator",             description: "Flat $399 install cap for 3 rooms up to 360 sq ft. See upcharges for stairs, oversize rooms and premium pad.", badge: "$399 deal" },
+  commercial: { title: "Commercial Carpet Installation Cost Calculator",     description: "Office, retail, church and hospitality pricing — glue-down broadloom or carpet tile.", badge: "Commercial" },
+  compare:    { title: "Carpet vs Hardwood — Cost Comparison Calculator",    description: "Side-by-side carpet vs hardwood installed cost for the same room size.", badge: "vs Hardwood" },
+  padding:    { title: "Carpet Padding Cost Calculator",                     description: "Pad-only estimate by density (6–8 lb rebond, memory foam, moisture barrier) and thickness.", badge: "Padding only" },
+};
+
+export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorProps = {}) => {
+  const presetMeta = PRESET_META[preset];
+  const HARDWOOD_MULT = 2.4; // hardwood ~ 2.4× carpet installed cost
+  const PROMO99_FLAT = 99;
+  const DEAL399_FLAT = 399;
   // Core inputs
   const [length, setLength] = useState('12');
   const [width, setWidth] = useState('12');
-  const [quality, setQuality] = useState<'budget' | 'standard' | 'premium'>('standard');
+  const [quality, setQuality] = useState<'budget' | 'standard' | 'premium'>(
+    preset === "commercial" ? "standard" : preset === "promo99" || preset === "deal399" ? "budget" : "standard"
+  );
   const [installMode, setInstallMode] = useState<'professional' | 'diy'>('professional');
   const [zipCode, setZipCode] = useState('');
 
@@ -97,9 +130,9 @@ export const FlagshipCalculator = () => {
   // Advanced
   const [wastePercentage, setWastePercentage] = useState<number[]>([10]);
   const [paddingType, setPaddingType] = useState('standard');
-  const [includeRemoval, setIncludeRemoval] = useState(false);
+  const [includeRemoval, setIncludeRemoval] = useState(preset === "replacement");
   const [includeFurniture, setIncludeFurniture] = useState(false);
-  const [retailer, setRetailer] = useState('');
+  const [retailer, setRetailer] = useState(preset === "lowes" ? "lowes" : "");
   const [region, setRegion] = useState('midwest');
   const [isBasement, setIsBasement] = useState(false);
 
@@ -162,20 +195,37 @@ export const FlagshipCalculator = () => {
     const grandLow  = carpetLow  + paddingLow  + installLow  + stairsCostLow  + removalCost + furnitureCost;
     const grandHigh = carpetHigh + paddingHigh + installHigh + stairsCostHigh + removalCost + furnitureCost;
 
+    // Preset overlays — override install line for promo/deal presets, or scale for compare/commercial.
+    let finalLow = grandLow, finalHigh = grandHigh, finalInstallLow = installLow, finalInstallHigh = installHigh;
+    if (preset === "promo99" && installMode === "professional") {
+      finalInstallLow = PROMO99_FLAT; finalInstallHigh = PROMO99_FLAT;
+      finalLow = carpetLow + paddingLow + PROMO99_FLAT + stairsCostLow + removalCost + furnitureCost;
+      finalHigh = carpetHigh + paddingHigh + PROMO99_FLAT + stairsCostHigh + removalCost + furnitureCost;
+    } else if (preset === "deal399" && installMode === "professional") {
+      finalInstallLow = DEAL399_FLAT; finalInstallHigh = DEAL399_FLAT;
+      finalLow = carpetLow + paddingLow + DEAL399_FLAT + stairsCostLow + removalCost + furnitureCost;
+      finalHigh = carpetHigh + paddingHigh + DEAL399_FLAT + stairsCostHigh + removalCost + furnitureCost;
+    } else if (preset === "commercial") {
+      finalLow = grandLow * 0.85; finalHigh = grandHigh * 0.85; // commercial specs use lower material tier
+    } else if (preset === "padding") {
+      finalLow = paddingLow; finalHigh = paddingHigh;
+      finalInstallLow = 0; finalInstallHigh = 0;
+    }
+
     setEstimate({
       totalSqFt: baseSqFt,
       totalSqYd: baseSqFt / 9,
       carpetLow, carpetHigh,
       paddingLow, paddingHigh,
-      installLow, installHigh,
+      installLow: finalInstallLow, installHigh: finalInstallHigh,
       stairsCost: (stairsCostLow + stairsCostHigh) / 2,
       removalCost,
       furnitureCost,
-      grandLow,
-      grandHigh,
-      typical: (grandLow + grandHigh) / 2,
+      grandLow: finalLow,
+      grandHigh: finalHigh,
+      typical: (finalLow + finalHigh) / 2,
     });
-  }, [length, width, quality, installMode, includeStairs, stairCount, stairType, rooms, wastePercentage, paddingType, includeRemoval, includeFurniture, retailer, region, isBasement, activeTab]);
+  }, [length, width, quality, installMode, includeStairs, stairCount, stairType, rooms, wastePercentage, paddingType, includeRemoval, includeFurniture, retailer, region, isBasement, activeTab, preset]);
 
   // Auto-calculate on input change
   useEffect(() => { calculate(); }, [calculate]);
@@ -483,14 +533,17 @@ export const FlagshipCalculator = () => {
         <CardHeader className="text-center pb-4">
           <div className="flex items-center justify-center gap-2 mb-1">
             <Calculator className="h-6 w-6 text-primary" />
-            <CardTitle className="text-xl md:text-2xl">Carpet & Installation Cost Calculator</CardTitle>
+            <CardTitle className="text-xl md:text-2xl">{presetMeta.title}</CardTitle>
+            {presetMeta.badge && (
+              <Badge variant="secondary" className="ml-2 text-[10px] uppercase tracking-wide">{presetMeta.badge}</Badge>
+            )}
           </div>
           <CardDescription className="text-sm max-w-2xl mx-auto">
-            Enter your room size and stairs — get an instant carpet + padding + installation cost estimate.
-            Compare <a href="https://www.lowes.com/l/floors/carpet" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Lowe's</a>,{' '}
-            <a href="https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Home Depot</a>, and{' '}
-            <a href="https://www.costco.com/carpet-flooring.html" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Costco</a> prices.
+            {presetMeta.description}
           </CardDescription>
+          {preset === "compare" && (
+            <p className="text-xs text-muted-foreground mt-2">Hardwood equivalent is estimated at ~2.4× the carpet total.</p>
+          )}
         </CardHeader>
 
         <CardContent className="space-y-5">
@@ -617,6 +670,29 @@ export const FlagshipCalculator = () => {
 
       {/* Results */}
       {renderResults()}
+
+      {/* Compare preset: show hardwood equivalent side-by-side */}
+      {preset === "compare" && estimate && estimate.totalSqFt > 0 && (
+        <Card className="border-primary/20">
+          <CardContent className="pt-6 grid grid-cols-2 gap-4 text-center">
+            <div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">Carpet installed</div>
+              <div className="text-2xl font-bold text-primary">${estimate.grandLow.toFixed(0)}–${estimate.grandHigh.toFixed(0)}</div>
+            </div>
+            <div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">Hardwood installed (est.)</div>
+              <div className="text-2xl font-bold">${(estimate.grandLow * HARDWOOD_MULT).toFixed(0)}–${(estimate.grandHigh * HARDWOOD_MULT).toFixed(0)}</div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {preset === "promo99" && (
+        <p className="text-xs text-muted-foreground text-center">$99 install labor is a Lowe's / Home Depot promo — carpet, pad, stairs and removal are billed separately. Runs 4–6× per year around Memorial Day, July 4th, Labor Day and Black Friday.</p>
+      )}
+      {preset === "deal399" && (
+        <p className="text-xs text-muted-foreground text-center">$399 covers install labor for 3 rooms up to 360 sq ft with builder-grade carpet + 6 lb pad. Stairs, hallways and rooms &gt; 120 sq ft each are upcharged.</p>
+      )}
 
       {/* Secondary tools bridge */}
       <div className="flex flex-wrap justify-center gap-4 text-sm pt-2">

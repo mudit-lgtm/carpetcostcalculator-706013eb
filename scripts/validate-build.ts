@@ -51,6 +51,15 @@ function walk(d: string): string[] {
   return o;
 }
 const required = new Set(["BreadcrumbList"]);
+// Every calculator route (except "/") must ship FAQPage + SoftwareApplication/WebApplication.
+const calculatorPathFragments = ROUTES
+  .filter(r => r.category === "calculator" && r.path !== "/")
+  .map(r => r.path.replace(/^\/|\/$/g, ""));
+const isCalculatorFile = (file: string) =>
+  calculatorPathFragments.some(seg => file.includes(`/${seg}/index.html`));
+
+const perRoute: { file: string; ok: boolean; missing: string[] }[] = [];
+
 for (const file of walk(dist)) {
   // Skip Google Search Console verification files and other tiny fixtures.
   if (/google[0-9a-f]+\.html$/i.test(file)) continue;
@@ -58,24 +67,51 @@ for (const file of walk(dist)) {
   const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (!blocks.length) { err(`${file}: no JSON-LD`); continue; }
   const types = new Set<string>();
+  const parsedItems: any[] = [];
   for (const b of blocks) {
     try {
       const parsed = JSON.parse(b[1]);
       const items = Array.isArray(parsed) ? parsed : (parsed["@graph"] ? parsed["@graph"] : [parsed]);
-      for (const it of items) if (it && it["@type"]) types.add(String(it["@type"]));
+      for (const it of items) {
+        if (it && it["@type"]) types.add(String(it["@type"]));
+        parsedItems.push(it);
+      }
     } catch (e) { err(`${file}: invalid JSON-LD (${(e as Error).message})`); }
   }
   for (const t of required) if (!types.has(t)) err(`${file}: missing ${t}`);
-  const isTool = /\/(carpet-installation-cost-calculator|stair-carpet-calculator|multi-room-carpet-calculator|carpet-replacement-cost-calculator|lowes-carpet-installation-cost-calculator|\d+x\d+-room-carpet-cost|cost-to-carpet-a-whole-house)\//.test(file);
-  if (isTool && !types.has("SoftwareApplication") && !types.has("WebApplication")) {
-    warn(`${file}: tool page lacks SoftwareApplication/WebApplication`);
+
+  const isTool = isCalculatorFile(file);
+  const missing: string[] = [];
+  if (isTool) {
+    if (!types.has("FAQPage")) missing.push("FAQPage");
+    if (!types.has("SoftwareApplication") && !types.has("WebApplication")) missing.push("SoftwareApplication|WebApplication");
+    // Deep checks
+    for (const it of parsedItems) {
+      if (it?.["@type"] === "FAQPage") {
+        const me = it.mainEntity;
+        if (!Array.isArray(me) || me.length === 0) missing.push("FAQPage.mainEntity[]");
+        else for (const q of me) if (!q?.acceptedAnswer?.text) { missing.push("FAQPage.acceptedAnswer.text"); break; }
+      }
+      if (it?.["@type"] === "SoftwareApplication" || it?.["@type"] === "WebApplication") {
+        if (!it.offers?.price) missing.push(`${it["@type"]}.offers.price`);
+        if (!it.applicationCategory) missing.push(`${it["@type"]}.applicationCategory`);
+      }
+    }
+    if (missing.length) missing.forEach(m => err(`${file}: missing ${m}`));
+    perRoute.push({ file: file.replace(dist + "/", ""), ok: missing.length === 0, missing });
   }
+
   // URL sanity
   for (const b of blocks) {
     if (b[1].includes("carpetcostcalculator.vercel.app")) err(`${file}: JSON-LD references old domain`);
   }
 }
 ok(`scanned all prerendered HTML files`);
+
+if (perRoute.length) {
+  console.log("\n→ Calculator rich-result coverage");
+  for (const r of perRoute) console.log(`  ${r.ok ? "✓" : "✗"} ${r.file}${r.missing.length ? "  [missing: " + r.missing.join(", ") + "]" : ""}`);
+}
 
 console.log("\n" + "=".repeat(60));
 if (errors.length) { console.error(`\n✗ Build validation FAILED — ${errors.length} error(s)`); process.exit(1); }

@@ -31,7 +31,7 @@ export const CommercialPage = () => {
     <SeoPageShell route={r} faq={r.aeo} webApp>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Estimate <Highlight>commercial carpet installation cost</Highlight> for offices, retail, churches, gyms and hospitality — glue-down broadloom or carpet tile.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="commercial" /></div>
       <InstantAnswer>
         Commercial carpet installation costs <Highlight>$2.50-$7.00 per square foot installed</Highlight> in 2026 — offices $3.50-$5.50, retail/churches $2.50-$4.50, hospitality $5.00-$7.00. Carpet tile runs $3-$6/sq ft installed; broadloom $2.50-$5.50.
       </InstantAnswer>
@@ -64,7 +64,7 @@ export const CarpetVsHardwoodPage = () => {
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Side-by-side <Highlight>carpet vs hardwood flooring cost</Highlight> — up-front price, lifespan, resale value, and where each flooring wins in a US home.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="compare" /></div>
       <InstantAnswer>
         Carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is 50-70% cheaper up front, but hardwood lasts 3-5× longer and adds 3-5% to home resale value.
       </InstantAnswer>
@@ -79,7 +79,7 @@ export const CarpetVsHardwoodPage = () => {
             <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
           </tbody>
         </ResponsiveTable>
-        <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
+        <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -96,7 +96,7 @@ export const PaddingPage = () => {
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Full 2026 <Highlight>carpet padding cost guide</Highlight> — rebond vs memory foam pricing by density, thickness, and warranty spec.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="padding" /></div>
       <InstantAnswer>
         Carpet padding costs <Highlight>$0.30-$1.20 per square foot</Highlight> in 2026. Standard 6-8 lb rebond is $0.30-$0.80; memory foam and moisture-barrier pads run $0.80-$1.20. Most warranties require a 6 lb minimum density, and stairs need 7-8 lb.
       </InstantAnswer>
@@ -159,7 +159,7 @@ export const CalculatorPage = () => {
 
         <h2>How carpet pricing works in 2026</h2>
         <p>The price you pay per square foot installed depends on three big drivers: fiber type, padding density, and your local labor market. Polyester is the cheapest fiber; wool is the most expensive. Higher face weight (oz per sq yard) lasts longer but costs more.</p>
-        <p>Use our <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">cost per square foot guide</InternalLink> to see the full 2026 US regional breakdown, or jump to our <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot comparison</InternalLink> if you're shopping the big-box stores.</p>
+        <p>Use our <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> to see the full 2026 US regional breakdown, or jump to our <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot comparison</InternalLink> if you're shopping the big-box stores.</p>
 
         <h3>Carpet fiber pricing tiers</h3>
         <ResponsiveTable>
@@ -472,7 +472,7 @@ export const LowesVsHomeDepotPage = () => {
         </ul>
 
         <h2>Related guides</h2>
-        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink> or <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">cost per square foot guide</InternalLink> for deeper pricing.</p>
+        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink> or <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> for deeper pricing.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
@@ -490,7 +490,7 @@ export const LowesPage = () => {
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Lowe's charges $0.50-$2.00 per sq ft</Highlight> for carpet installation labor in 2026. Get an instant all-in installed estimate below.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="lowes" /></div>
       <InstantAnswer>
         Lowe's carpet installation costs <Highlight>$3.30-$8.55 per square foot installed</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
       </InstantAnswer>
@@ -560,15 +560,15 @@ export const LowesPage = () => {
 };
 
 // ============================================================
-// /carpet-installation-cost-per-square-foot-2026/
+// /carpet-installation-cost-per-square-foot/
 // ============================================================
 export const CostPerSqFtPage = () => {
-  const r = getRoute("/carpet-installation-cost-per-square-foot-2026/");
+  const r = getRoute("/carpet-installation-cost-per-square-foot/");
   return (
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Carpet installation in 2026 costs <Highlight>$0.50-$2.00/sq ft labor</Highlight> and <Highlight>$3.50-$11/sq ft installed</Highlight> nationwide. Full US regional and fiber breakdown below.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="perSqFt" /></div>
       <InstantAnswer>
         Carpet installation costs <Highlight>$0.50-$2.00 per sq ft for labor only</Highlight> in 2026. Fully installed (carpet + pad + labor) averages <Highlight>$3.50-$11.00 per sq ft</Highlight> across the US. Big-box retailers (Lowe's, Home Depot) are typically 10-30% cheaper than independent installers.
       </InstantAnswer>
@@ -655,7 +655,7 @@ export const CheapInstallPage = () => {
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Find legitimate <Highlight>$99 carpet installation deals near you</Highlight> in 2026 — promo windows, fine print, and a free cost calculator to see your real total.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="promo99" /></div>
       <InstantAnswer>
         Lowe's, Home Depot and Empire Today run <Highlight>$99-$159 whole-home carpet install</Highlight> promos 4-6 times a year — Memorial Day, July 4th, Labor Day, Black Friday and Spring Pro events. The $99 covers labor only; you still pay for carpet, pad and any stair add-ons.
       </InstantAnswer>
@@ -738,7 +738,7 @@ export const ThreeRooms399Page = () => {
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">The popular <Highlight>"3 rooms of carpet for $399"</Highlight> promo — what's included, what's extra, and the real installed total in 2026.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="deal399" /></div>
       <InstantAnswer>
         The <Highlight>$399 3-room carpet deal</Highlight> is real — but the headline price typically covers builder-grade polyester carpet up to 300-360 sq ft total, basic 6 lb pad, and install. Real total after typical upcharges averages <Highlight>$850-$1,400</Highlight>.
       </InstantAnswer>
@@ -821,7 +821,7 @@ export const ReplaceCarpetPage = () => {
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Replacing carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight> in 2026 including removal, disposal and new install. Free <Highlight>carpet replacement cost calculator</Highlight> below.</p>
-      <div className="mt-6"><FlagshipCalculator /></div>
+      <div className="mt-6"><FlagshipCalculator preset="replacement" /></div>
       <InstantAnswer>
         Replacing carpet costs <Highlight>$3.50-$11.00/sq ft installed</Highlight> in 2026, including old carpet removal ($0.25-$0.50/sq ft), disposal ($50-$150 haul-away), new 6-8 lb pad, new carpet, and labor. A 12×12 room costs $540-$1,374 to replace; a 1,500 sq ft home costs $5,675-$14,400.
       </InstantAnswer>
@@ -910,7 +910,7 @@ export const WholeHousePage = () => {
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Cost to carpet a whole house</Highlight> in 2026 — by square footage, with multi-room calculator below.</p>
-      <div className="mt-6"><MultiRoomCalculator /></div>
+      <div className="mt-6"><MultiRoomCalculator mode="whole-house" /></div>
       <InstantAnswer>
         Carpeting a <Highlight>1,500 sq ft house costs $5,250-$13,500</Highlight>, a <Highlight>2,000 sq ft house costs $7,000-$18,000</Highlight>, and a <Highlight>2,500 sq ft house costs $8,750-$22,500</Highlight> fully installed in 2026, including carpet, padding and pro labor across all rooms.
       </InstantAnswer>

@@ -13,7 +13,7 @@ const ANCHORS: Record<string, string> = {
   "/carpet-vs-hardwood-flooring-cost/": "carpet vs hardwood cost",
   "/carpet-padding-cost-guide/": "carpet padding cost",
   "/carpet-replacement-cost-calculator/": "carpet replacement cost",
-  "/carpet-installation-cost-per-square-foot-2026/": "cost per square foot",
+  "/carpet-installation-cost-per-square-foot/": "cost per square foot",
   "/lowes-vs-home-depot-carpet-installation/": "Lowe's vs Home Depot",
   "/lowes-carpet-installation-cost-calculator/": "Lowe's carpet install cost",
   "/best-carpet-retailers-compared/": "best carpet retailers",
