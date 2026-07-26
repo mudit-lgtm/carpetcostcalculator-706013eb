@@ -1,5 +1,14 @@
 import { SeoPageShell } from "@/components/SeoPageShell";
 import { RouteMeta } from "@/lib/routes";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "@/hooks/use-toast";
 
 const Wrap = ({ route, children }: { route: RouteMeta; children: React.ReactNode }) => (
   <SeoPageShell route={route}>
@@ -29,12 +38,65 @@ export const AboutPage = ({ route }: { route: RouteMeta }) => (
 export const ContactPage = ({ route }: { route: RouteMeta }) => (
   <Wrap route={route}>
     <p>Questions, corrections, or partnership inquiries? Email <a className="text-primary underline" href="mailto:hello@carpetcostcalculator.com">hello@carpetcostcalculator.com</a> and we will respond within 2 business days.</p>
+    <ContactForm />
     <h2>Pricing correction requests</h2>
     <p>If you see a price on this site that does not match a current retailer quote, please send the retailer name, ZIP code, quoted rate, and date. We re-verify and publish corrections within 7 days.</p>
     <h2>Media & press</h2>
     <p>For interviews, data licensing, or syndicated content please use the same email with subject line "Press".</p>
   </Wrap>
 );
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  subject: z.string().trim().min(3, "Subject too short").max(150),
+  message: z.string().trim().min(10, "Message too short").max(2000),
+});
+type ContactValues = z.infer<typeof contactSchema>;
+
+const ContactForm = () => {
+  const [sent, setSent] = useState(false);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
+  });
+  const onSubmit = (v: ContactValues) => {
+    const body = `From: ${v.name} <${v.email}>\n\n${v.message}`;
+    window.location.href = `mailto:hello@carpetcostcalculator.com?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
+    toast({ title: "Opening your email client…", description: "If nothing opens, email hello@carpetcostcalculator.com directly." });
+    setSent(true);
+  };
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="not-prose mt-6 space-y-4 rounded-xl border border-border bg-card p-6 shadow-sm">
+      <h3 className="font-display text-lg font-bold">Send us a message</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-1">
+          <Label htmlFor="c-name">Name</Label>
+          <Input id="c-name" maxLength={100} {...register("name")} />
+          {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="c-email">Email</Label>
+          <Input id="c-email" type="email" maxLength={255} {...register("email")} />
+          {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+        </div>
+      </div>
+      <div className="space-y-1">
+        <Label htmlFor="c-subject">Subject</Label>
+        <Input id="c-subject" maxLength={150} {...register("subject")} />
+        {errors.subject && <p className="text-xs text-destructive">{errors.subject.message}</p>}
+      </div>
+      <div className="space-y-1">
+        <Label htmlFor="c-message">Message</Label>
+        <Textarea id="c-message" rows={5} maxLength={2000} {...register("message")} />
+        {errors.message && <p className="text-xs text-destructive">{errors.message.message}</p>}
+      </div>
+      <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto">
+        {sent ? "Send another" : "Send message"}
+      </Button>
+      <p className="text-xs text-muted-foreground">Submitting opens your default email app with the message pre-filled. We do not store submissions on our servers.</p>
+    </form>
+  );
+};
 
 export const PrivacyPage = ({ route }: { route: RouteMeta }) => (
   <Wrap route={route}>
