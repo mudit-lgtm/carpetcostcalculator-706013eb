@@ -249,9 +249,9 @@ export const ROUTES: RouteMeta[] = [
     ],
   },
   { path: "/carpet-installation-cost-per-square-foot/", component: "CostPerSqFtPage", category: "guide",
-    title: "Carpet Installation Cost per Square Foot (2026 US Guide)",
-    description: "2026 carpet installation costs $0.50-$2.00/sq ft for labor; $3.50-$11.00/sq ft installed with carpet and padding. See full national breakdown.",
-    h1: "Carpet Installation Cost per Square Foot (2026)",
+    title: "Carpet Installation Cost per Square Foot — US Guide",
+    description: "Carpet installation costs $0.50-$2.00/sq ft for labor; $3.50-$11.00/sq ft installed with carpet and padding. See full US national breakdown.",
+    h1: "Carpet Installation Cost per Square Foot",
     geo: US, priority: "0.8", changefreq: "monthly",
     relatedSlugs: ["/carpet-installation-cost-calculator/", "/lowes-carpet-installation-cost-calculator/", "/cost-to-carpet-a-whole-house/", "/carpet-replacement-cost-calculator/"],
     keyTakeaways: [
