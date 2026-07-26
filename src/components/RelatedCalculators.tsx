@@ -10,7 +10,7 @@ const ICON_MAP: Record<string, any> = {
   "/lowes-vs-home-depot-carpet-installation/": Store,
   "/lowes-carpet-installation-cost-calculator/": Store,
   "/home-depot-carpet-installation-cost-calculator/": Store,
-  "/carpet-installation-cost-per-square-foot-2026/": DollarSign,
+  "/carpet-installation-cost-per-square-foot/": DollarSign,
   "/carpet-replacement-cost-calculator/": Repeat,
   "/best-carpet-retailers-compared/": Building2,
   "/carpet-installation-near-me/": MapPin,
@@ -26,7 +26,7 @@ const blurbFor = (r: RouteMeta) =>
 
 const DEFAULT_SLUGS = [
   "/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/cost-to-carpet-a-whole-house/",
-  "/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot-2026/",
+  "/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot/",
 ];
 
 export const RelatedCalculators = ({ slugs, title = "Specialized carpet calculators" }: { slugs?: string[]; title?: string }) => {

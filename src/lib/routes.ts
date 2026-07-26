@@ -39,8 +39,8 @@ export const LEGACY_SLUG_MAP: Record<string, string> = {
   "/lowes-vs-home-depot": "/lowes-vs-home-depot-carpet-installation/",
   "/lowes-carpet-installation/": "/lowes-carpet-installation-cost-calculator/",
   "/lowes-carpet-installation": "/lowes-carpet-installation-cost-calculator/",
-  "/installation-cost-per-sq-ft/": "/carpet-installation-cost-per-square-foot-2026/",
-  "/installation-cost-per-sq-ft": "/carpet-installation-cost-per-square-foot-2026/",
+  "/installation-cost-per-sq-ft/": "/carpet-installation-cost-per-square-foot/",
+  "/installation-cost-per-sq-ft": "/carpet-installation-cost-per-square-foot/",
   "/replace-carpet-cost/": "/carpet-replacement-cost-calculator/",
   "/replace-carpet-cost": "/carpet-replacement-cost-calculator/",
   "/retailers/": "/best-carpet-retailers-compared/",
@@ -95,7 +95,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Free 2026 carpet installation cost calculator. Enter your room size to get an instant estimate for carpet, padding, and pro labor. US pricing.",
     h1: "Carpet Installation Cost Calculator (2026)",
     geo: US, priority: "0.9", changefreq: "weekly",
-    relatedSlugs: ["/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/lowes-carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
+    relatedSlugs: ["/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot/", "/lowes-carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
     summary: "This calculator returns an all-in 2026 US carpet installation estimate — carpet, 6-8 lb pad, professional labor and a built-in 10% waste factor. Enter length and width in feet, pick a tier (budget polyester, standard nylon, premium wool), and get a range that lands within 10-15% of a real installer quote.",
     commonErrors: [
       { mistake: "Measuring only usable floor area", fix: "Measure wall-to-wall including under toe kicks. Carpet is cut to the walls, not to the furniture footprint." },
@@ -213,7 +213,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Compare 2026 Lowe's vs Home Depot carpet installation costs per square foot, install fees, financing, and warranty side by side.",
     h1: "Lowe's vs Home Depot Carpet Installation — 2026 Price Comparison",
     geo: US, priority: "0.8", changefreq: "monthly",
-    relatedSlugs: ["/lowes-carpet-installation-cost-calculator/", "/best-carpet-retailers-compared/", "/carpet-installation-cost-per-square-foot-2026/", "/99-dollar-carpet-installation-near-me/"],
+    relatedSlugs: ["/lowes-carpet-installation-cost-calculator/", "/best-carpet-retailers-compared/", "/carpet-installation-cost-per-square-foot/", "/99-dollar-carpet-installation-near-me/"],
     keyTakeaways: [
       "Lowe's labor $0.50-$2.00/sq ft vs Home Depot $0.60-$2.10/sq ft (2026).",
       "Lowe's runs recurring $99 whole-home install promos; Home Depot runs $159 promos.",
@@ -235,7 +235,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Lowe's charges $0.50-$2.00/sq ft for carpet installation in 2026. See full installed cost (carpet + pad + labor) with examples and calculator.",
     h1: "Lowe's Carpet Installation Cost Calculator (2026)",
     geo: US, priority: "0.8", changefreq: "monthly",
-    relatedSlugs: ["/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot-2026/", "/99-dollar-carpet-installation-near-me/", "/carpet-installation-cost-calculator/"],
+    relatedSlugs: ["/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot/", "/99-dollar-carpet-installation-near-me/", "/carpet-installation-cost-calculator/"],
     aeo: [
       { q: "How much does Lowe's charge to install carpet?", a: "Lowe's charges $0.50-$2.00/sq ft for installation labor in 2026, plus $0.30-$0.80/sq ft for padding. Installed cost (carpet + pad + labor) runs $3.30-$8.55/sq ft." },
       { q: "Does Lowe's offer free carpet installation?", a: "Lowe's runs $99 whole-home carpet install promotions 4-6 times a year, typically around Memorial Day, July 4th, Labor Day and Black Friday." },
@@ -245,7 +245,7 @@ export const ROUTES: RouteMeta[] = [
       { q: "Can I get a free Lowe's carpet measurement?", a: "Yes — Lowe's offers free in-home professional measurement when you provide a $35-$50 refundable deposit (credited toward your purchase)." },
     ],
   },
-  { path: "/carpet-installation-cost-per-square-foot-2026/", component: "CostPerSqFtPage", category: "guide",
+  { path: "/carpet-installation-cost-per-square-foot/", component: "CostPerSqFtPage", category: "guide",
     title: "Carpet Installation Cost per Square Foot (2026 US Guide)",
     description: "2026 carpet installation costs $0.50-$2.00/sq ft for labor; $3.50-$11.00/sq ft installed with carpet and padding. See full national breakdown.",
     h1: "Carpet Installation Cost per Square Foot (2026)",
@@ -302,7 +302,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Replacing carpet costs $3.50-$11/sq ft installed in 2026 including old carpet removal & disposal. Free replacement cost calculator inside.",
     h1: "Carpet Replacement Cost Calculator (2026)",
     geo: US, priority: "0.7", changefreq: "monthly",
-    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/cost-to-carpet-a-whole-house/", "/lowes-vs-home-depot-carpet-installation/"],
+    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot/", "/cost-to-carpet-a-whole-house/", "/lowes-vs-home-depot-carpet-installation/"],
     aeo: [
       { q: "How much does it cost to replace carpet in the US?", a: "Replacing carpet costs $3.50-$11.00/sq ft installed in 2026, including old carpet removal ($0.25-$0.50/sq ft), disposal ($50-$150 haul-away), new pad, new carpet, and labor." },
       { q: "How often should carpet be replaced?", a: "Most residential carpet lasts 7-12 years. High-traffic areas need replacement every 5-7 years; bedrooms can last 12-15 years with regular care." },
@@ -317,7 +317,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Carpeting a 1,500 sq ft house costs $5,250-$13,500; 2,000 sq ft costs $7,000-$18,000 installed in 2026. Whole-house calculator inside.",
     h1: "Cost to Carpet a Whole House (1,000 / 1,500 / 2,000 sq ft)",
     geo: US, priority: "0.7", changefreq: "monthly",
-    relatedSlugs: ["/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
+    relatedSlugs: ["/multi-room-carpet-calculator/", "/carpet-installation-cost-per-square-foot/", "/carpet-installation-cost-calculator/", "/carpet-replacement-cost-calculator/"],
     keyTakeaways: [
       "1,000 sq ft house: $3,500-$9,000 installed (starter homes, condos).",
       "1,500 sq ft house: $5,250-$13,500 installed (typical mid-size home).",
@@ -369,7 +369,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Answers to the top carpet installation cost questions for 2026 — room sizes, stairs, Lowe's vs Home Depot, padding, removal and more.",
     h1: "Carpet Cost & Installation FAQ (2026)",
     geo: US, priority: "0.6", changefreq: "monthly",
-    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/lowes-vs-home-depot-carpet-installation/", "/stair-carpet-calculator/"],
+    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot/", "/lowes-vs-home-depot-carpet-installation/", "/stair-carpet-calculator/"],
     aeo: [
       { q: "How much does carpet cost installed in 2026?", a: "Carpet costs $3.50-$11.00 per square foot installed in 2026 across the US — including carpet, padding, and professional labor." },
       { q: "What's the average cost to carpet a 3-bedroom house?", a: "$4,200-$16,200 installed for 1,200-1,800 sq ft of carpeted area, depending on tier and stair count." },
@@ -414,7 +414,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Carpet costs $3.50-$11/sq ft installed; hardwood $8-$25/sq ft installed. See lifetime cost, resale value, and where each floor wins in a US home.",
     h1: "Carpet vs Hardwood Flooring Cost Compared",
     geo: US, priority: "0.7", changefreq: "monthly",
-    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/cost-to-carpet-a-whole-house/", "/carpet-replacement-cost-calculator/"],
+    relatedSlugs: ["/carpet-installation-cost-calculator/", "/carpet-installation-cost-per-square-foot/", "/cost-to-carpet-a-whole-house/", "/carpet-replacement-cost-calculator/"],
     summary: "Carpet costs $3.50-$11.00 per square foot installed; solid hardwood costs $8-$25 per square foot installed. Carpet is 50-70% cheaper up front, but hardwood lasts 3-5× longer and adds 3-5% to home resale value.",
     keyTakeaways: [
       "Carpet installed: $3.50-$11/sq ft. Hardwood installed: $8-$25/sq ft.",
@@ -436,7 +436,7 @@ export const ROUTES: RouteMeta[] = [
     description: "Carpet padding costs $0.30-$1.20 per square foot in 2026. See rebond vs memory foam pricing, density (6-10 lb), and warranty requirements.",
     h1: "Carpet Padding Cost Guide",
     geo: US, priority: "0.7", changefreq: "monthly",
-    relatedSlugs: ["/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/carpet-installation-cost-per-square-foot-2026/", "/carpet-replacement-cost-calculator/"],
+    relatedSlugs: ["/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/carpet-installation-cost-per-square-foot/", "/carpet-replacement-cost-calculator/"],
     summary: "Carpet padding costs $0.30-$1.20 per square foot in 2026. Standard 6-8 lb rebond runs $0.30-$0.80; memory foam and moisture-barrier pads run $0.80-$1.20. Most carpet warranties require a 6 lb minimum density, and stairs need 7-8 lb.",
     keyTakeaways: [
       "Standard 6 lb rebond pad: $0.30-$0.50/sq ft.",

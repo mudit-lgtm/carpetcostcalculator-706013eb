@@ -60,7 +60,7 @@ export const Footer = () => {
               <Link to="/lowes-vs-home-depot-carpet-installation/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Store className="h-3.5 w-3.5" />Lowe's vs Home Depot</Link>
               <Link to="/lowes-carpet-installation-cost-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Store className="h-3.5 w-3.5" />Lowe's Install Cost</Link>
               <Link to="/best-carpet-retailers-compared/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Building2 className="h-3.5 w-3.5" />Best Retailers</Link>
-              <Link to="/carpet-installation-cost-per-square-foot-2026/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Cost per Sq Ft</Link>
+              <Link to="/carpet-installation-cost-per-square-foot/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Cost per Sq Ft</Link>
               <Link to="/99-dollar-carpet-installation-near-me/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />$99 Install Deals</Link>
               <Link to="/3-rooms-of-carpet-for-399-deals/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />3 Rooms for $399</Link>
             </nav>

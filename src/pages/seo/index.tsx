@@ -79,7 +79,7 @@ export const CarpetVsHardwoodPage = () => {
             <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
           </tbody>
         </ResponsiveTable>
-        <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
+        <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -159,7 +159,7 @@ export const CalculatorPage = () => {
 
         <h2>How carpet pricing works in 2026</h2>
         <p>The price you pay per square foot installed depends on three big drivers: fiber type, padding density, and your local labor market. Polyester is the cheapest fiber; wool is the most expensive. Higher face weight (oz per sq yard) lasts longer but costs more.</p>
-        <p>Use our <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">cost per square foot guide</InternalLink> to see the full 2026 US regional breakdown, or jump to our <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot comparison</InternalLink> if you're shopping the big-box stores.</p>
+        <p>Use our <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> to see the full 2026 US regional breakdown, or jump to our <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot comparison</InternalLink> if you're shopping the big-box stores.</p>
 
         <h3>Carpet fiber pricing tiers</h3>
         <ResponsiveTable>
@@ -472,7 +472,7 @@ export const LowesVsHomeDepotPage = () => {
         </ul>
 
         <h2>Related guides</h2>
-        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink> or <InternalLink to="/carpet-installation-cost-per-square-foot-2026/">cost per square foot guide</InternalLink> for deeper pricing.</p>
+        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink> or <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> for deeper pricing.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
@@ -560,10 +560,10 @@ export const LowesPage = () => {
 };
 
 // ============================================================
-// /carpet-installation-cost-per-square-foot-2026/
+// /carpet-installation-cost-per-square-foot/
 // ============================================================
 export const CostPerSqFtPage = () => {
-  const r = getRoute("/carpet-installation-cost-per-square-foot-2026/");
+  const r = getRoute("/carpet-installation-cost-per-square-foot/");
   return (
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>

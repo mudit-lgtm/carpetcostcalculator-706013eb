@@ -10,7 +10,7 @@ const PRIMARY = [
   { to: "/multi-room-carpet-calculator/", label: "Multi-Room", Icon: Grid3X3 },
   { to: "/cost-to-carpet-a-whole-house/", label: "Whole House", Icon: HomeIcon },
   { to: "/lowes-vs-home-depot-carpet-installation/", label: "Lowe's vs HD", Icon: Store },
-  { to: "/carpet-installation-cost-per-square-foot-2026/", label: "Cost / sq ft", Icon: DollarSign },
+  { to: "/carpet-installation-cost-per-square-foot/", label: "Cost / sq ft", Icon: DollarSign },
   { to: "/carpet-replacement-cost-calculator/", label: "Replacement", Icon: Repeat },
   { to: "/best-carpet-retailers-compared/", label: "Retailers", Icon: Building2 },
   { to: "/carpet-cost-and-installation-faq/", label: "FAQ", Icon: HelpCircle },
