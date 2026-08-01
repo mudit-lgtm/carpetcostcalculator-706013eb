@@ -48,7 +48,7 @@ const Index = () => {
           </div>
         </section>
 
-        <FAQ />
+        <FAQ items={route.aeo} heading="How much does carpet cost? Common questions" />
       </main>
 
       <Footer />
