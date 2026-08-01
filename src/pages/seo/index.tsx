@@ -756,13 +756,29 @@ export const ThreeRooms399Page = () => {
         </ResponsiveTable>
         <GeoNote />
 
-        <h2>Which retailers offer 3 rooms for $399?</h2>
+        <h2>How "3 rooms for $399" promo pricing usually works</h2>
+        <p>These offers are generally run by in-home / shop-at-home flooring sellers rather than big-box stores. The structure is broadly the same wherever you see it, and none of the figures below are tied to any retailer's current live offer — always read the fine print of the specific promotion you are quoted:</p>
         <ul>
-          <li><Highlight>Empire Today</Highlight> — rotates $399-$499 / 3-room promos year-round</li>
-          <li><Highlight>50 Floor</Highlight> — frequent $399 / 3-room promotions, free in-home consult</li>
-          <li><Highlight>Local Carpet One franchises</Highlight> — region-specific $399 / 3-room deals</li>
-          <li>Big-box stores (<InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's, Home Depot</InternalLink>) don't typically run this promo</li>
+          <li><Highlight>Square-foot cap</Highlight> — the flat price usually covers a combined cap (commonly around 300-360 sq ft across three rooms). Anything over the cap is billed per sq ft.</li>
+          <li><Highlight>Room-count definition</Highlight> — hallways, closets, stairs and landings typically count as extra, not as one of the three rooms.</li>
+          <li><Highlight>Carpet tier</Highlight> — the headline price assumes the entry-level builder-grade style; upgrading is the most common upsell.</li>
+          <li><Highlight>Pad tier</Highlight> — basic 6 lb pad is included; 8 lb or moisture-barrier pad is an upgrade.</li>
+          <li><Highlight>Exclusions</Highlight> — stairs, subfloor repair, oversized rooms and premium furniture moving are usually excluded.</li>
+          <li>Big-box stores (<InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's, Home Depot</InternalLink>) typically run flat <InternalLink to="/99-dollar-carpet-installation-near-me/">install-fee promos</InternalLink> instead of bundled room deals.</li>
         </ul>
+
+        <h2>Promo price vs a real calculated estimate (same square footage)</h2>
+        <ResponsiveTable>
+          <thead><tr><th>360 sq ft, 3 rooms</th><th>Typical promo</th><th>Calculator estimate</th></tr></thead>
+          <tbody>
+            <tr><td>Carpet (builder-grade polyester)</td><td>Included in flat price</td><td>$396 - $990</td></tr>
+            <tr><td>Padding (6 lb rebond)</td><td>Included (basic only)</td><td>$108 - $180</td></tr>
+            <tr><td>Installation labor</td><td>Included, up to cap</td><td>$180 - $720</td></tr>
+            <tr><td>Old carpet removal</td><td>Often included</td><td>$90 - $180</td></tr>
+            <tr><td><Highlight>Headline / total</Highlight></td><td><Highlight>$399</Highlight></td><td><Highlight>$774 - $2,070</Highlight></td></tr>
+          </tbody>
+        </ResponsiveTable>
+        <p>A promo beats an open-market estimate only while you stay inside the cap and the base carpet tier. Run your own room sizes through the calculator above before you sign — if your true square footage or carpet tier is above the promo baseline, the flat price stops being the cheaper option.</p>
 
         <h2>Real total cost of a 3-room $399 deal</h2>
         <p>The $399 base is the floor — most homes hit $850-$1,400 after standard upcharges. Example breakdown for a typical US family room + 2 bedrooms:</p>

@@ -72,6 +72,7 @@ export const Footer = () => {
               <Link to="/carpet-cost-and-installation-faq/" className="text-sm text-muted-foreground hover:text-primary">FAQ</Link>
               <Link to="/about/" className="text-sm text-muted-foreground hover:text-primary">About Us</Link>
               <Link to="/editorial-policy/" className="text-sm text-muted-foreground hover:text-primary">Editorial Policy</Link>
+              <Link to="/how-we-calculate/" className="text-sm text-muted-foreground hover:text-primary">Methodology</Link>
               <Link to="/contact/" className="text-sm text-muted-foreground hover:text-primary">Contact</Link>
               <Link to="/privacy/" className="text-sm text-muted-foreground hover:text-primary">Privacy Policy</Link>
               <Link to="/terms/" className="text-sm text-muted-foreground hover:text-primary">Terms of Use</Link>

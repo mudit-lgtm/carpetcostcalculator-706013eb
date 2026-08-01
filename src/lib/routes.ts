@@ -492,6 +492,12 @@ export const ROUTES: RouteMeta[] = [
     h1: "Editorial Policy",
     geo: US, priority: "0.4", changefreq: "monthly",
   },
+  { path: "/how-we-calculate/", component: "MethodologyPage", category: "policy",
+    title: "Methodology — How We Calculate Your Carpet Estimate",
+    description: "The exact formula behind our carpet cost calculator: waste factor, carpet, padding and labor rate bands, plus the named sources behind each number.",
+    h1: "Methodology — How We Calculate Your Carpet Estimate",
+    geo: US, priority: "0.5", changefreq: "monthly",
+  },
 ];
 
 export const getRoute = (path: string) => ROUTES.find(r => r.path === path)!;

@@ -12,7 +12,7 @@ import {
   ReplaceCarpetPage, WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
   CommercialPage, CarpetVsHardwoodPage, PaddingPage,
 } from "./pages/seo";
-import { AboutPage, ContactPage, PrivacyPage, TermsPage, EditorialPage } from "./pages/policy";
+import { AboutPage, ContactPage, PrivacyPage, TermsPage, EditorialPage, MethodologyPage } from "./pages/policy";
 import { getRoute, LEGACY_SLUG_MAP } from "./lib/routes";
 
 const queryClient = new QueryClient();
@@ -154,6 +154,8 @@ const App = () => (
           <Route path="/terms/" element={<TermsPage route={getRoute("/terms/")} />} />
           <Route path="/editorial-policy" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
           <Route path="/editorial-policy/" element={<EditorialPage route={getRoute("/editorial-policy/")} />} />
+          <Route path="/how-we-calculate" element={<MethodologyPage route={getRoute("/how-we-calculate/")} />} />
+          <Route path="/how-we-calculate/" element={<MethodologyPage route={getRoute("/how-we-calculate/")} />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

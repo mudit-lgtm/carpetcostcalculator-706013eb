@@ -72,13 +72,14 @@ const quickAnswers = [
   { question: "Labor/sq ft?", answer: "$0.50–$2.00" },
 ];
 
-export const FAQ = () => {
+export const FAQ = ({ items, heading }: { items?: { q: string; a: string }[]; heading?: string } = {}) => {
+  const list = items?.length ? items.map(i => ({ question: i.q, answer: i.a })) : faqs;
   return (
     <section id="faq" className="w-full max-w-4xl mx-auto space-y-6 py-12 px-4">
       <div className="text-center space-y-3">
         <div className="flex items-center justify-center gap-2 mb-2">
           <HelpCircle className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Carpet Installation Cost FAQ</h2>
+          <h2 className="text-2xl md:text-3xl font-bold">{heading ?? "Carpet Installation Cost FAQ"}</h2>
         </div>
         <div className="flex items-center justify-center gap-2">
           <Badge variant="outline" className="text-xs">
@@ -120,7 +121,7 @@ export const FAQ = () => {
         </CardHeader>
         <CardContent>
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
+            {list.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-left text-sm md:text-base">
                   <h3 className="font-medium">{faq.question}</h3>
