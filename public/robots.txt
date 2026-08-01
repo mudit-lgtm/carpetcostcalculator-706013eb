@@ -1,16 +1,39 @@
+# carpetcostcalc.site — robots policy
+# Allow major search + AI crawlers on all content. Disallow only admin/api.
+
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-User-agent: Twitterbot
+User-agent: GPTBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-User-agent: facebookexternalhit
+User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://carpetcostcalc.site/sitemap.xml
