@@ -21,7 +21,7 @@ function escapeAttr(s: string) { return s.replace(/"/g, "&quot;"); }
 function calculatorShell(route: typeof ROUTES[number]): string {
   const name = route.h1 ?? route.title;
   return `
-    <section id="calculator-static" aria-label="Carpet cost calculator">
+    <section id="calculator-static" aria-label="Carpet cost calculator" style="max-width:900px;margin:0 auto;padding:16px">
       <h2>${name}</h2>
       <p>Enter your room size below to estimate carpet, padding and professional installation cost. Defaults shown are for a 12 ft × 12 ft room (144 sq ft) with standard nylon carpet and professional installation.</p>
       <form>
