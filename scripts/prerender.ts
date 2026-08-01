@@ -19,14 +19,14 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
   const url = `${SITE_URL}${route.path}`;
   const ogImage = `${SITE_URL}/carpet-icon.png`;
 
-  const breadcrumb = {
+  // Only emit BreadcrumbList where a real multi-level visible trail exists
+  // (Home → Page). The homepage has a single node, so no breadcrumb schema.
+  const breadcrumb = route.path === "/" ? null : {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: route.path === "/"
-      ? [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" }]
-      : [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
-          { "@type": "ListItem", position: 2, name: route.h1 ?? route.title, item: url },
-        ],
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+      { "@type": "ListItem", position: 2, name: route.h1 ?? route.title, item: url },
+    ],
   };
   const article = route.path === "/" ? null : {
     "@context": "https://schema.org", "@type": "Article",
@@ -49,7 +49,6 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
     applicationCategory: "UtilitiesApplication", operatingSystem: "All",
     browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: "3247", bestRating: "5", worstRating: "1" },
   } : null;
   const organization = {
     "@context": "https://schema.org", "@type": "Organization",
@@ -62,11 +61,6 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL + "/", name: "Carpet Cost Calculator",
     publisher: { "@id": `${SITE_URL}/#organization` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
   const ld = [organization, website, breadcrumb, article, faqPage, webApp].filter(Boolean) as object[];
 
