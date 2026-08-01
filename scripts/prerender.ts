@@ -15,6 +15,55 @@ const indexHtml = readFileSync(join(distDir, "index.html"), "utf8");
 
 function escapeAttr(s: string) { return s.replace(/"/g, "&quot;"); }
 
+// Static, crawlable snapshot of the calculator's initial DOM state.
+// React's createRoot().render() replaces this on hydration with the identical
+// live widget — this is a rendering-order fix, not a visual change.
+function calculatorShell(route: typeof ROUTES[number]): string {
+  const name = route.h1 ?? route.title;
+  return `
+    <section id="calculator-static" aria-label="Carpet cost calculator">
+      <h2>${name}</h2>
+      <p>Enter your room size below to estimate carpet, padding and professional installation cost. Defaults shown are for a 12 ft × 12 ft room (144 sq ft) with standard nylon carpet and professional installation.</p>
+      <form>
+        <div><label for="pr-length">Length (ft)</label>
+          <input id="pr-length" name="length" type="number" value="12" placeholder="12" readonly /></div>
+        <div><label for="pr-width">Width (ft)</label>
+          <input id="pr-width" name="width" type="number" value="12" placeholder="12" readonly /></div>
+        <div><label for="pr-quality">Carpet Quality</label>
+          <select id="pr-quality" name="quality" disabled>
+            <option>Budget — $1.00–$2.50/sq ft</option>
+            <option selected>Standard — $2.50–$5.00/sq ft</option>
+            <option>Premium — $5.00–$9.00/sq ft</option>
+          </select></div>
+        <div><label for="pr-install">Installation</label>
+          <select id="pr-install" name="install" disabled>
+            <option selected>Professional</option>
+            <option>DIY</option>
+          </select></div>
+        <div><label for="pr-stairs">Number of Steps (optional)</label>
+          <input id="pr-stairs" name="stairs" type="number" value="0" placeholder="13" readonly /></div>
+        <div><label for="pr-zip">ZIP Code (optional)</label>
+          <input id="pr-zip" name="zip" type="text" placeholder="e.g. 75201" readonly /></div>
+        <div><label for="pr-waste">Waste Factor</label>
+          <input id="pr-waste" name="waste" type="number" value="10" readonly /> %</div>
+        <button type="button">Calculate</button>
+      </form>
+      <div aria-label="Example estimate">
+        <h3>Example estimate — 12 × 12 room (144 sq ft)</h3>
+        <p><strong>Total installed cost: $720 – $1,000</strong> (standard nylon carpet, 6–8 lb pad, professional labor, 10% waste included).</p>
+        <table>
+          <thead><tr><th>Line item</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Carpet (158 sq ft ordered incl. 10% waste)</td><td>$395 – $555</td></tr>
+            <tr><td>Padding (144 sq ft, 6–8 lb rebond)</td><td>$43 – $115</td></tr>
+            <tr><td>Professional installation labor</td><td>$72 – $288</td></tr>
+            <tr><td>Old carpet removal &amp; haul-away (optional)</td><td>$36 – $72</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
 function injectMeta(html: string, route: typeof ROUTES[number]): string {
   const url = `${SITE_URL}${route.path}`;
   const ogImage = `${SITE_URL}/carpet-icon.png`;
@@ -97,8 +146,11 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
   const faqShell = route.aeo && route.aeo.length
     ? `<section><h2>Frequently Asked Questions</h2>${route.aeo.map(qa => `<div><h3>${qa.q}</h3><p>${qa.a}</p></div>`).join("")}</section>`
     : "";
-  const bodyShell = `<noscript><h1>${route.h1 ?? route.title}</h1><p>${route.description}</p>${faqShell}</noscript>`;
-  out = out.replace(/<div id="root"><\/div>/, `<div id="root"></div>\n    ${bodyShell}`);
+  // Real markup inside #root so crawlers see the tool + content in the initial
+  // HTML response. React replaces it on mount with the identical live UI.
+  const rootShell = `<h1>${route.h1 ?? route.title}</h1><p>${route.description}</p>` +
+    (route.category === "policy" ? "" : calculatorShell(route)) + faqShell;
+  out = out.replace(/<div id="root"><\/div>/, `<div id="root">${rootShell}</div>`);
   return out;
 }
 
