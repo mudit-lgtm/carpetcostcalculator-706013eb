@@ -50,7 +50,8 @@ function walk(d: string): string[] {
   }
   return o;
 }
-const required = new Set(["BreadcrumbList"]);
+// Homepage intentionally has no BreadcrumbList (single node); every other page must.
+const requiresBreadcrumb = (file: string) => file !== join(dist, "index.html");
 // Every calculator route (except "/") must ship FAQPage + SoftwareApplication/WebApplication.
 const calculatorPathFragments = ROUTES
   .filter(r => r.category === "calculator" && r.path !== "/")
@@ -78,7 +79,9 @@ for (const file of walk(dist)) {
       }
     } catch (e) { err(`${file}: invalid JSON-LD (${(e as Error).message})`); }
   }
-  for (const t of required) if (!types.has(t)) err(`${file}: missing ${t}`);
+  if (requiresBreadcrumb(file) && !types.has("BreadcrumbList")) err(`${file}: missing BreadcrumbList`);
+  if (/"aggregateRating"/.test(html)) err(`${file}: fabricated aggregateRating present`);
+  if (/"SearchAction"/.test(html)) err(`${file}: SearchAction present but site has no search`);
 
   const isTool = isCalculatorFile(file);
   const missing: string[] = [];
