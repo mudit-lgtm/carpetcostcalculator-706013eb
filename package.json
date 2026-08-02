@@ -13,7 +13,9 @@
     "validate:build": "tsx scripts/validate-build.ts",
     "predeploy": "npm run build && npm run seo:review && npm run validate:build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "monitor:schema": "tsx scripts/monitor-schema.ts",
+    "monitor:snapshot": "tsx scripts/monitor-schema.ts --snapshot"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

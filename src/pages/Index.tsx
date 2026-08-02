@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { SEO } from "@/components/SEO";
 import { getRoute } from "@/lib/routes";
 import { QuickNavigation } from "@/components/QuickNavigation";
+import { WorkedExample } from "@/components/WorkedExample";
 import { FlagshipCalculator } from "@/components/FlagshipCalculator";
 import { QuickCostReference } from "@/components/QuickCostReference";
 import { RelatedCalculators } from "@/components/RelatedCalculators";
@@ -28,6 +29,7 @@ const Index = () => {
         <section id="calculator" className="py-6 px-4">
           <div className="container mx-auto">
             <FlagshipCalculator />
+            <WorkedExample scenario="standard" />
           </div>
         </section>
 
