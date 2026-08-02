@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
 import { ROUTES, SITE_URL } from "../src/lib/routes";
+import { computeEstimate, SCENARIOS } from "../src/lib/carpet-calc";
 
 const distDir = resolve("dist");
 if (!existsSync(distDir)) {
@@ -20,10 +21,37 @@ function escapeAttr(s: string) { return s.replace(/"/g, "&quot;"); }
 // live widget — this is a rendering-order fix, not a visual change.
 function calculatorShell(route: typeof ROUTES[number]): string {
   const name = route.h1 ?? route.title;
+  const scenarioKey =
+    route.path.includes("commercial") ? "commercial" :
+    route.path.includes("hardwood") ? "compare" :
+    route.path.includes("padding") ? "padding" :
+    route.path.includes("lowes") ? "lowes" :
+    route.path.includes("per-square-foot") ? "perSqFt" :
+    route.path.includes("99-dollar") ? "promo99" :
+    route.path.includes("399") ? "deal399" :
+    route.path.includes("replacement") ? "replacement" :
+    route.path.includes("stair") ? "stairs" :
+    route.path.includes("whole-house") ? "wholeHouse" :
+    route.path.includes("multi-room") ? "multiRoom" : "standard";
+  const sc = SCENARIOS[scenarioKey];
+  const e = computeEstimate(sc.input);
+  const waste = sc.input.wastePercentage ?? 10;
+  const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const rows: string[] = [];
+  if (e.totalSqFt > 0) {
+    rows.push(`<tr><td>1. Raw floor area</td><td>${e.totalSqFt.toLocaleString()} sq ft (${e.totalSqYd.toFixed(1)} sq yd)</td></tr>`);
+    rows.push(`<tr><td>2. Add ${waste}% waste factor</td><td>${Math.ceil(e.adjSqFt).toLocaleString()} sq ft ordered</td></tr>`);
+    rows.push(`<tr><td>3. Carpet material</td><td>${money(e.carpetLow)} – ${money(e.carpetHigh)}</td></tr>`);
+    rows.push(`<tr><td>4. Padding</td><td>${money(e.paddingLow)} – ${money(e.paddingHigh)}</td></tr>`);
+  }
+  if (e.installLow > 0 || e.installHigh > 0)
+    rows.push(`<tr><td>5. Installation labor</td><td>${e.installLow === e.installHigh ? money(e.installLow) : `${money(e.installLow)} – ${money(e.installHigh)}`}</td></tr>`);
+  if (e.stairsCost > 0) rows.push(`<tr><td>6. Stairs</td><td>${money(e.stairsCost)}</td></tr>`);
+  if (e.removalCost > 0) rows.push(`<tr><td>7. Old carpet removal &amp; haul-away</td><td>${money(e.removalCost)}</td></tr>`);
   return `
     <section id="calculator-static" aria-label="Carpet cost calculator" style="max-width:900px;margin:0 auto;padding:16px">
       <h2>${name}</h2>
-      <p>Enter your room size below to estimate carpet, padding and professional installation cost. Defaults shown are for a 12 ft × 12 ft room (144 sq ft) with standard nylon carpet and professional installation.</p>
+      <p>Enter your room size below to estimate carpet, padding and professional installation cost. The worked example beneath the form is produced by the same calculation the tool runs.</p>
       <form>
         <div><label for="pr-length">Length (ft)</label>
           <input id="pr-length" name="length" type="number" value="12" placeholder="12" readonly /></div>
@@ -31,9 +59,9 @@ function calculatorShell(route: typeof ROUTES[number]): string {
           <input id="pr-width" name="width" type="number" value="12" placeholder="12" readonly /></div>
         <div><label for="pr-quality">Carpet Quality</label>
           <select id="pr-quality" name="quality" disabled>
-            <option>Budget — $1.00–$2.50/sq ft</option>
-            <option selected>Standard — $2.50–$5.00/sq ft</option>
-            <option>Premium — $5.00–$9.00/sq ft</option>
+            <option>Budget — $2–$3/sq ft</option>
+            <option selected>Standard — $3–$5/sq ft</option>
+            <option>Premium — $5–$9/sq ft</option>
           </select></div>
         <div><label for="pr-install">Installation</label>
           <select id="pr-install" name="install" disabled>
@@ -45,19 +73,17 @@ function calculatorShell(route: typeof ROUTES[number]): string {
         <div><label for="pr-zip">ZIP Code (optional)</label>
           <input id="pr-zip" name="zip" type="text" placeholder="e.g. 75201" readonly /></div>
         <div><label for="pr-waste">Waste Factor</label>
-          <input id="pr-waste" name="waste" type="number" value="10" readonly /> %</div>
+          <input id="pr-waste" name="waste" type="number" value="${waste}" readonly /> %</div>
         <button type="button">Calculate</button>
       </form>
-      <div aria-label="Example estimate">
-        <h3>Example estimate — 12 × 12 room (144 sq ft)</h3>
-        <p><strong>Total installed cost: $720 – $1,000</strong> (standard nylon carpet, 6–8 lb pad, professional labor, 10% waste included).</p>
+      <div aria-label="Worked example">
+        <h3>Worked example — how this estimate is calculated</h3>
+        <p><strong>Inputs:</strong> ${sc.label}. ${sc.note}</p>
+        <p><strong>Total estimated cost: ${money(e.grandLow)} – ${money(e.grandHigh)}</strong> (typical mid-point ${money(e.typical)}).</p>
         <table>
-          <thead><tr><th>Line item</th><th>Cost</th></tr></thead>
+          <thead><tr><th>Step</th><th>Amount</th></tr></thead>
           <tbody>
-            <tr><td>Carpet (158 sq ft ordered incl. 10% waste)</td><td>$395 – $555</td></tr>
-            <tr><td>Padding (144 sq ft, 6–8 lb rebond)</td><td>$43 – $115</td></tr>
-            <tr><td>Professional installation labor</td><td>$72 – $288</td></tr>
-            <tr><td>Old carpet removal &amp; haul-away (optional)</td><td>$36 – $72</td></tr>
+            ${rows.join("\n            ")}
           </tbody>
         </table>
       </div>
