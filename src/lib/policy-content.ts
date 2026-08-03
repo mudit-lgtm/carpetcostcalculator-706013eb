@@ -24,7 +24,18 @@ export const POLICY_HTML: Record<string, string> = {
 <h2>Pricing correction requests</h2>
 <p>If you see a price on this site that does not match a current retailer quote, please send the retailer name, ZIP code, quoted rate, and date. We re-verify and publish corrections within 7 days.</p>
 <h2>Media &amp; press</h2>
-<p>For interviews, data licensing, or syndicated content please use the same email with subject line "Press".</p>`,
+<p>For interviews, data licensing, or syndicated content please use the same email with subject line "Press". We can provide the underlying rate bands behind any published figure, plus attribution guidance for charts and tables reproduced from this site.</p>
+<h2>What to include in your message</h2>
+<ul class="list-disc pl-6">
+  <li>The page URL you are writing about, so we can trace the exact figure.</li>
+  <li>Your ZIP code or metro area — carpet labor rates vary widely by region.</li>
+  <li>A written quote, screenshot, or retailer link if you are reporting a price mismatch.</li>
+  <li>The room dimensions and carpet tier you used, if an estimate looked wrong.</li>
+</ul>
+<h2>Response times</h2>
+<p>General questions and partnership enquiries are answered within two business days. Verified pricing corrections are published within seven days of confirmation. We do not sell leads, and we never pass your email to installers or retailers.</p>
+<h2>What we cannot help with</h2>
+<p>We are a research and calculator publisher, not an installer or retailer. We cannot book installations, issue binding quotes, handle warranty claims, or mediate disputes with Lowe's, Home Depot, Empire Today or a local contractor. For those, contact the retailer directly with your order number.</p>`,
 
   "/privacy/": `
 <p><strong>Last updated:</strong> March 2026.</p>
