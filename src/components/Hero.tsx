@@ -21,8 +21,10 @@ export const Hero = () => {
 
         <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-foreground">
           Carpet Installation Cost Calculator
-          <span className="block text-transparent bg-clip-text bg-gradient-primary text-2xl md:text-4xl mt-3 font-semibold">Free 2026 US Carpet Cost Estimator</span>
         </h1>
+        <h2 className="block text-transparent bg-clip-text bg-gradient-primary text-2xl md:text-4xl mt-3 font-semibold font-display">
+          Free Instant Carpet Cost Estimate by Room Size
+        </h2>
 
         <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mt-5">
           Get an instant <strong className="text-foreground">carpet + padding + installation</strong> estimate for any US home.
