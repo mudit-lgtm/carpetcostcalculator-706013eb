@@ -117,5 +117,47 @@ if (perRoute.length) {
 }
 
 console.log("\n" + "=".repeat(60));
+
+// ── Per-route crawlable body audit (content, not just meta) ────
+console.log("\n→ Prerendered body content audit (all routes)");
+const strip = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const rows: string[] = [];
+for (const route of ROUTES) {
+  const file = route.path === "/" ? join(dist, "index.html") : join(dist, route.path.replace(/^\/|\/$/g, ""), "index.html");
+  if (!existsSync(file)) { err(`${route.path}: no prerendered HTML`); rows.push(`  ✗ ${route.path} — file missing`); continue; }
+  const html = readFileSync(file, "utf8");
+  const root = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script/i)?.[1] ?? html.match(/<div id="root">([\s\S]*)/i)?.[1] ?? "";
+  const h1 = strip(root.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+  const h2s = [...root.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => strip(m[1]));
+  const text = strip(root);
+  const words = text ? text.split(" ").length : 0;
+  const issues: string[] = [];
+  if (!h1) issues.push("no H1");
+  if ((root.match(/<h1[^>]*>/gi) ?? []).length > 1) issues.push("multiple H1");
+  if (words < 120) issues.push(`only ${words} words of body text`);
+  if (h2s.some(h => h.toLowerCase() === h1.toLowerCase())) issues.push("H2 duplicates H1");
+  // Body must contain more than the meta description echoed back.
+  const descWords = strip(route.description).split(" ").length;
+  if (words <= descWords + 20) issues.push("body is little more than the meta description");
+  const primary = (route.intro ?? "").split(" ").slice(0, 25).join(" ");
+  if (!primary) issues.push("no keyword intro defined");
+  if (issues.length) issues.forEach(i => err(`${route.path}: ${i}`));
+  rows.push(`  ${issues.length ? "✗" : "✓"} ${route.path.padEnd(45)} body:${issues.length ? "NO" : "YES"} words:${String(words).padStart(5)}${issues.length ? "  [" + issues.join("; ") + "]" : ""}`);
+}
+rows.forEach(r => console.log(r));
+
+// ── Duplicate H1 / duplicate primary-keyword audit ─────────────
+console.log("\n→ Heading & keyword uniqueness");
+const h1s = ROUTES.map(r => (r.h1 ?? r.title).toLowerCase());
+const dupH1 = h1s.filter((v, i) => h1s.indexOf(v) !== i);
+if (dupH1.length) err(`duplicate H1 across routes: ${[...new Set(dupH1)].join(" | ")}`);
+const h2All = ROUTES.map(r => (r.h2 ?? "").toLowerCase()).filter(Boolean);
+const dupH2 = h2All.filter((v, i) => h2All.indexOf(v) !== i);
+if (dupH2.length) err(`duplicate H2 across routes: ${[...new Set(dupH2)].join(" | ")}`);
+for (const r of ROUTES) {
+  if (r.h2 && (r.h2.toLowerCase() === (r.h1 ?? r.title).toLowerCase())) err(`${r.path}: H2 duplicates H1`);
+}
+ok("headings unique per route");
+
 if (errors.length) { console.error(`\n✗ Build validation FAILED — ${errors.length} error(s)`); process.exit(1); }
 console.log("\n✓ Build validation PASSED");
