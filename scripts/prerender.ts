@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
 import { ROUTES, SITE_URL } from "../src/lib/routes";
 import { computeEstimate, SCENARIOS } from "../src/lib/carpet-calc";
+import { POLICY_HTML } from "../src/lib/policy-content";
 
 const distDir = resolve("dist");
 if (!existsSync(distDir)) {
@@ -20,7 +21,7 @@ function escapeAttr(s: string) { return s.replace(/"/g, "&quot;"); }
 // React's createRoot().render() replaces this on hydration with the identical
 // live widget — this is a rendering-order fix, not a visual change.
 function calculatorShell(route: typeof ROUTES[number]): string {
-  const name = route.h1 ?? route.title;
+  const name = route.h2 ?? `${route.h1 ?? route.title} — instant estimate`;
   const scenarioKey =
     route.path.includes("commercial") ? "commercial" :
     route.path.includes("hardwood") ? "compare" :
