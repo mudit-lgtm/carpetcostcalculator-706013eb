@@ -173,10 +173,24 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
   const faqShell = route.aeo && route.aeo.length
     ? `<section><h2>Frequently Asked Questions</h2>${route.aeo.map(qa => `<div><h3>${qa.q}</h3><p>${qa.a}</p></div>`).join("")}</section>`
     : "";
+  // Supporting body copy (unique per route) so every URL — including the
+  // trust/methodology pages — ships real crawlable content, not just meta.
+  const summaryShell = route.summary ? `<section><h2>Summary</h2><p>${route.summary}</p></section>` : "";
+  const takeawaysShell = route.keyTakeaways?.length
+    ? `<section><h2>Key takeaways</h2><ul>${route.keyTakeaways.map(t => `<li>${t}</li>`).join("")}</ul></section>`
+    : "";
+  const errorsShell = route.commonErrors?.length
+    ? `<section><h2>Common mistakes to avoid</h2><ul>${route.commonErrors.map(e => `<li><strong>${e.mistake}</strong> — ${e.fix}</li>`).join("")}</ul></section>`
+    : "";
+  const policyShell = POLICY_HTML[route.path] ?? "";
+  const introShell = route.intro ? `<p>${route.intro}</p>` : "";
   // Real markup inside #root so crawlers see the tool + content in the initial
   // HTML response. React replaces it on mount with the identical live UI.
-  const rootShell = `<h1>${route.h1 ?? route.title}</h1><p>${route.description}</p>` +
-    (route.category === "policy" ? "" : calculatorShell(route)) + faqShell;
+  const rootShell = `<h1>${route.h1 ?? route.title}</h1>` +
+    (route.h2 ? `<h2>${route.h2}</h2>` : "") +
+    introShell +
+    (route.category === "policy" ? policyShell : calculatorShell(route)) +
+    summaryShell + takeawaysShell + errorsShell + faqShell;
   out = out.replace(/<div id="root"><\/div>/, `<div id="root">${rootShell}</div>`);
   return out;
 }
