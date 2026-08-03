@@ -9,6 +9,10 @@ export interface RouteMeta {
   title: string;
   description: string;
   h1?: string;
+  /** Complementary sub-heading — must never repeat the H1 verbatim. */
+  h2?: string;
+  /** First ~25 words of crawlable body copy, carrying the primary keyword. */
+  intro?: string;
   keywords?: string;
   aeo?: AeoQA[];
   keyTakeaways?: string[];
