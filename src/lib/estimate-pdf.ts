@@ -12,17 +12,14 @@ export interface PdfMeta {
 
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
-export async function downloadEstimatePdf(estimate: Estimate, meta: PdfMeta, filename = "carpet-cost-estimate.pdf") {
-  const { jsPDF } = await import("jspdf");
-  const pdf = new jSPDFsafe(jsPDF);
-  return pdf.build(estimate, meta, filename);
-}
-
-// Tiny wrapper so the layout logic stays in one place.
-class jSPDFsafe {
-  constructor(private ctor: any) {}
-  async build(e: Estimate, meta: PdfMeta, filename: string) {
-    const pdf = new this.ctor();
+export async function downloadEstimatePdf(
+  e: Estimate,
+  meta: PdfMeta,
+  filename = "carpet-cost-estimate.pdf",
+) {
+  {
+    const { jsPDF } = await import("jspdf");
+    const pdf = new jsPDF();
     let y = 22;
     const line = (text: string, size = 11, bold = false) => {
       pdf.setFontSize(size);
