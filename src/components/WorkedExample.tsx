@@ -1,5 +1,9 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Download } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { computeEstimate, SCENARIOS, HARDWOOD_MULT } from "@/lib/carpet-calc";
+import { downloadEstimatePdf } from "@/lib/estimate-pdf";
 
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
@@ -12,9 +16,24 @@ interface Props { scenario: keyof typeof SCENARIOS; }
  */
 export const WorkedExample = ({ scenario }: Props) => {
   const s = SCENARIOS[scenario];
+  const [busy, setBusy] = useState(false);
   if (!s) return null;
   const e = computeEstimate(s.input);
   const waste = s.input.wastePercentage ?? 10;
+
+  const handlePdf = async () => {
+    setBusy(true);
+    try {
+      await downloadEstimatePdf(e, {
+        heading: "Carpet cost estimate — worked example",
+        inputs: [
+          s.label,
+          `Waste factor: ${waste}%`,
+          s.note,
+        ],
+      }, "carpet-cost-worked-example.pdf");
+    } finally { setBusy(false); }
+  };
 
   const rows: { step: string; detail: string; value: string }[] = [];
   if (e.totalSqFt > 0) {
@@ -82,6 +101,14 @@ export const WorkedExample = ({ scenario }: Props) => {
         <p className="text-xs text-muted-foreground mt-3">
           These figures are generated live by the same calculation function the calculator above uses — change the inputs in the tool and your own numbers follow the identical steps.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button variant="outline" size="sm" onClick={handlePdf} disabled={busy}>
+            <Download className="h-3.5 w-3.5 mr-1" /> Download PDF
+          </Button>
+          <a href="#faq" className="text-sm text-primary hover:underline">
+            Questions about this estimate?
+          </a>
+        </div>
       </CardContent>
     </Card>
   );

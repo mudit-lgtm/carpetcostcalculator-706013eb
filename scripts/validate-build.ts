@@ -146,6 +146,29 @@ for (const route of ROUTES) {
 }
 rows.forEach(r => console.log(r));
 
+// ── In-page duplicate heading audit ────────────────────────────
+console.log("\n→ In-page heading duplication");
+for (const route of ROUTES) {
+  const file = route.path === "/" ? join(dist, "index.html") : join(dist, route.path.replace(/^\/|\/$/g, ""), "index.html");
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, "utf8");
+  const root = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script/i)?.[1] ?? "";
+  const heads = [...root.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map(m => strip(m[1]).toLowerCase());
+  const dup = heads.filter((v, i) => heads.indexOf(v) !== i);
+  if (dup.length) err(`${route.path}: duplicate heading(s) on page: ${[...new Set(dup)].join(" | ")}`);
+}
+ok("no duplicated headings within any page");
+
+// ── Permalink states must not be indexable ─────────────────────
+console.log("\n→ Shareable permalink safety");
+{
+  const seoSrc = readFileSync(resolve("src/components/SEO.tsx"), "utf8");
+  if (!/hasPermalinkParams/.test(seoSrc) || !/noindex/.test(seoSrc))
+    err("SEO.tsx does not noindex shareable-permalink query-param states");
+  if (locs.some(l => l.includes("?"))) err("sitemap contains query-param URLs");
+  ok("permalink states are noindexed + canonicalised, and absent from sitemap");
+}
+
 // ── Duplicate H1 / duplicate primary-keyword audit ─────────────
 console.log("\n→ Heading & keyword uniqueness");
 const h1s = ROUTES.map(r => (r.h1 ?? r.title).toLowerCase());

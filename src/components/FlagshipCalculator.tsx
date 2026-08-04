@@ -10,8 +10,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { computeEstimate, qualityTiers, retailerMultipliers, regionalMultipliers, paddingTypes } from '@/lib/carpet-calc';
-import { Calculator, DollarSign, Download, Printer, Plus, Trash2, Settings, ChevronRight } from "lucide-react";
+import { Link, useLocation } from 'react-router-dom';
+import { computeEstimate, qualityTiers, retailerMultipliers, regionalMultipliers, paddingTypes, type Estimate } from '@/lib/carpet-calc';
+import { downloadEstimatePdf } from '@/lib/estimate-pdf';
+import { buildPermalink, readPermalink } from '@/lib/permalink';
+import { Calculator, DollarSign, Download, Printer, Plus, Trash2, Settings, ChevronRight, Link2, Check } from "lucide-react";
 
 // ─── Pricing Data ───────────────────────────────────────────────
 
@@ -26,23 +29,6 @@ const quickPresets = [
 // ─── Types ──────────────────────────────────────────────────────
 
 interface Room { name: string; length: string; width: string; }
-
-interface Estimate {
-  totalSqFt: number;
-  totalSqYd: number;
-  carpetLow: number;
-  carpetHigh: number;
-  paddingLow: number;
-  paddingHigh: number;
-  installLow: number;
-  installHigh: number;
-  stairsCost: number;
-  removalCost: number;
-  furnitureCost: number;
-  grandLow: number;
-  grandHigh: number;
-  typical: number;
-}
 
 // ─── Component ──────────────────────────────────────────────────
 
@@ -75,22 +61,28 @@ const PRESET_META: Record<CalculatorPreset, { title: string; description: string
 
 export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorProps = {}) => {
   const presetMeta = PRESET_META[preset];
+  const location = useLocation();
+  // Shareable permalink: ?length=12&width=15&quality=standard&zip=75201…
+  // SEO.tsx noindexes + canonicalises these states so they never get indexed.
+  const shared = readPermalink(location.search);
   const HARDWOOD_MULT = 2.4; // hardwood ~ 2.4× carpet installed cost
   const PROMO99_FLAT = 99;
   const DEAL399_FLAT = 399;
   // Core inputs
-  const [length, setLength] = useState('12');
-  const [width, setWidth] = useState('12');
+  const [length, setLength] = useState(shared.length ?? '12');
+  const [width, setWidth] = useState(shared.width ?? '12');
   const [quality, setQuality] = useState<'budget' | 'standard' | 'premium'>(
-    preset === "commercial" ? "standard" : preset === "promo99" || preset === "deal399" ? "budget" : "standard"
+    (shared.quality as 'budget' | 'standard' | 'premium') ??
+    (preset === "commercial" ? "standard" : preset === "promo99" || preset === "deal399" ? "budget" : "standard")
   );
-  const [installMode, setInstallMode] = useState<'professional' | 'diy'>('professional');
-  const [zipCode, setZipCode] = useState('');
+  const [installMode, setInstallMode] = useState<'professional' | 'diy'>(shared.install === 'diy' ? 'diy' : 'professional');
+  const [zipCode, setZipCode] = useState(shared.zip ?? '');
+  const [copied, setCopied] = useState(false);
 
   // Stairs
-  const [includeStairs, setIncludeStairs] = useState(false);
-  const [stairCount, setStairCount] = useState('13');
-  const [stairType, setStairType] = useState<'straight' | 'lshaped'>('straight');
+  const [includeStairs, setIncludeStairs] = useState(Boolean(shared.stairs && shared.stairs !== '0'));
+  const [stairCount, setStairCount] = useState(shared.stairs && shared.stairs !== '0' ? shared.stairs : '13');
+  const [stairType, setStairType] = useState<'straight' | 'lshaped'>(shared.stairType === 'lshaped' ? 'lshaped' : 'straight');
 
   // Multi-room
   const [rooms, setRooms] = useState<Room[]>([
@@ -99,16 +91,16 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
   ]);
 
   // Advanced
-  const [wastePercentage, setWastePercentage] = useState<number[]>([10]);
-  const [paddingType, setPaddingType] = useState('standard');
-  const [includeRemoval, setIncludeRemoval] = useState(preset === "replacement");
-  const [includeFurniture, setIncludeFurniture] = useState(false);
-  const [retailer, setRetailer] = useState(preset === "lowes" ? "lowes" : "");
-  const [region, setRegion] = useState('midwest');
-  const [isBasement, setIsBasement] = useState(false);
+  const [wastePercentage, setWastePercentage] = useState<number[]>([Number(shared.waste) || 10]);
+  const [paddingType, setPaddingType] = useState(shared.padding ?? 'standard');
+  const [includeRemoval, setIncludeRemoval] = useState(shared.removal ? shared.removal === '1' : preset === "replacement");
+  const [includeFurniture, setIncludeFurniture] = useState(shared.furniture === '1');
+  const [retailer, setRetailer] = useState(shared.retailer ?? (preset === "lowes" ? "lowes" : ""));
+  const [region, setRegion] = useState(shared.region ?? 'midwest');
+  const [isBasement, setIsBasement] = useState(shared.basement === '1');
 
   // Tab state
-  const [activeTab, setActiveTab] = useState('single');
+  const [activeTab, setActiveTab] = useState(shared.tab ?? 'single');
 
   // Result
   const [estimate, setEstimate] = useState<Estimate | null>(null);
@@ -130,8 +122,9 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
       paddingType,
       stairCount: showStairs ? (parseInt(stairCount) || 0) : 0,
       stairType, includeRemoval, includeFurniture, retailer, region, isBasement,
+      zip: zipCode,
     }));
-  }, [length, width, quality, installMode, includeStairs, stairCount, stairType, rooms, wastePercentage, paddingType, includeRemoval, includeFurniture, retailer, region, isBasement, activeTab, preset]);
+  }, [length, width, quality, installMode, includeStairs, stairCount, stairType, rooms, wastePercentage, paddingType, includeRemoval, includeFurniture, retailer, region, isBasement, activeTab, preset, zipCode]);
 
   // Auto-calculate on input change
   useEffect(() => { calculate(); }, [calculate]);
@@ -146,33 +139,43 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
 
   // ─── PDF / Print ────────────────────────────────────────────
 
+  const estimateInputs = () => [
+    activeTab === 'single' ? `Room: ${length} ft × ${width} ft` : `Rooms: ${rooms.map(r => `${r.name} ${r.length}×${r.width}`).join(', ')}`,
+    `Carpet quality: ${qualityTiers[quality].label} (${qualityTiers[quality].range})`,
+    `Installation: ${installMode === 'professional' ? 'Professional' : 'DIY (materials only)'}`,
+    `Waste factor: ${wastePercentage[0]}%`,
+    `Padding: ${paddingTypes[paddingType]?.name ?? paddingType}`,
+    includeStairs || activeTab === 'combo' ? `Stairs: ${stairCount} ${stairType === 'lshaped' ? 'L-shaped' : 'straight'} steps` : '',
+    retailer ? `Retailer: ${retailerMultipliers[retailer]?.name}` : 'Retailer: national average',
+    zipCode ? `ZIP code: ${zipCode}` : `Region: ${regionalMultipliers[region]?.name}`,
+    includeRemoval ? 'Includes old carpet removal & haul-away' : '',
+    includeFurniture ? 'Includes furniture moving' : '',
+    isBasement ? 'Basement installation (+15% moisture protection)' : '',
+  ];
+
   const downloadPDF = async () => {
     if (!estimate) return;
-    const { jsPDF } = await import('jspdf');
-    const pdf = new jsPDF();
-    pdf.setFontSize(20);
-    pdf.text('Carpet Installation Cost Estimate 2026', 20, 30);
-    pdf.setFontSize(12);
-    const lines = [
-      `Date: ${new Date().toLocaleDateString()}`,
-      `Total Area: ${estimate.totalSqFt.toFixed(0)} sq ft (${estimate.totalSqYd.toFixed(1)} sq yd)`,
-      `Quality: ${qualityTiers[quality].label}`,
-      `Installation: ${installMode === 'professional' ? 'Professional' : 'DIY'}`,
-      zipCode ? `ZIP Code: ${zipCode}` : '',
-      '',
-      'Cost Breakdown:',
-      `Carpet Material: $${estimate.carpetLow.toFixed(0)} – $${estimate.carpetHigh.toFixed(0)}`,
-      `Padding: $${estimate.paddingLow.toFixed(0)} – $${estimate.paddingHigh.toFixed(0)}`,
-      estimate.installLow > 0 ? `Installation Labor: $${estimate.installLow.toFixed(0)} – $${estimate.installHigh.toFixed(0)}` : '',
-      estimate.stairsCost > 0 ? `Stairs: ~$${estimate.stairsCost.toFixed(0)}` : '',
-      estimate.removalCost > 0 ? `Old Carpet Removal: $${estimate.removalCost.toFixed(0)}` : '',
-      estimate.furnitureCost > 0 ? `Furniture Moving: $${estimate.furnitureCost.toFixed(0)}` : '',
-      '',
-      `TOTAL: $${estimate.grandLow.toFixed(0)} – $${estimate.grandHigh.toFixed(0)}`,
-      `Typical: $${estimate.typical.toFixed(0)}`,
-    ].filter(Boolean);
-    lines.forEach((line, i) => pdf.text(line, 20, 50 + i * 7));
-    pdf.save('carpet-cost-estimate-2026.pdf');
+    await downloadEstimatePdf(estimate, {
+      heading: presetMeta.title,
+      inputs: estimateInputs(),
+    }, 'carpet-cost-estimate.pdf');
+  };
+
+  const shareLink = () => {
+    const url = buildPermalink(location.pathname, {
+      length, width, quality, install: installMode,
+      stairs: (includeStairs || activeTab === 'combo') ? stairCount : '0',
+      stairType, zip: zipCode, waste: String(wastePercentage[0]),
+      padding: paddingType, retailer, region,
+      removal: includeRemoval ? '1' : '0',
+      furniture: includeFurniture ? '1' : '0',
+      basement: isBasement ? '1' : '0',
+      tab: activeTab,
+    });
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    window.history.replaceState(null, '', url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   // ─── Shared Inputs ──────────────────────────────────────────
@@ -224,6 +227,12 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
       <div className="space-y-1">
         <Label htmlFor="zip" className="text-sm">ZIP Code <span className="text-muted-foreground">(optional)</span></Label>
         <Input id="zip" placeholder="e.g. 75201" value={zipCode} onChange={e => setZipCode(e.target.value)} className="max-w-[140px]" maxLength={5} />
+        <p className="text-xs text-muted-foreground">
+          A ZIP sets the regional labor and disposal rate. Carpeting stairs too?{' '}
+          <Link to="/stair-carpet-calculator/" className="text-primary hover:underline">Try the stair calculator</Link>
+          {' · '}
+          <Link to="/carpet-replacement-cost-calculator/" className="text-primary hover:underline">replacing old carpet?</Link>
+        </p>
       </div>
     </div>
   );
@@ -414,7 +423,7 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
 
           {/* Narrative */}
           <p className="text-xs text-muted-foreground text-center leading-relaxed">
-            This estimate includes carpet, padding{installMode === 'professional' ? ', and professional installation' : ''} based on typical US prices in 2026. Actual quotes may vary by brand, store, and subfloor condition.
+            This estimate includes carpet, padding{installMode === 'professional' ? ', and professional installation' : ''} based on typical US prices in 2026. Labor and disposal use the {estimate.regionUsed} rate{estimate.zipApplied ? ` (from ZIP ${zipCode})` : ''}. Actual quotes may vary by brand, store, and subfloor condition.
           </p>
 
           {/* Actions */}
@@ -424,6 +433,10 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
             </Button>
             <Button variant="outline" size="sm" onClick={() => window.print()}>
               <Printer className="h-3.5 w-3.5 mr-1" /> Print Estimate
+            </Button>
+            <Button variant="outline" size="sm" onClick={shareLink}>
+              {copied ? <Check className="h-3.5 w-3.5 mr-1" /> : <Link2 className="h-3.5 w-3.5 mr-1" />}
+              {copied ? 'Link copied' : 'Copy shareable link'}
             </Button>
           </div>
         </CardContent>
@@ -602,14 +615,17 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
 
       {/* Secondary tools bridge */}
       <div className="flex flex-wrap justify-center gap-4 text-sm pt-2">
-        <a href="#stair-carpet-calculator" className="text-primary hover:underline flex items-center gap-1">
+        <Link to="/stair-carpet-calculator/" className="text-primary hover:underline flex items-center gap-1">
           <ChevronRight className="h-3.5 w-3.5" /> Need stairs only?
-        </a>
-        <a href="#multi-room" className="text-primary hover:underline flex items-center gap-1">
+        </Link>
+        <Link to="/cost-to-carpet-a-whole-house/" className="text-primary hover:underline flex items-center gap-1">
           <ChevronRight className="h-3.5 w-3.5" /> Whole-house estimate
-        </a>
-        <a href="#comparison-tool" className="text-primary hover:underline flex items-center gap-1">
+        </Link>
+        <Link to="/lowes-vs-home-depot-carpet-installation/" className="text-primary hover:underline flex items-center gap-1">
           <ChevronRight className="h-3.5 w-3.5" /> Compare retailers
+        </Link>
+        <a href="#faq" className="text-primary hover:underline flex items-center gap-1">
+          <ChevronRight className="h-3.5 w-3.5" /> How this estimate is calculated
         </a>
       </div>
     </div>

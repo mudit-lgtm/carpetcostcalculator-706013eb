@@ -624,3 +624,31 @@ for (const r of ROUTES) {
 }
 
 export const getRoute = (path: string) => ROUTES.find(r => r.path === path)!;
+
+// ── Tool-first content helpers ────────────────────────────────────
+// This site is a calculator, not a blog. These two helpers trim route metadata
+// down to what supports using/trusting the tool, and are used by every render
+// path (React components AND the prerenderer) so page HTML and JSON-LD match.
+
+/** Questions that are general carpet knowledge rather than tool usage. */
+const GENERIC_FAQ = [
+  /how long/i, /still popular/i, /should i tip/i, /\btip\b/i,
+  /used for\?/i, /considered large/i, /best (carpet|fiber|type)/i,
+  /most popular/i, /furniture/i, /warranty/i, /myself/i, /\bdiy\b/i,
+  /trend/i, /clean/i, /last\b/i, /lifespan/i,
+];
+
+/** Keeps only FAQs about using the calculator or trusting its output. */
+export function toolFaq(items?: AeoQA[]): AeoQA[] {
+  if (!items?.length) return [];
+  const kept = items.filter(i => !GENERIC_FAQ.some(rx => rx.test(i.q)));
+  return (kept.length >= 3 ? kept : items).slice(0, 5);
+}
+
+/** Shrinks a route summary to 1-2 sentences framing what the tool estimates. */
+export function toolSummary(text?: string): string | undefined {
+  if (!text) return undefined;
+  const parts = text.match(/[^.!?]+[.!?]+/g);
+  if (!parts) return text;
+  return parts.slice(0, 2).join(" ").trim();
+}
