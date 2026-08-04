@@ -165,7 +165,7 @@ console.log("\n→ Shareable permalink safety");
   const seoSrc = readFileSync(resolve("src/components/SEO.tsx"), "utf8");
   if (!/hasPermalinkParams/.test(seoSrc) || !/noindex/.test(seoSrc))
     err("SEO.tsx does not noindex shareable-permalink query-param states");
-  if (/[?]/.test(sm)) err("sitemap contains query-param URLs");
+  if (locs.some(l => l.includes("?"))) err("sitemap contains query-param URLs");
   ok("permalink states are noindexed + canonicalised, and absent from sitemap");
 }
 
