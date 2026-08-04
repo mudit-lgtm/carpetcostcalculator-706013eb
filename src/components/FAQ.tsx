@@ -7,6 +7,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { HelpCircle, CheckCircle, Calendar } from "lucide-react";
+import { toolFaq } from "@/lib/routes";
 
 const faqs = [
   {
@@ -73,9 +74,10 @@ const quickAnswers = [
 ];
 
 export const FAQ = ({ items, heading }: { items?: { q: string; a: string }[]; heading?: string } = {}) => {
-  const list = items?.length ? items.map(i => ({ question: i.q, answer: i.a })) : faqs;
+  // Tool-relevant questions only (Task 1 trim).
+  const list = items?.length ? toolFaq(items).map(i => ({ question: i.q, answer: i.a })) : faqs;
   return (
-    <section id="faq" className="w-full max-w-4xl mx-auto space-y-6 py-12 px-4">
+    <section id="faq" className="w-full max-w-4xl mx-auto space-y-6 py-12 px-4 scroll-mt-24">
       <div className="text-center space-y-3">
         <div className="flex items-center justify-center gap-2 mb-2">
           <HelpCircle className="h-6 w-6 text-primary" />

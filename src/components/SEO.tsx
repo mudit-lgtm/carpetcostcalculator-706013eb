@@ -1,5 +1,7 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 import { SITE_URL, RouteMeta } from "@/lib/routes";
+import { hasPermalinkParams } from "@/lib/permalink";
 
 interface SEOProps {
   route: RouteMeta;
@@ -8,12 +10,17 @@ interface SEOProps {
 
 export const SEO = ({ route, jsonLd }: SEOProps) => {
   const url = `${SITE_URL}${route.path}`;
+  const { search } = useLocation();
+  // Shareable permalink states (?length=…&width=…) must never be indexed as
+  // separate URLs — noindex them and canonicalise back to the clean route.
+  const isPermalinkState = hasPermalinkParams(search);
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
     <Helmet>
       <title>{route.title}</title>
       <meta name="description" content={route.description} />
       <link rel="canonical" href={url} />
+      {isPermalinkState ? <meta name="robots" content="noindex, follow" /> : null}
       <meta property="og:title" content={route.title} />
       <meta property="og:description" content={route.description} />
       <meta property="og:url" content={url} />
