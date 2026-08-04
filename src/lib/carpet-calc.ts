@@ -40,6 +40,31 @@ export const HARDWOOD_MULT = 2.4;
 export const PROMO99_FLAT = 99;
 export const DEAL399_FLAT = 399;
 
+// ── ZIP → region lookup ────────────────────────────────────────
+// The first digit of a US ZIP code identifies a national postal area, which we
+// map onto the same six labor regions used elsewhere in this file. Labor and
+// disposal (removal/haul-away) are the two line items that move with local
+// wage levels, so the regional factor is applied to those only. Source note:
+// ZIP-area → state grouping is USPS-published; the regional cost factors
+// themselves are our own estimates derived from sampled installer quotes
+// (see /how-we-calculate/).
+const ZIP_PREFIX_REGION: Record<string, keyof typeof regionalMultipliers> = {
+  "0": "northeast", "1": "northeast",
+  "2": "southeast", "3": "southeast",
+  "4": "midwest",   "5": "midwest",   "6": "midwest",
+  "7": "southwest",
+  "8": "mountain",
+  "9": "west",
+};
+
+/** Returns the labor region for a 5-digit US ZIP, or null when unusable. */
+export function regionFromZip(zip?: string): keyof typeof regionalMultipliers | null {
+  if (!zip) return null;
+  const z = zip.trim();
+  if (!/^\d{5}$/.test(z)) return null;
+  return ZIP_PREFIX_REGION[z[0]] ?? null;
+}
+
 export interface EstimateInput {
   preset?: CalculatorPreset;
   baseSqFt: number;
@@ -54,6 +79,8 @@ export interface EstimateInput {
   retailer?: string;
   region?: string;
   isBasement?: boolean;
+  /** 5-digit US ZIP. When valid it overrides `region` for labor + disposal. */
+  zip?: string;
 }
 
 export interface Estimate {
@@ -68,6 +95,9 @@ export interface Estimate {
   furnitureCost: number;
   grandLow: number; grandHigh: number;
   typical: number;
+  /** Region actually used for labor/disposal, and whether a ZIP set it. */
+  regionUsed: string;
+  zipApplied: boolean;
 }
 
 export function computeEstimate(input: EstimateInput): Estimate {
@@ -85,12 +115,15 @@ export function computeEstimate(input: EstimateInput): Estimate {
     retailer = "",
     region = "midwest",
     isBasement = false,
+    zip,
   } = input;
 
+  const zipRegion = regionFromZip(zip);
+  const effRegion = zipRegion ?? region;
   const tier = qualityTiers[quality];
   const waste = 1 + wastePercentage / 100;
   const retMul = retailer ? (retailerMultipliers[retailer]?.multiplier ?? 1) : 1;
-  const regMul = regionalMultipliers[region]?.multiplier ?? 1;
+  const regMul = regionalMultipliers[effRegion]?.multiplier ?? 1;
   const baseMul = isBasement ? 1.15 : 1;
 
   const adjSqFt = baseSqFt * waste;
@@ -109,7 +142,8 @@ export function computeEstimate(input: EstimateInput): Estimate {
   const stairsCostLow  = steps * 20 * stairTypeMul * retMul;
   const stairsCostHigh = steps * 70 * stairTypeMul * retMul;
 
-  const removalCost = includeRemoval ? adjSqFt * 1.50 : 0;
+  // Removal + haul-away is labor/disposal, so it carries the regional factor.
+  const removalCost = includeRemoval ? adjSqFt * 1.50 * regMul : 0;
   const furnitureCost = includeFurniture ? 100 * retMul : 0;
 
   const grandLow  = carpetLow  + paddingLow  + installLow  + stairsCostLow  + removalCost + furnitureCost;
@@ -144,6 +178,8 @@ export function computeEstimate(input: EstimateInput): Estimate {
     grandLow: finalLow,
     grandHigh: finalHigh,
     typical: (finalLow + finalHigh) / 2,
+    regionUsed: regionalMultipliers[effRegion]?.name ?? "National average",
+    zipApplied: Boolean(zipRegion),
   };
 }
 
