@@ -5,10 +5,9 @@ import { QuickNavigation } from "@/components/QuickNavigation";
 import { AdBanner } from "@/components/AdBanner";
 import { NativeBanner } from "@/components/NativeBanner";
 import { SEO } from "@/components/SEO";
-import { KeyTakeaways } from "@/components/KeyTakeaways";
-import { SummaryBlock, CommonErrorsBlock } from "@/components/AnswerBlocks";
+import { SummaryBlock } from "@/components/AnswerBlocks";
 import { ContextualLinks } from "@/components/ContextualLinks";
-import { RouteMeta, SITE_URL } from "@/lib/routes";
+import { RouteMeta, SITE_URL, toolFaq, toolSummary } from "@/lib/routes";
 import { Link } from "react-router-dom";
 import { ChevronRight, Calculator, ShieldCheck, BadgeCheck } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
@@ -22,7 +21,9 @@ interface Props {
   webApp?: boolean;
 }
 
-export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webApp }: Props) => {
+export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, howTo, webApp }: Props) => {
+  // Tool-focused questions only — same filter the prerenderer applies.
+  const faq = toolFaq(faqProp);
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -89,9 +90,7 @@ export const SeoPageShell = ({ route, children, faq, breadcrumbName, howTo, webA
               {/* H1 + tool render first (from children), then supporting content */}
               {children}
               <ContextualLinks currentPath={route.path} />
-              <SummaryBlock text={route.summary} />
-              {route.keyTakeaways?.length ? <KeyTakeaways items={route.keyTakeaways} /> : null}
-              <CommonErrorsBlock items={route.commonErrors} />
+              <SummaryBlock text={toolSummary(route.summary)} />
             </article>
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-4">
