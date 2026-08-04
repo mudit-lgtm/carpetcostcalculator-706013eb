@@ -106,6 +106,8 @@ export const POLICY_HTML: Record<string, string> = {
   <li><strong>Stairs:</strong> $20–$70 per step (priced per step, never per sq ft)</li>
 </ul>
 <p>Retail labor bands come from the retailers' own published installation pricing. Year-over-year labor movement is checked against wage data for floor-covering installers published by the ${A("https://www.bls.gov/oes/current/oes472041.htm", "U.S. Bureau of Labor Statistics (OES 47-2041)")}. Regional multipliers and the per-step stair bands are our own estimates derived from the installer quotes we sample — they are not drawn from a published source.</p>
+<h2>ZIP code, labor and disposal adjustments</h2>
+<p>When you enter a 5-digit ZIP code, the calculator maps it to one of six labor regions using the USPS national ZIP-area (first-digit) grouping — a published, sourced mapping. The regional cost factors applied to that region (Northeast 1.25×, West Coast 1.20×, Mountain 1.10×, Southwest 1.05×, Southeast 1.00×, Midwest 0.90×) are <strong>our own estimates</strong> derived from the installer quotes we sample, not a published dataset. The factor is applied to the two line items that actually move with local wages — installation labor and old-carpet removal/disposal — never to carpet or padding material. With no ZIP entered, the national default range is shown.</p>
 <h2>Optional line items</h2>
 <ul class="list-disc pl-6">
   <li><strong>Old carpet removal &amp; haul-away:</strong> $0.25–$0.50/sq ft plus $50–$150 disposal.</li>

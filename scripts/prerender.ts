@@ -4,7 +4,7 @@
 // per URL.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
-import { ROUTES, SITE_URL } from "../src/lib/routes";
+import { ROUTES, SITE_URL, toolFaq, toolSummary } from "../src/lib/routes";
 import { computeEstimate, SCENARIOS } from "../src/lib/carpet-calc";
 import { POLICY_HTML } from "../src/lib/policy-content";
 
@@ -21,7 +21,8 @@ function escapeAttr(s: string) { return s.replace(/"/g, "&quot;"); }
 // React's createRoot().render() replaces this on hydration with the identical
 // live widget — this is a rendering-order fix, not a visual change.
 function calculatorShell(route: typeof ROUTES[number]): string {
-  const name = route.h2 ?? `${route.h1 ?? route.title} — instant estimate`;
+  // Distinct from the page H2 (which sits above) — avoids duplicate headings.
+  const name = "Enter Your Room Details";
   const scenarioKey =
     route.path.includes("commercial") ? "commercial" :
     route.path.includes("hardwood") ? "compare" :
@@ -72,7 +73,8 @@ function calculatorShell(route: typeof ROUTES[number]): string {
         <div><label for="pr-stairs">Number of Steps (optional)</label>
           <input id="pr-stairs" name="stairs" type="number" value="0" placeholder="13" readonly /></div>
         <div><label for="pr-zip">ZIP Code (optional)</label>
-          <input id="pr-zip" name="zip" type="text" placeholder="e.g. 75201" readonly /></div>
+          <input id="pr-zip" name="zip" type="text" placeholder="e.g. 75201" readonly />
+          <p>A ZIP code sets the regional labor and disposal rate. Carpeting stairs too? <a href="/stair-carpet-calculator/">Try the stair calculator</a>, or see the <a href="/carpet-replacement-cost-calculator/">carpet replacement cost calculator</a> if you are removing old carpet. <a href="#faq">Questions about this calculator</a>.</p></div>
         <div><label for="pr-waste">Waste Factor</label>
           <input id="pr-waste" name="waste" type="number" value="${waste}" readonly /> %</div>
         <button type="button">Calculate</button>
@@ -80,7 +82,7 @@ function calculatorShell(route: typeof ROUTES[number]): string {
       <div aria-label="Worked example">
         <h3>Worked example — how this estimate is calculated</h3>
         <p><strong>Inputs:</strong> ${sc.label}. ${sc.note}</p>
-        <p><strong>Total estimated cost: ${money(e.grandLow)} – ${money(e.grandHigh)}</strong> (typical mid-point ${money(e.typical)}).</p>
+        <p><strong>Total estimated cost: ${money(e.grandLow)} – ${money(e.grandHigh)}</strong> (typical mid-point ${money(e.typical)}). Labor and disposal use the ${e.regionUsed} rate; enter a ZIP code in the tool to switch regions. You can download this breakdown as a PDF from the live tool.</p>
         <table>
           <thead><tr><th>Step</th><th>Amount</th></tr></thead>
           <tbody>
@@ -112,9 +114,10 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
     publisher: { "@type": "Organization", name: "Carpet Cost Calculator", logo: { "@type": "ImageObject", url: ogImage } },
     mainEntityOfPage: url,
   };
-  const faqPage = route.aeo && route.aeo.length ? {
+  const faqItems = toolFaq(route.aeo);
+  const faqPage = faqItems.length ? {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: route.aeo.map(qa => ({
+    mainEntity: faqItems.map(qa => ({
       "@type": "Question", name: qa.q,
       acceptedAnswer: { "@type": "Answer", text: qa.a },
     })),
@@ -170,18 +173,13 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
 
   out = out.replace(/<\/head>/i, `${inject}\n  </head>`);
 
-  const faqShell = route.aeo && route.aeo.length
-    ? `<section><h2>Frequently Asked Questions</h2>${route.aeo.map(qa => `<div><h3>${qa.q}</h3><p>${qa.a}</p></div>`).join("")}</section>`
+  const faqShell = faqItems.length
+    ? `<section id="faq"><h2>Questions about this calculator</h2>${faqItems.map(qa => `<div><h3>${qa.q}</h3><p>${qa.a}</p></div>`).join("")}</section>`
     : "";
   // Supporting body copy (unique per route) so every URL — including the
   // trust/methodology pages — ships real crawlable content, not just meta.
-  const summaryShell = route.summary ? `<section><h2>Summary</h2><p>${route.summary}</p></section>` : "";
-  const takeawaysShell = route.keyTakeaways?.length
-    ? `<section><h2>Key takeaways</h2><ul>${route.keyTakeaways.map(t => `<li>${t}</li>`).join("")}</ul></section>`
-    : "";
-  const errorsShell = route.commonErrors?.length
-    ? `<section><h2>Common mistakes to avoid</h2><ul>${route.commonErrors.map(e => `<li><strong>${e.mistake}</strong> — ${e.fix}</li>`).join("")}</ul></section>`
-    : "";
+  const summary = toolSummary(route.summary);
+  const summaryShell = summary ? `<section><h2>Summary</h2><p>${summary}</p></section>` : "";
   const policyShell = POLICY_HTML[route.path] ?? "";
   const introShell = route.intro ? `<p>${route.intro}</p>` : "";
   // Real markup inside #root so crawlers see the tool + content in the initial
@@ -190,7 +188,7 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
     (route.h2 ? `<h2>${route.h2}</h2>` : "") +
     introShell +
     (route.category === "policy" ? policyShell : calculatorShell(route)) +
-    summaryShell + takeawaysShell + errorsShell + faqShell;
+    summaryShell + faqShell;
   out = out.replace(/<div id="root"><\/div>/, `<div id="root">${rootShell}</div>`);
   return out;
 }
