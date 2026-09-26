@@ -46,11 +46,10 @@ export const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm uppercase tracking-wider mb-4 text-foreground">Calculators</h4>
             <nav className="flex flex-col space-y-2.5">
-              <Link to="/carpet-installation-cost-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Calculator className="h-3.5 w-3.5" />Carpet Calculator</Link>
+              <Link to="/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Calculator className="h-3.5 w-3.5" />Carpet Calculator</Link>
               <Link to="/stair-carpet-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><ArrowUpDown className="h-3.5 w-3.5" />Stair Calculator</Link>
               <Link to="/multi-room-carpet-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Grid3X3 className="h-3.5 w-3.5" />Multi-Room</Link>
               <Link to="/cost-to-carpet-a-whole-house/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Home className="h-3.5 w-3.5" />Whole House</Link>
-              <Link to="/carpet-replacement-cost-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Repeat className="h-3.5 w-3.5" />Replacement Cost</Link>
             </nav>
           </div>
 
@@ -62,7 +61,6 @@ export const Footer = () => {
               <Link to="/best-carpet-retailers-compared/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Building2 className="h-3.5 w-3.5" />Best Retailers</Link>
               <Link to="/carpet-installation-cost-per-square-foot/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Cost per Sq Ft</Link>
               <Link to="/99-dollar-carpet-installation-near-me/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />$99 Install Deals</Link>
-              <Link to="/3-rooms-of-carpet-for-399-deals/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />3 Rooms for $399</Link>
             </nav>
           </div>
 

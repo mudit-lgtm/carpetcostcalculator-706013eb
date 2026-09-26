@@ -479,7 +479,7 @@ export const LowesVsHomeDepotPage = () => {
         </ul>
 
         <h2>Related guides</h2>
-        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink> or <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> for deeper pricing.</p>
+        <p>Use our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison or <InternalLink to="/carpet-installation-cost-per-square-foot/">cost per square foot guide</InternalLink> for deeper pricing.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
@@ -1112,7 +1112,7 @@ export const RetailersPage = () => {
         <GeoNote />
 
         <h2>Lowe's — Best for STAINMASTER and $99 promos</h2>
-        <p>Lowe's carries the exclusive <Highlight>STAINMASTER</Highlight> line and runs the most aggressive recurring <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promo</InternalLink> (4-6× per year). Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's-specific calculator</InternalLink>.</p>
+        <p>Lowe's carries the exclusive <Highlight>STAINMASTER</Highlight> line and runs the most aggressive recurring <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promo</InternalLink> (4-6× per year). Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison.</p>
 
         <h2>Home Depot — Best for lifetime warranty</h2>
         <p>Home Depot carries the exclusive <Highlight>LifeProof</Highlight> carpet line, which includes a <Highlight>lifetime installation warranty</Highlight>. They also carry Home Decorators Collection and Mohawk SmartStrand. Best for: long-term homeowners who want zero warranty risk. See <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot</InternalLink>.</p>

@@ -319,9 +319,9 @@ export const ROUTES: RouteMeta[] = [
     ],
   },
   { path: "/carpet-cost-and-installation-faq/", component: "FaqPage", category: "guide",
-    title: "Carpet Cost FAQ — Installation, Stairs & Room Sizes (2026)",
+    title: "How Much Does Carpet Cost? Installation FAQ (2026)",
     description: "Answers to the top carpet installation cost questions for 2026 — room sizes, stairs, Lowe's vs Home Depot, padding, removal and more.",
-    h1: "Carpet Cost & Installation FAQ (2026)",
+    h1: "How Much Does Carpet Cost? Carpet Installation FAQ",
     geo: US, priority: "0.6", changefreq: "monthly",
     relatedSlugs: ["/carpet-installation-cost-per-square-foot/", "/lowes-vs-home-depot-carpet-installation/", "/stair-carpet-calculator/"],
     aeo: [
@@ -336,7 +336,7 @@ export const ROUTES: RouteMeta[] = [
   // ── Policy / trust pages (required for AdSense + E-E-A-T) ──
   // ── Newly added keyword-rich pages (no year in slug) ──
   { path: "/commercial-carpet-installation-cost/", component: "CommercialPage", category: "calculator",
-    title: "Commercial Carpet Installation Cost — Office, Retail & Church",
+    title: "Commercial Carpet Installation Cost Calculator — Tile vs Broadloom",
     description: "Commercial carpet installation costs $2.50-$7.00/sq ft installed in the US — offices, retail, churches, gyms. Free calculator + tile vs broadloom pricing.",
     h1: "Commercial Carpet Installation Cost Calculator",
     geo: US, priority: "0.8", changefreq: "monthly",

@@ -8,7 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import {
   StairsPage, Room10x12Page, Room12x12Page, Room15x15Page, Room20x20Page,
-  LowesVsHomeDepotPage, LowesPage, CostPerSqFtPage, CheapInstallPage, ThreeRooms399Page,
+  LowesVsHomeDepotPage, LowesPage, CostPerSqFtPage, CheapInstallPage, 
   WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
   CommercialPage, CarpetVsHardwoodPage, PaddingPage,
 } from "./pages/seo";
@@ -18,7 +18,7 @@ import { getRoute, LEGACY_SLUG_MAP } from "./lib/routes";
 const queryClient = new QueryClient();
 
 const HASH_REDIRECTS: Record<string, string> = {
-  "#calculator": "/carpet-installation-cost-calculator/",
+  "#calculator": "/",
   "#stair-carpet-calculator": "/stair-carpet-calculator/",
   "#multi-room": "/multi-room-carpet-calculator/",
   "#comparison-tool": "/lowes-vs-home-depot-carpet-installation/",
