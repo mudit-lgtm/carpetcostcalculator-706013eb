@@ -49,7 +49,7 @@ export const CommercialPage = () => {
             <tr><td>Gym / fitness</td><td>$3.00-$5.00</td><td>Solution-dyed olefin tile</td></tr>
           </tbody>
         </ResponsiveTable>
-        <p>Need residential pricing instead? Use our <InternalLink to="/carpet-installation-cost-calculator/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. For office or retail floors that already have carpet, see the <InternalLink to="/carpet-replacement-cost-calculator/">carpet replacement cost calculator</InternalLink>.</p>
+        <p>Need residential pricing instead? Use our <InternalLink to="/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. For office or retail floors that already have carpet, see the <InternalLink to="/">carpet replacement cost calculator</InternalLink>.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -115,7 +115,7 @@ export const PaddingPage = () => {
             <tr><td>Moisture-barrier</td><td>8 lb</td><td>$0.80-$1.20</td><td>Basements, pets</td></tr>
           </tbody>
         </ResponsiveTable>
-        <p>Padding is baked into every quote in the <InternalLink to="/carpet-installation-cost-calculator/">carpet installation cost calculator</InternalLink>. If you're re-carpeting stairs, check the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> which auto-selects 8 lb stair-rated pad.</p>
+        <p>Padding is baked into every quote in the <InternalLink to="/">carpet installation cost calculator</InternalLink>. If you're re-carpeting stairs, check the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> which auto-selects 8 lb stair-rated pad.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -220,7 +220,7 @@ export const CalculatorPage = () => {
         </ol>
 
         <h2>Related tools</h2>
-        <p>Use the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> for staircases, the <InternalLink to="/multi-room-carpet-calculator/">multi-room calculator</InternalLink> for whole-home projects, or the <InternalLink to="/carpet-replacement-cost-calculator/">replacement cost calculator</InternalLink> if you're swapping old carpet.</p>
+        <p>Use the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> for staircases, the <InternalLink to="/multi-room-carpet-calculator/">multi-room calculator</InternalLink> for whole-home projects, or the <InternalLink to="/">replacement cost calculator</InternalLink> if you're swapping old carpet.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={[...SOURCES.general, ...SOURCES.retailer]} />
@@ -497,8 +497,7 @@ export const LowesPage = () => {
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Lowe's charges $0.50-$2.00 per sq ft</Highlight> for carpet installation labor in 2026. Get an instant all-in installed estimate below.</p>
-      <div className="mt-6"><FlagshipCalculator preset="lowes" /></div>
-      <WorkedExample scenario="lowes" />
+      <p className="mt-4"><InternalLink to="/">Back to the main carpet cost calculator</InternalLink> to price your own rooms.</p>
       <InstantAnswer>
         Lowe's carpet installation costs <Highlight>$3.30-$8.55 per square foot installed</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
       </InstantAnswer>
@@ -730,7 +729,7 @@ export const CheapInstallPage = () => {
         </ol>
 
         <h2>Beyond $99 — other budget carpet options</h2>
-        <p>If the $99 promo isn't running, look at the <InternalLink to="/3-rooms-of-carpet-for-399-deals/">3 rooms for $399 deal</InternalLink> (Empire Today, 50 Floor, Carpet One) or use our <InternalLink to="/carpet-installation-cost-calculator/">free calculator</InternalLink> to get a baseline for negotiation.</p>
+        <p>If the $99 promo isn't running, look at the <InternalLink to="/">3 rooms for $399 deal</InternalLink> (Empire Today, 50 Floor, Carpet One) or use our <InternalLink to="/">free calculator</InternalLink> to get a baseline for negotiation.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
@@ -810,7 +809,7 @@ export const ThreeRooms399Page = () => {
         <p><Highlight>Builder-grade polyester</Highlight> (8-15 oz face weight) is the standard $399-promo carpet. It lasts <Highlight>3-5 years</Highlight> in light-traffic bedrooms — acceptable for rentals, kids' rooms, or short-term flip homes. Avoid for hallways, stairs, or families with pets where wear shows fast.</p>
 
         <h2>Should I upgrade the carpet in a $399 deal?</h2>
-        <p>Most retailers let you upgrade to <Highlight>mid-grade nylon for $300-$700 more total</Highlight>. Often a better value than the $399 base — you go from a 3-5 year lifespan to 10-15 years. Use our <InternalLink to="/carpet-installation-cost-calculator/">calculator</InternalLink> to compare both options for your sq ft.</p>
+        <p>Most retailers let you upgrade to <Highlight>mid-grade nylon for $300-$700 more total</Highlight>. Often a better value than the $399 base — you go from a 3-5 year lifespan to 10-15 years. Use our <InternalLink to="/">calculator</InternalLink> to compare both options for your sq ft.</p>
 
         <h2>Compare 3-rooms-for-$399 vs $99 install promos</h2>
         <ResponsiveTable>
@@ -1075,7 +1074,7 @@ export const MultiRoomPage = () => {
         </ResponsiveTable>
 
         <h2>Related calculators</h2>
-        <p>For whole-house pricing see <InternalLink to="/cost-to-carpet-a-whole-house/">cost to carpet a whole house</InternalLink>. For single rooms use <InternalLink to="/carpet-installation-cost-calculator/">our main calculator</InternalLink>. For stair add-ons use the <InternalLink to="/stair-carpet-calculator/">stair calculator</InternalLink>.</p>
+        <p>For whole-house pricing see <InternalLink to="/cost-to-carpet-a-whole-house/">cost to carpet a whole house</InternalLink>. For single rooms use <InternalLink to="/">our main calculator</InternalLink>. For stair add-ons use the <InternalLink to="/stair-carpet-calculator/">stair calculator</InternalLink>.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.general} />
@@ -1125,7 +1124,7 @@ export const RetailersPage = () => {
         <p>Empire Today's <Highlight>next-day install</Highlight> in most US metros is unmatched. They bring carpet samples to your home (no showroom trip needed) and run recurring 50%-off install promos. Material pricing runs 10-20% higher than Lowe's/Home Depot — best when you need speed.</p>
 
         <h2>50 Floor — Best for 3-room $399 deals</h2>
-        <p>50 Floor runs frequent <InternalLink to="/3-rooms-of-carpet-for-399-deals/">$399 / 3-room promotions</InternalLink>, free in-home consultation, and same-week install in most markets. Best for: 3-room rental refreshes and quick budget installs.</p>
+        <p>50 Floor runs frequent <InternalLink to="/">$399 / 3-room promotions</InternalLink>, free in-home consultation, and same-week install in most markets. Best for: 3-room rental refreshes and quick budget installs.</p>
 
         <h2>Local independent installers — Best for negotiation</h2>
         <p>Local installers typically beat big-box pricing <Highlight>10-20%</Highlight> and offer wider brand choice. You can bring your own carpet ($1.00-$3.50/sq ft labor only). Trade-offs: shorter warranties, you handle dispute resolution yourself, less consistent install quality.</p>
@@ -1141,7 +1140,7 @@ export const RetailersPage = () => {
         </ul>
 
         <h2>Get 3+ quotes before committing</h2>
-        <p>Always bundle <Highlight>one big-box quote</Highlight> (Lowe's or Home Depot) with <Highlight>two local installer quotes</Highlight>. Use the big-box price as a baseline; locals will often beat it by 10-20% to win the job. Use our <InternalLink to="/carpet-installation-cost-calculator/">free calculator</InternalLink> as a sanity check on all quotes.</p>
+        <p>Always bundle <Highlight>one big-box quote</Highlight> (Lowe's or Home Depot) with <Highlight>two local installer quotes</Highlight>. Use the big-box price as a baseline; locals will often beat it by 10-20% to win the job. Use our <InternalLink to="/">free calculator</InternalLink> as a sanity check on all quotes.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
