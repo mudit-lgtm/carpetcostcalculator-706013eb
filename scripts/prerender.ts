@@ -106,14 +106,7 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
       { "@type": "ListItem", position: 2, name: route.h1 ?? route.title, item: url },
     ],
   };
-  const article = route.path === "/" ? null : {
-    "@context": "https://schema.org", "@type": "Article",
-    headline: route.h1 ?? route.title, description: route.description,
-    datePublished: "2026-01-01", dateModified: new Date().toISOString().slice(0, 10),
-    author: { "@type": "Organization", name: "Carpet Cost Calculator" },
-    publisher: { "@type": "Organization", name: "Carpet Cost Calculator", logo: { "@type": "ImageObject", url: ogImage } },
-    mainEntityOfPage: url,
-  };
+  const article = null;
   const faqItems = toolFaq(route.aeo);
   const faqPage = faqItems.length ? {
     "@context": "https://schema.org", "@type": "FAQPage",

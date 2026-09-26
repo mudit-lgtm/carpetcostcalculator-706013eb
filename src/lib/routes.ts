@@ -586,7 +586,7 @@ export function toolFaq(items?: AeoQA[]): AeoQA[] {
 /** Shrinks a route summary to 1-2 sentences framing what the tool estimates. */
 export function toolSummary(text?: string): string | undefined {
   if (!text) return undefined;
-  const parts = text.match(/[^.!?]+[.!?]+/g);
+  const parts = text.match(/.+?[.!?](?=\s+[A-Z0-9$]|\s*$)/g);
   if (!parts) return text;
   return parts.slice(0, 2).join(" ").trim();
 }

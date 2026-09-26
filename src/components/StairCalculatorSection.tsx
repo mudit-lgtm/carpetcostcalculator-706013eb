@@ -20,6 +20,8 @@ export const StairCalculatorSection = () => {
   const [numberOfSteps, setNumberOfSteps] = useState(13);
   const [stairType, setStairType] = useState("straight");
   const [stairWidth, setStairWidth] = useState("36");
+  const [riserHeight, setRiserHeight] = useState("7.5");
+  const [treadDepth, setTreadDepth] = useState("10");
   const [coverageType, setCoverageType] = useState("full");
   const [carpetType, setCarpetType] = useState("mid-range");
   const [includePadding, setIncludePadding] = useState(true);
@@ -58,12 +60,12 @@ export const StairCalculatorSection = () => {
     const stairTypeData = stairTypes.find(s => s.value === stairType);
     const coverageData = coverageTypes.find(c => c.value === coverageType);
     const carpetData = carpetTypes.find(c => c.value === carpetType);
-    const widthInches = parseInt(stairWidth);
+    const widthInches = parseFloat(stairWidth) || 36;
 
     if (!stairTypeData || !coverageData || !carpetData) return;
 
     // Calculate carpet needed (tread depth ~10" + riser height ~7.5" = ~17.5" per step)
-    const sqFtPerStep = (widthInches / 12) * (17.5 / 12);
+    const sqFtPerStep = (widthInches / 12) * (((parseFloat(riserHeight) || 7.5) + (parseFloat(treadDepth) || 10) + 1.5) / 12); // +1.5" nosing wrap
     const totalSqFt = sqFtPerStep * numberOfSteps * coverageData.multiplier;
     const carpetWithWaste = totalSqFt * 1.1; // 10% waste factor
 
@@ -111,7 +113,7 @@ export const StairCalculatorSection = () => {
     doc.text(`Stair Type: ${stairTypes.find(s => s.value === stairType)?.label}`, 25, 68);
     doc.text(`Coverage: ${coverageTypes.find(c => c.value === coverageType)?.label}`, 25, 76);
     doc.text(`Carpet Quality: ${carpetTypes.find(c => c.value === carpetType)?.label}`, 25, 84);
-    doc.text(`Stair Width: ${stairWidth} inches`, 25, 92);
+    doc.text(`Stair Width: ${stairWidth} in · Riser ${riserHeight} in · Tread ${treadDepth} in`, 25, 92);
     
     doc.setFontSize(14);
     doc.text("Cost Breakdown:", 20, 110);
@@ -205,21 +207,20 @@ export const StairCalculatorSection = () => {
                 </Select>
               </div>
 
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="riser">Riser height (in)</Label>
+                  <Input id="riser" type="number" inputMode="decimal" value={riserHeight} onChange={e => setRiserHeight(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="tread">Tread depth (in)</Label>
+                  <Input id="tread" type="number" inputMode="decimal" value={treadDepth} onChange={e => setTreadDepth(e.target.value)} />
+                </div>
+              </div>
               {/* Stair Width */}
               <div className="space-y-2">
-                <Label>Stair Width</Label>
-                <Select value={stairWidth} onValueChange={setStairWidth}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select width" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {stairWidths.map((width) => (
-                      <SelectItem key={width.value} value={width.value}>
-                        {width.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Label>Stair Width (inches)</Label>
+                <Input type="number" inputMode="decimal" value={stairWidth} onChange={e => setStairWidth(e.target.value)} aria-label="Stair width in inches" />
               </div>
 
               {/* Coverage Type */}
