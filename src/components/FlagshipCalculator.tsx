@@ -104,6 +104,8 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
 
   // Result
   const [estimate, setEstimate] = useState<Estimate | null>(null);
+  const [compareRetail, setCompareRetail] = useState(false);
+  const [lowesEstimate, setLowesEstimate] = useState<Estimate | null>(null);
 
   // ─── Calculation ────────────────────────────────────────────
 
@@ -116,14 +118,16 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
     }
     if (baseSqFt <= 0 && !includeStairs) return;
     const showStairs = (activeTab === 'combo' || (activeTab === 'single' && includeStairs));
-    setEstimate(computeEstimate({
+    const input = {
       preset, baseSqFt, quality, installMode,
       wastePercentage: wastePercentage[0],
       paddingType,
       stairCount: showStairs ? (parseInt(stairCount) || 0) : 0,
       stairType, includeRemoval, includeFurniture, retailer, region, isBasement,
       zip: zipCode,
-    }));
+    };
+    setEstimate(computeEstimate(input));
+    setLowesEstimate(computeEstimate({ ...input, retailer: 'lowes' }));
   }, [length, width, quality, installMode, includeStairs, stairCount, stairType, rooms, wastePercentage, paddingType, includeRemoval, includeFurniture, retailer, region, isBasement, activeTab, preset, zipCode]);
 
   // Auto-calculate on input change
@@ -425,6 +429,21 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
           <p className="text-xs text-muted-foreground text-center leading-relaxed">
             This estimate includes carpet, padding{installMode === 'professional' ? ', and professional installation' : ''} based on typical US prices in 2026. Labor and disposal use the {estimate.regionUsed} rate{estimate.zipApplied ? ` (from ZIP ${zipCode})` : ''}. Actual quotes may vary by brand, store, and subfloor condition.
           </p>
+
+          {preset === 'standard' && (
+            <div className="rounded-lg border border-border p-3 space-y-2">
+              <label className="flex items-center gap-2 text-sm font-medium cursor-pointer min-h-[44px]">
+                <input type="checkbox" checked={compareRetail} onChange={e => setCompareRetail(e.target.checked)} className="rounded" />
+                Compare retailer pricing
+              </label>
+              {compareRetail && lowesEstimate && (
+                <div className="grid grid-cols-2 gap-2 text-center text-sm">
+                  <div className="rounded-md bg-secondary/30 p-2"><div className="text-muted-foreground text-xs">Standard pricing</div><div className="font-bold">${Math.round(estimate.grandLow).toLocaleString()} – ${Math.round(estimate.grandHigh).toLocaleString()}</div></div>
+                  <div className="rounded-md bg-primary/5 p-2"><div className="text-muted-foreground text-xs">Lowe's pricing</div><div className="font-bold text-primary">${Math.round(lowesEstimate.grandLow).toLocaleString()} – ${Math.round(lowesEstimate.grandHigh).toLocaleString()}</div></div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Actions */}
           <div className="flex flex-wrap gap-2 justify-center pt-2">

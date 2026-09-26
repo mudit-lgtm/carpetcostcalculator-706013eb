@@ -201,3 +201,25 @@ export const SCENARIOS: Record<string, Scenario> = {
   multiRoom:   { label: "Two bedrooms — 12 × 12 ft plus 10 × 12 ft (264 sq ft total)", note: "Rooms are summed first, then the waste factor is applied to the total.", input: { preset: "standard", baseSqFt: 264 } },
   wholeHouse:  { label: "Whole house — living room, 3 bedrooms and hallway (1,020 sq ft)", note: "Every room is summed, then waste, material, pad and labor are applied once.", input: { preset: "standard", baseSqFt: 1020 } },
 };
+
+// ── Commercial estimate (total sq ft, tile vs broadloom, pro install only) ──
+export const commercialTypes = {
+  tile:      { label: "Carpet Tile", materialLow: 2.00, materialHigh: 4.50, laborLow: 0.75, laborHigh: 1.50 },
+  broadloom: { label: "Broadloom",   materialLow: 1.50, materialHigh: 3.50, laborLow: 0.60, laborHigh: 1.20 },
+};
+export interface CommercialEstimate {
+  sqFt: number; adjSqFt: number; materialLow: number; materialHigh: number;
+  laborLow: number; laborHigh: number; totalLow: number; totalHigh: number; region: string;
+}
+export function computeCommercial(sqFt: number, type: keyof typeof commercialTypes, zip?: string): CommercialEstimate {
+  const t = commercialTypes[type];
+  // Tiles need ~5% overage; broadloom seams/cuts need ~10%.
+  const adjSqFt = sqFt * (type === "tile" ? 1.05 : 1.10);
+  const regionKey = regionFromZip(zip) ?? "southeast";
+  const m = regionalMultipliers[regionKey].multiplier;
+  const materialLow = adjSqFt * t.materialLow, materialHigh = adjSqFt * t.materialHigh;
+  const laborLow = sqFt * t.laborLow * m, laborHigh = sqFt * t.laborHigh * m;
+  return { sqFt, adjSqFt, materialLow, materialHigh, laborLow, laborHigh,
+    totalLow: materialLow + laborLow, totalHigh: materialHigh + laborHigh,
+    region: regionFromZip(zip) ? regionalMultipliers[regionKey].name : "National average" };
+}

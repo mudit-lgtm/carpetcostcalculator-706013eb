@@ -1,3 +1,4 @@
+import { CommercialCalculator } from "@/components/CommercialCalculator";
 import { SeoPageShell } from "@/components/SeoPageShell";
 import { WorkedExample } from "@/components/WorkedExample";
 import { FlagshipCalculator } from "@/components/FlagshipCalculator";
@@ -32,8 +33,7 @@ export const CommercialPage = () => {
     <SeoPageShell route={r} faq={r.aeo} webApp>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Estimate <Highlight>commercial carpet installation cost</Highlight> for offices, retail, churches, gyms and hospitality — glue-down broadloom or carpet tile.</p>
-      <div className="mt-6"><FlagshipCalculator preset="commercial" /></div>
-      <WorkedExample scenario="commercial" />
+      <div className="mt-6"><CommercialCalculator /></div>
       <InstantAnswer>
         Commercial carpet installation costs <Highlight>$2.50-$7.00 per square foot installed</Highlight> in 2026 — offices $3.50-$5.50, retail/churches $2.50-$4.50, hospitality $5.00-$7.00. Carpet tile runs $3-$6/sq ft installed; broadloom $2.50-$5.50.
       </InstantAnswer>
@@ -497,7 +497,6 @@ export const LowesPage = () => {
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Lowe's charges $0.50-$2.00 per sq ft</Highlight> for carpet installation labor in 2026. Get an instant all-in installed estimate below.</p>
-      <p className="mt-4"><InternalLink to="/">Back to the main carpet cost calculator</InternalLink> to price your own rooms.</p>
       <InstantAnswer>
         Lowe's carpet installation costs <Highlight>$3.30-$8.55 per square foot installed</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
       </InstantAnswer>

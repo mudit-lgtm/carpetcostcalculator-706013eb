@@ -32,24 +32,13 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
       { "@type": "ListItem", position: 2, name: breadcrumbName ?? route.h1 ?? route.title, item: SITE_URL + route.path },
     ],
   };
-  const articleLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: route.h1 ?? route.title,
-    description: route.description,
-    datePublished: "2026-01-01",
-    dateModified: "2026-05-14",
-    author: { "@type": "Organization", name: "Carpet Cost Calculator" },
-    publisher: { "@type": "Organization", name: "Carpet Cost Calculator", logo: { "@type": "ImageObject", url: `${SITE_URL}/carpet-icon.png` } },
-    mainEntityOfPage: `${SITE_URL}${route.path}`,
-  };
   const faqLd = faq && faq.length ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   } : null;
 
-  const ld: object[] = [breadcrumbLd, articleLd];
+  const ld: object[] = [breadcrumbLd];
   if (faqLd) ld.push(faqLd);
   if (howTo) {
     ld.push({
@@ -59,7 +48,7 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
       step: howTo.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
     });
   }
-  if (webApp) {
+  if (webApp || route.category === "calculator") {
     ld.push({
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -83,6 +72,7 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
           <li className="text-foreground">{breadcrumbName ?? route.h1}</li>
         </ol>
       </nav>
+      <div className="container mx-auto px-4 pt-2 text-sm"><Link to="/" className="text-primary hover:underline">← Back to the main carpet cost calculator</Link></div>
       <main>
         <div className="container mx-auto px-4 py-6">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-8 max-w-7xl mx-auto">
