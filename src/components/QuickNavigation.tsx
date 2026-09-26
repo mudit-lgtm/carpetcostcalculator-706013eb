@@ -2,7 +2,7 @@ import { Calculator, ArrowUpDown, Grid3X3, Store, Building2 } from "lucide-react
 import { Link } from "react-router-dom";
 
 const navItems = [
-  { to: '/carpet-installation-cost-calculator/', label: 'Cost Calculator', icon: Calculator, highlight: true },
+  { to: '/', label: 'Cost Calculator', icon: Calculator, highlight: true },
   { to: '/stair-carpet-calculator/', label: 'Stair Calculator', icon: ArrowUpDown },
   { to: '/multi-room-carpet-calculator/', label: 'Multi-Room', icon: Grid3X3 },
   { to: '/lowes-vs-home-depot-carpet-installation/', label: 'Price Comparison', icon: Store },

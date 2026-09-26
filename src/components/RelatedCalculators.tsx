@@ -25,7 +25,7 @@ const blurbFor = (r: RouteMeta) =>
   r.aeo?.[0]?.a.split(/[.!?]/)[0]?.slice(0, 120) ?? r.description.slice(0, 110);
 
 const DEFAULT_SLUGS = [
-  "/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/cost-to-carpet-a-whole-house/",
+  "/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/cost-to-carpet-a-whole-house/",
   "/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot/",
 ];
 

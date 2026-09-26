@@ -20,7 +20,7 @@ const ANCHORS: Record<string, string> = {
 };
 
 export const ContextualLinks = ({ currentPath }: { currentPath: string }) => {
-  const picks = ["/carpet-installation-cost-calculator/", "/stair-carpet-calculator/", "/commercial-carpet-installation-cost/", "/multi-room-carpet-calculator/", "/carpet-padding-cost-guide/"]
+  const picks = ["/stair-carpet-calculator/", "/commercial-carpet-installation-cost/", "/multi-room-carpet-calculator/", "/carpet-padding-cost-guide/"]
     .filter(p => p !== currentPath)
     .map(p => ROUTES.find(r => r.path === p))
     .filter(Boolean) as RouteMeta[];

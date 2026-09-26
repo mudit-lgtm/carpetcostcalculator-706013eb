@@ -93,7 +93,7 @@ export const FAQ = ({ items, heading }: { items?: { q: string; a: string }[]; he
           Answers to the most common carpet installation cost questions — room sizes, stairs,
           <a href="https://www.lowes.com/l/floors/carpet" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">Lowe's</a> and
           <a href="https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">Home Depot</a> pricing.
-          All answers link back to our <a href="/carpet-installation-cost-calculator/" className="text-primary hover:underline">carpet installation cost calculator</a>.
+          All answers link back to our <a href="/" className="text-primary hover:underline">carpet installation cost calculator</a>.
         </p>
       </div>
 
@@ -108,7 +108,7 @@ export const FAQ = ({ items, heading }: { items?: { q: string; a: string }[]; he
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
             {quickAnswers.map((item, index) => (
-              <a key={index} href="/carpet-installation-cost-calculator/" className="block p-2 bg-secondary/20 rounded-lg text-center hover:bg-primary/10 transition-all">
+              <a key={index} href="/" className="block p-2 bg-secondary/20 rounded-lg text-center hover:bg-primary/10 transition-all">
                 <div className="text-xs font-medium text-foreground mb-1">{item.question}</div>
                 <Badge variant="secondary" className="text-xs">{item.answer}</Badge>
               </a>

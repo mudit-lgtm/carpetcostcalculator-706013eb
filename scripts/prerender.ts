@@ -74,7 +74,7 @@ function calculatorShell(route: typeof ROUTES[number]): string {
           <input id="pr-stairs" name="stairs" type="number" value="0" placeholder="13" readonly /></div>
         <div><label for="pr-zip">ZIP Code (optional)</label>
           <input id="pr-zip" name="zip" type="text" placeholder="e.g. 75201" readonly />
-          <p>A ZIP code sets the regional labor and disposal rate. Carpeting stairs too? <a href="/stair-carpet-calculator/">Try the stair calculator</a>, or see the <a href="/carpet-replacement-cost-calculator/">carpet replacement cost calculator</a> if you are removing old carpet. <a href="#faq">Questions about this calculator</a>.</p></div>
+          <p>A ZIP code sets the regional labor and disposal rate. Carpeting stairs too? <a href="/stair-carpet-calculator/">Try the stair calculator</a>, or see the <a href="/">carpet replacement cost calculator</a> if you are removing old carpet. <a href="#faq">Questions about this calculator</a>.</p></div>
         <div><label for="pr-waste">Waste Factor</label>
           <input id="pr-waste" name="waste" type="number" value="${waste}" readonly /> %</div>
         <button type="button">Calculate</button>

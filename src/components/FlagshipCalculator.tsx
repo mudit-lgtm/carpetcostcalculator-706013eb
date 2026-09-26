@@ -231,7 +231,7 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
           A ZIP sets the regional labor and disposal rate. Carpeting stairs too?{' '}
           <Link to="/stair-carpet-calculator/" className="text-primary hover:underline">Try the stair calculator</Link>
           {' · '}
-          <Link to="/carpet-replacement-cost-calculator/" className="text-primary hover:underline">replacing old carpet?</Link>
+          <Link to="/" className="text-primary hover:underline">replacing old carpet?</Link>
         </p>
       </div>
     </div>
