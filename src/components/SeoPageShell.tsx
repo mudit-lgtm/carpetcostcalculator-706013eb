@@ -12,6 +12,13 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Calculator, ShieldCheck, BadgeCheck } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 
+const BRAND_PAGES = [
+  "/lowes-carpet-installation-cost-calculator/",
+  "/lowes-vs-home-depot-carpet-installation/",
+  "/best-carpet-retailers-compared/",
+  "/99-dollar-carpet-installation-near-me/",
+];
+
 interface Props {
   route: RouteMeta;
   children: React.ReactNode;
@@ -120,6 +127,9 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
         <div className="py-4 md:hidden"><AdBanner size="468x60" /></div>
         <div className="py-4"><NativeBanner /></div>
         <QuickNavigation />
+        {BRAND_PAGES.includes(route.path) && (
+          <p className="mt-8 text-xs text-muted-foreground border-t border-border/60 pt-4">Carpet Cost Calculator is an independent tool and is not affiliated with, endorsed by, or sponsored by Lowe's or The Home Depot. All brand names are the property of their respective owners.</p>
+        )}
       </main>
       <Footer />
       <BackToTop />

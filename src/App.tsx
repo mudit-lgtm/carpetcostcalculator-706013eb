@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { CookieConsent } from "./components/CookieConsent";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import {
@@ -61,6 +62,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <CookieConsent />
         <SlugRedirector />
         <Routes>
           <Route path="/" element={<Index />} />
@@ -148,6 +150,8 @@ const App = () => (
           <Route path="/about/" element={<AboutPage route={getRoute("/about/")} />} />
           <Route path="/contact" element={<ContactPage route={getRoute("/contact/")} />} />
           <Route path="/contact/" element={<ContactPage route={getRoute("/contact/")} />} />
+          <Route path="/privacy-policy" element={legacyRedirect("/privacy/")} />
+          <Route path="/privacy-policy/" element={legacyRedirect("/privacy/")} />
           <Route path="/privacy" element={<PrivacyPage route={getRoute("/privacy/")} />} />
           <Route path="/privacy/" element={<PrivacyPage route={getRoute("/privacy/")} />} />
           <Route path="/terms" element={<TermsPage route={getRoute("/terms/")} />} />
