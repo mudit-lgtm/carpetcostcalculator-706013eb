@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { SEO } from "@/components/SEO";
@@ -36,6 +37,7 @@ const Index = () => {
         {/* Quick Cost Reference — SEO content tables */}
         <section className="py-6 px-4 bg-secondary/20">
           <div className="container mx-auto">
+            <p className="text-sm text-muted-foreground mb-4">Want the price by carpet tier? See our <Link to="/carpet-installation-cost-per-square-foot/" className="text-primary underline">carpet installation cost per square foot</Link> table.</p>
             <QuickCostReference />
           </div>
         </section>

@@ -18,7 +18,7 @@ export const Footer = () => {
             <BadgeCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div>
               <div className="font-semibold text-sm">Verified 2026 pricing</div>
-              <div className="text-xs text-muted-foreground">Cross-checked against Lowe's, Home Depot, Costco & 40+ installers.</div>
+              <div className="text-xs text-muted-foreground">Based on published retailer pricing and national labor data.</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -67,6 +67,7 @@ export const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm uppercase tracking-wider mb-4 text-foreground">Company</h4>
             <nav className="flex flex-col space-y-2.5">
+              <Link to="/" className="text-sm text-muted-foreground hover:text-primary">Home</Link>
               <Link to="/carpet-cost-and-installation-faq/" className="text-sm text-muted-foreground hover:text-primary">FAQ</Link>
               <Link to="/about/" className="text-sm text-muted-foreground hover:text-primary">About Us</Link>
               <Link to="/editorial-policy/" className="text-sm text-muted-foreground hover:text-primary">Editorial Policy</Link>
@@ -79,8 +80,8 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-border/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
-          <p>&copy; 2026 Carpet Cost Calculator — Independent US carpet pricing research.</p>
-          <p className="text-xs max-w-md md:text-right">Estimates are informational and based on 2026 US national averages. Confirm final pricing with a licensed installer.</p>
+          <p>&copy; {new Date().getFullYear()} Carpet Cost Calculator</p>
+          <p className="text-xs max-w-md md:text-right">This tool provides estimates only. Not affiliated with Lowe's, Home Depot, or any retailer named on this site.</p>
         </div>
       </div>
     </footer>
