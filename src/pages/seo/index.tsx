@@ -49,7 +49,18 @@ export const CommercialPage = () => {
             <tr><td>Gym / fitness</td><td>$3.00-$5.00</td><td>Solution-dyed olefin tile</td></tr>
           </tbody>
         </ResponsiveTable>
-        <p>Need residential pricing instead? Use our <InternalLink to="/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. For office or retail floors that already have carpet, see the <InternalLink to="/">carpet replacement cost calculator</InternalLink>.</p>
+        <p>Need residential pricing instead? Use our <InternalLink to="/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. </p>
+
+        <h2>Carpet tile installation cost</h2>
+        <p><Highlight>Carpet tile installation cost</Highlight> is $3.00-$6.00 per sq ft installed for most commercial jobs: tiles $2.00-$4.50 per sq ft plus $1.00-$1.50 per sq ft for adhesive and labor. Tiles waste less (about 3-5% vs 10% for broadloom) and single tiles can be swapped when damaged.</p>
+        <ResponsiveTable>
+          <thead><tr><th>Carpet tile grade</th><th>Tile $/sq ft</th><th>Installed $/sq ft</th><th>5,000 sq ft office</th></tr></thead>
+          <tbody>
+            <tr><td>Entry contract (20-22 oz)</td><td>$2.00-$2.75</td><td>$3.00-$4.00</td><td>$15,000-$20,000</td></tr>
+            <tr><td>Mid-grade (24-28 oz nylon)</td><td>$2.75-$3.75</td><td>$4.00-$5.00</td><td>$20,000-$25,000</td></tr>
+            <tr><td>Premium (30+ oz, cushion back)</td><td>$3.75-$4.50</td><td>$5.00-$6.00</td><td>$25,000-$30,000</td></tr>
+          </tbody>
+        </ResponsiveTable>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -573,13 +584,23 @@ export const CostPerSqFtPage = () => {
   return (
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">Carpet installation in 2026 costs <Highlight>$0.50-$2.00/sq ft labor</Highlight> and <Highlight>$3.50-$11/sq ft installed</Highlight> nationwide. Full US regional and fiber breakdown below.</p>
+      <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Carpet installation cost per square foot</Highlight> is $0.50-$2.00 for labor and $3.50-$11.00 installed with carpet and pad. Enter your room below, then compare budget, standard and premium tiers.</p>
       <div className="mt-6"><FlagshipCalculator preset="perSqFt" /></div>
       <WorkedExample scenario="perSqFt" />
       <InstantAnswer>
         Carpet installation costs <Highlight>$0.50-$2.00 per sq ft for labor only</Highlight> in 2026. Fully installed (carpet + pad + labor) averages <Highlight>$3.50-$11.00 per sq ft</Highlight> across the US. Big-box retailers (Lowe's, Home Depot) are typically 10-30% cheaper than independent installers.
       </InstantAnswer>
       <ProseBlock>
+        <h2>Carpet price per square foot by carpet tier</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Tier</th><th>Carpet $/sq ft</th><th>Pad + labor $/sq ft</th><th>Installed $/sq ft</th><th>12x12 room</th></tr></thead>
+          <tbody>
+            <tr><td>Budget (polyester / olefin)</td><td>$1.00-$2.50</td><td>$1.30-$2.50</td><td>$3.50-$5.00</td><td>$500-$720</td></tr>
+            <tr><td>Standard (nylon / Triexta)</td><td>$2.50-$4.50</td><td>$1.80-$3.00</td><td>$5.00-$7.50</td><td>$720-$1,080</td></tr>
+            <tr><td>Premium (wool / high-density nylon)</td><td>$4.50-$7.00</td><td>$2.50-$4.00</td><td>$7.50-$11.00</td><td>$1,080-$1,580</td></tr>
+          </tbody>
+        </ResponsiveTable>
+
         <h2>2026 carpet cost per square foot by US region</h2>
         <ResponsiveTable>
           <thead><tr><th>Region</th><th>Labor $/sq ft</th><th>All-in installed</th></tr></thead>
@@ -1109,6 +1130,12 @@ export const RetailersPage = () => {
           </tbody>
         </ResponsiveTable>
         <GeoNote />
+
+        <h2>How much does Home Depot charge to install carpet?</h2>
+        <p>Home Depot charges about <Highlight>$0.60-$2.10 per sq ft</Highlight> for carpet installation labor, or $3.50-$8.85 per sq ft installed with carpet and pad. A 12x12 room typically comes to $504-$1,274. Install promotions can cut the labor charge on qualifying carpet, but pad, removal and stairs are usually billed separately.</p>
+
+        <h2>Promo example: "3 rooms of carpet for $399"</h2>
+        <p>Regional chains such as 50 Floor advertise bundles like <Highlight>3 rooms of carpet for $399</Highlight>. These offers usually cap each room (often around 12x12), restrict you to entry-level carpet and add charges for pad upgrades, old carpet removal, furniture moving and stairs. Compare the final installed total against a standard per-square-foot quote from the table above before you sign.</p>
 
         <h2>Lowe's — Best for STAINMASTER and $99 promos</h2>
         <p>Lowe's carries the exclusive <Highlight>STAINMASTER</Highlight> line and runs the most aggressive recurring <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promo</InternalLink> (4-6× per year). Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison.</p>
