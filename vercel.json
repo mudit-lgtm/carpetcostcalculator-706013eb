@@ -6,6 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
+    { "source": "/privacy-policy/", "destination": "/privacy/", "statusCode": 301 },
+    { "source": "/privacy-policy", "destination": "/privacy/", "statusCode": 301 },
     { "source": "/carpet-installation-cost-calculator/", "destination": "/", "statusCode": 301 },
     { "source": "/carpet-installation-cost-calculator", "destination": "/", "statusCode": 301 },
     { "source": "/carpet-replacement-cost-calculator/", "destination": "/", "statusCode": 301 },

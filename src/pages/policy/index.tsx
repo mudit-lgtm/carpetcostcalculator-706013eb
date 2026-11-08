@@ -47,8 +47,8 @@ const ContactForm = () => {
   });
   const onSubmit = (v: ContactValues) => {
     const body = `From: ${v.name} <${v.email}>\n\n${v.message}`;
-    window.location.href = `mailto:hello@carpetcostcalculator.com?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
-    toast({ title: "Opening your email client…", description: "If nothing opens, email hello@carpetcostcalculator.com directly." });
+    window.location.href = `mailto:contact@carpetcostcalc.site?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(body)}`;
+    toast({ title: "Opening your email client…", description: "If nothing opens, email contact@carpetcostcalc.site directly." });
     setSent(true);
   };
   return (

@@ -76,7 +76,7 @@ export const LEGACY_SLUG_MAP: Record<string, string> = {
 
 export const ROUTES: RouteMeta[] = [
   { path: "/", component: "Index", category: "calculator",
-    title: "Carpet Installation Cost Calculator 2026 | Free Estimator (US)",
+    title: "Carpet Installation Cost Calculator — Free Carpet Cost Estimator",
     description: "Free carpet installation cost calculator. Get instant 2026 estimates for rooms, stairs, and whole homes. Compare Lowe's & Home Depot prices.",
     geo: US, priority: "1.0", changefreq: "weekly",
     relatedSlugs: ["/stair-carpet-calculator/", "/multi-room-carpet-calculator/", "/lowes-vs-home-depot-carpet-installation/", "/cost-to-carpet-a-whole-house/"],
@@ -95,6 +95,8 @@ export const ROUTES: RouteMeta[] = [
       "Add 10% waste to your sq ft; bundle rooms in one job to save $75-$150 in trip fees.",
     ],
     aeo: [
+      { q: "How much is carpet per square foot installed?", a: "New carpet costs about $3.50-$11.00 per sq ft installed (carpet, pad and labor). Budget carpet runs $3.50-$5.00, standard $5.00-$7.50 and premium $7.50-$11.00 per sq ft. Enter your room size above for an exact carpet cost estimate." },
+      { q: "How much is carpet for a typical room?", a: "Carpet and installation cost for a 12x12 room is about $500-$1,300. Use the carpet cost calculator above with your own length, width and ZIP code to get a carpet quote range for your home." },
       { q: "How much does carpet installation cost in 2026?", a: "Carpet installation costs $3.50-$11.00 per square foot installed in 2026 across the United States, including carpet, padding, and professional labor. A 12x12 room costs about $500-$1,300 installed." },
       { q: "Is carpet cheaper at Lowe's or Home Depot?", a: "Lowe's averages $0.50-$2.00/sq ft for installation labor; Home Depot averages $0.60-$2.10/sq ft. Lowe's is generally 5-10% cheaper but Home Depot runs more $99 install promotions." },
       { q: "What is the average cost to carpet a 3 bedroom house?", a: "A typical 3-bedroom house (1,200-1,800 sq ft of carpeted area) costs $4,200-$16,200 installed in 2026, depending on carpet tier, padding, and number of stairs." },
@@ -124,6 +126,8 @@ export const ROUTES: RouteMeta[] = [
     ],
     aeo: [
       { q: "How much does it cost to carpet 13 stairs in the US?", a: "Carpeting 13 stairs costs $260-$910 in 2026, or $20-$70 per step including standard carpet, padding and labor. Pie or winder treads add $10-$25 per step." },
+      { q: "What is the cost to carpet stairs?", a: "The cost to carpet stairs is $20-$70 per step installed, so a standard 13-step staircase costs $260-$910. Use the stair carpet calculator above with your step count, riser height and tread depth for an exact figure." },
+      { q: "How much is a stair carpet runner or full stair carpet?", a: "A full stair carpet for 13 steps costs $260-$910 installed. A stair runner uses about 30% less carpet but adds $50-$150 for edge binding and installation." },
       { q: "Is a stair runner cheaper than full carpet?", a: "A stair runner uses about 30% less carpet, saving $100-$300 on a 13-step staircase, but adds $50-$150 in installation skill premium for clean edges." },
       { q: "How many square feet of carpet for 13 stairs?", a: "About 25-35 sq ft for a standard 36-inch wide 13-step staircase with full coverage; 18-22 sq ft for a runner with exposed sides." },
       { q: "What's the best carpet for stairs?", a: "Solution-dyed nylon with a low-profile loop or short cut pile (28-40 oz) is the most durable for stairs. Wool blends look premium but cost 2-3x more. Avoid frieze or shag — they show wear fast." },
@@ -215,13 +219,15 @@ export const ROUTES: RouteMeta[] = [
     ],
   },
   { path: "/lowes-carpet-installation-cost-calculator/", component: "LowesPage", category: "compare",
-    title: "Lowe's Carpet Installation Cost vs Home Depot (2026 Comparison)",
+    title: "How Much Does Lowe's Charge to Install Carpet? Cost Calculator",
     description: "Lowe's carpet installation cost in 2026: $0.50-$2.00/sq ft labor. Lowe's vs Home Depot carpet cost, promo cycles, price match and stair add-ons compared.",
-    h1: "Lowe's Carpet Installation Cost (2026)",
+    h1: "Lowe's Carpet Installation Cost Calculator",
     geo: US, priority: "0.8", changefreq: "monthly",
     relatedSlugs: ["/lowes-vs-home-depot-carpet-installation/", "/carpet-installation-cost-per-square-foot/", "/99-dollar-carpet-installation-near-me/"],
     aeo: [
       { q: "How much does Lowe's charge to install carpet?", a: "Lowe's charges $0.50-$2.00/sq ft for installation labor in 2026, plus $0.30-$0.80/sq ft for padding. Installed cost (carpet + pad + labor) runs $3.30-$8.55/sq ft." },
+      { q: "How much does Lowe's charge for carpet installation per square foot?", a: "Lowe's carpet installation labor is about $0.50-$2.00 per sq ft. With carpet and pad included, Lowe's installed pricing typically lands at $3.30-$8.55 per sq ft." },
+      { q: "What does the Lowe's $99 carpet installation include?", a: "The $99 carpet installation offer covers basic installation labor, tack strip and seaming on qualifying carpet purchases. It usually excludes the carpet and pad, old carpet removal, stairs, moving heavy furniture and subfloor repair. Terms change by promotion, so check the current offer." },
       { q: "Does Lowe's offer free carpet installation?", a: "Lowe's runs $99 whole-home carpet install promotions 4-6 times a year, typically around Memorial Day, July 4th, Labor Day and Black Friday." },
       { q: "Does Lowe's price match Home Depot for carpet?", a: "Yes. Lowe's matches any local competitor's in-stock carpet price within 30 days of purchase. You must show a current ad or printed quote." },
       { q: "What's included in the Lowe's $99 install promo?", a: "Whole-home installation labor, basic tack strips, seams, and standard furniture moving. NOT included: carpet, padding, old carpet removal ($0.25-$0.50/sq ft), or stairs." },
@@ -230,9 +236,9 @@ export const ROUTES: RouteMeta[] = [
     ],
   },
   { path: "/carpet-installation-cost-per-square-foot/", component: "CostPerSqFtPage", category: "guide",
-    title: "Carpet Installation Cost per Square Foot — US Guide",
+    title: "Carpet Installation Cost per Square Foot (Budget to Premium)",
     description: "Carpet installation costs $0.50-$2.00/sq ft for labor; $3.50-$11.00/sq ft installed with carpet and padding. See full US national breakdown.",
-    h1: "Carpet Installation Cost per Square Foot",
+    h1: "Carpet Installation Cost per Square Foot — Price by Carpet Tier",
     geo: US, priority: "0.8", changefreq: "monthly",
     relatedSlugs: ["/lowes-carpet-installation-cost-calculator/", "/cost-to-carpet-a-whole-house/"],
     keyTakeaways: [
@@ -282,7 +288,7 @@ export const ROUTES: RouteMeta[] = [
     aeo: [
       { q: "How much does it cost to carpet a 1,500 sq ft house?", a: "Carpeting a 1,500 sq ft house costs $5,250-$13,500 installed in 2026, including carpet, padding and pro labor across all rooms." },
       { q: "How much to carpet a 2,000 sq ft house?", a: "A 2,000 sq ft house costs $7,000-$18,000 to carpet installed in 2026, depending on quality tier and number of stair steps." },
-      { q: "How much to carpet a 1,000 sq ft house?", a: "$3,500-$9,000 installed in 2026 for a 1,000 sq ft house — typical for condos and small starter homes." },
+      { q: "What is the average cost to carpet 1000 sq ft?", a: "The average cost to carpet 1000 sq ft is $3,500-$9,000 installed. Example: 1,000 sq ft + 10% waste = 1,100 sq ft of carpet; at a standard $5.50/sq ft installed that is about $6,050." },
       { q: "What percentage of a US home is typically carpeted?", a: "About 50-65% of US home square footage is carpeted — usually bedrooms, stairs, and basements. Kitchens, baths, entryways and most living rooms use hard flooring." },
       { q: "Can I finance whole-house carpet replacement?", a: "Yes — Lowe's and Home Depot offer 0% APR for 6-24 months on $299+ purchases. Empire Today offers in-house financing with credit approval." },
       { q: "Should I carpet the whole house at once?", a: "Yes — bundling saves 10-20% in trip fees and qualifies you for $99 whole-home install promos. Replacing room-by-room over years can cost 30-50% more total." },
@@ -311,6 +317,8 @@ export const ROUTES: RouteMeta[] = [
     relatedSlugs: ["/lowes-vs-home-depot-carpet-installation/", "/lowes-carpet-installation-cost-calculator/", "/99-dollar-carpet-installation-near-me/"],
     aeo: [
       { q: "Who is the best carpet retailer in the US?", a: "Lowe's and Home Depot lead on price and warranty; Costco wins on member-exclusive Shaw deals; Empire Today wins on next-day install. Local independents typically beat big-box pricing 10-20%." },
+      { q: "How much does Home Depot charge to install carpet?", a: "Home Depot carpet installation labor runs about $0.60-$2.10 per sq ft, or roughly $3.50-$8.85 per sq ft installed with carpet and pad. Promotional install offers can lower labor on qualifying purchases." },
+      { q: "What are \"3 rooms of carpet for $399\" deals?", a: "Bundle promos like \"3 rooms of carpet for $399\" usually cap room size (often around 12x12), limit you to entry-level carpet and charge extra for pad upgrades, removal and stairs. Compare the final installed total against a standard quote before committing." },
       { q: "Which retailer has the best carpet warranty?", a: "Home Depot wins with a lifetime installation warranty on LifeProof carpet. Lowe's offers 1-year install warranty; most independents 1-2 years." },
       { q: "Where is the cheapest place to buy carpet?", a: "Costco (member-only Shaw exclusive pricing) and Empire Today's recurring 50%-off install promos offer the lowest installed totals on mid-grade carpet." },
       { q: "Does Costco install carpet?", a: "Yes — Costco partners with Shaw Floors. Member-only pricing, free in-home measurement, and a 30-day price-match guarantee. Install ~$0.45-$1.80/sq ft." },
@@ -336,7 +344,7 @@ export const ROUTES: RouteMeta[] = [
   // ── Policy / trust pages (required for AdSense + E-E-A-T) ──
   // ── Newly added keyword-rich pages (no year in slug) ──
   { path: "/commercial-carpet-installation-cost/", component: "CommercialPage", category: "calculator",
-    title: "Commercial Carpet Installation Cost Calculator — Tile vs Broadloom",
+    title: "Commercial Carpet Installation Cost — Prices Installed, Tile vs Broadloom",
     description: "Commercial carpet installation costs $2.50-$7.00/sq ft installed in the US — offices, retail, churches, gyms. Free calculator + tile vs broadloom pricing.",
     h1: "Commercial Carpet Installation Cost Calculator",
     geo: US, priority: "0.8", changefreq: "monthly",

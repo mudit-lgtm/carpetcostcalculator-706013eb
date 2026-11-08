@@ -7,20 +7,18 @@ const A = (href: string, text: string) =>
 
 export const POLICY_HTML: Record<string, string> = {
   "/about/": `
-<p>Carpet Cost Calculator is an independent, ad-supported tool that helps US homeowners and contractors estimate the true installed cost of carpeting any room, stairway, or whole house. We have published carpet pricing research and calculators since 2018.</p>
-<h2>Our mission</h2>
-<p>To replace vague "call for a quote" pricing with transparent, source-backed estimates so consumers can negotiate confidently with installers and big-box retailers like Lowe's, Home Depot, Costco and Empire Today.</p>
-<h2>How we research prices</h2>
-<ul class="list-disc pl-6">
-  <li>We track published installation rates from Lowe's, Home Depot and Costco quarterly.</li>
-  <li>We sample 50+ ZIP-code quotes from independent installers each year.</li>
-  <li>Pricing is refreshed in March, July and November to reflect material cost changes.</li>
-</ul>
-<h2>Editorial independence</h2>
-<p>We accept advertising but our calculators and pricing tables are never paid placements. Outbound links to retailers are non-affiliate unless explicitly marked.</p>`,
+<p>Carpet Cost Calculator is a free, independent website that helps US homeowners estimate the installed cost of carpeting a room, a staircase, several rooms, a whole house or a commercial space.</p>
+<h2>What this site does</h2>
+<p>Each calculator takes your measurements, carpet tier and optional ZIP code and returns a cost range for carpet, padding, labor and optional extras such as old carpet removal. No signup is needed and nothing you type is stored.</p>
+<h2>How estimates are calculated</h2>
+<p>Area (length × width) is increased by a 10% waste allowance, then multiplied by per-square-foot rate bands for carpet, pad and labor. Labor and disposal are adjusted by a regional multiplier when you enter a ZIP code. The full formula and rate sources are on the <a class="text-primary underline" href="/how-we-calculate/">How We Calculate</a> page.</p>
+<h2>Independence</h2>
+<p>The site is supported by Google AdSense advertising. It is not affiliated with Lowe's, The Home Depot or any retailer or installer named on the site, and no calculator result is a paid placement.</p>
+<h2>Contact</h2>
+<p>Email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a> with questions or pricing corrections.</p>`,
 
   "/contact/": `
-<p>Questions, corrections, or partnership inquiries? Email <a class="text-primary underline" href="mailto:hello@carpetcostcalculator.com">hello@carpetcostcalculator.com</a> and we will respond within 2 business days.</p>
+<p>Questions, corrections, or partnership inquiries? Email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a> and we will respond within 2 business days.</p>
 <h2>Pricing correction requests</h2>
 <p>If you see a price on this site that does not match a current retailer quote, please send the retailer name, ZIP code, quoted rate, and date. We re-verify and publish corrections within 7 days.</p>
 <h2>Media &amp; press</h2>
@@ -38,19 +36,21 @@ export const POLICY_HTML: Record<string, string> = {
 <p>We are a research and calculator publisher, not an installer or retailer. We cannot book installations, issue binding quotes, handle warranty claims, or mediate disputes with Lowe's, Home Depot, Empire Today or a local contractor. For those, contact the retailer directly with your order number.</p>`,
 
   "/privacy/": `
-<p><strong>Last updated:</strong> March 2026.</p>
-<p>Carpet Cost Calculator ("we", "us") respects your privacy. This page explains what we collect and how it is used.</p>
-<h2>What we collect</h2>
-<ul class="list-disc pl-6">
-  <li><strong>Anonymous analytics</strong> — page views, device type, and aggregate calculator inputs (no personal identifiers).</li>
-  <li><strong>Advertising cookies</strong> — Google AdSense may set cookies for personalized ads. You can opt out at ${A("https://www.google.com/settings/ads", "Google Ads Settings")}.</li>
-</ul>
-<h2>What we do NOT collect</h2>
-<p>We do not store room dimensions, quotes, names, addresses, or any data you enter into the calculator. All math happens in your browser.</p>
-<h2>Third-party services</h2>
-<p>We use Google AdSense for ads and standard web analytics. Each follows its own privacy policy.</p>
-<h2>Your rights (GDPR / CCPA)</h2>
-<p>You may request deletion of any data tied to your IP by emailing <a class="text-primary underline" href="mailto:hello@carpetcostcalculator.com">hello@carpetcostcalculator.com</a>.</p>`,
+<p><strong>Last updated:</strong> November 8, 2026.</p>
+<p>This Privacy Policy explains how Carpet Cost Calculator (carpetcostcalc.site) handles information when you use this website.</p>
+<h2>Calculator inputs</h2>
+<p>All calculations run in your browser. Room sizes, carpet choices, ZIP codes and other values you enter are not sent to or stored on our servers. If you create a shareable link, your inputs are placed in that link's address so you control who sees them.</p>
+<h2>Advertising and cookies</h2>
+<p>This site uses Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</p>
+<p>Users may opt out of personalized advertising by visiting Google's ${A("https://adssettings.google.com/", "Ads Settings")}. You can also learn how Google uses data at ${A("https://policies.google.com/technologies/partner-sites", "How Google uses information from sites that use its services")}.</p>
+<h2>Consent for visitors in the EEA, UK and Switzerland</h2>
+<p>For visitors from the European Economic Area, the United Kingdom and Switzerland, ad-personalization cookies stay off until you choose "Accept" in the cookie banner. If you choose "Manage preferences" and leave personalized ads off, only non-personalized ads are shown. Your choice is saved in your browser's local storage; clear site data to see the banner again.</p>
+<h2>Analytics</h2>
+<p>This site does not install a separate analytics service. Our hosting provider keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
+<h2>Contact form and email</h2>
+<p>The contact form opens your own email app; we only receive what you choose to send. We use your email address only to reply and never sell or share it.</p>
+<h2>Your rights</h2>
+<p>To ask about or delete information you sent us, email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a>.</p>`,
 
   "/terms/": `
 <p><strong>Last updated:</strong> March 2026.</p>
@@ -72,7 +72,7 @@ export const POLICY_HTML: Record<string, string> = {
   <li><strong>Refresh cadence</strong> — every page is re-verified at least every 6 months.</li>
 </ol>
 <h2>Corrections policy</h2>
-<p>We publish corrections within 7 days of verifying an error and label updated facts with an inline edit note. Email <a class="text-primary underline" href="mailto:hello@carpetcostcalculator.com">hello@carpetcostcalculator.com</a> to flag an issue.</p>
+<p>We publish corrections within 7 days of verifying an error and label updated facts with an inline edit note. Email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a> to flag an issue.</p>
 <h2>Affiliate &amp; advertising disclosure</h2>
 <p>We accept display advertising (Google AdSense). Our pricing tables and recommendations are never paid placements. If a future link is an affiliate link, it will be clearly labeled.</p>`,
 

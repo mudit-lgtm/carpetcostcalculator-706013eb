@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const PRIMARY = [
   { to: "/", label: "Home", Icon: HomeIcon },
-  { to: "/", label: "Calculator", Icon: Calculator },
+  { to: "/commercial-carpet-installation-cost/", label: "Commercial", Icon: Building2 },
   { to: "/stair-carpet-calculator/", label: "Stairs", Icon: ArrowUpDown },
   { to: "/multi-room-carpet-calculator/", label: "Multi-Room", Icon: Grid3X3 },
   { to: "/cost-to-carpet-a-whole-house/", label: "Whole House", Icon: HomeIcon },
@@ -29,7 +29,7 @@ export const Header = () => {
             <span className="flex items-center gap-1.5"><BadgeCheck className="h-3.5 w-3.5" />Updated for 2026 US pricing</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" />Independent · No signup · Free</span>
           </div>
-          <span className="opacity-80">Reviewed by 40+ US installers</span>
+          <span className="opacity-80">Free carpet cost estimates</span>
         </div>
       </div>
 
