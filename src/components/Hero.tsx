@@ -28,7 +28,7 @@ export const Hero = () => {
 
         <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mt-5">
           Get an instant <strong className="text-foreground">carpet + padding + installation</strong> estimate for any US home.
-          Rooms, stairs, whole-house · verified prices from Lowe's, Home Depot &amp; Costco.
+          Rooms, stairs, whole-house · based on published Lowe's, Home Depot &amp; Costco price ranges.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mt-7">
@@ -48,9 +48,7 @@ export const Hero = () => {
 
         <div className="flex flex-wrap justify-center gap-2 pt-6">
           {[
-            { to: "/10x12-room-carpet-cost/", label: "10×12 Room" },
-            { to: "/12x12-room-carpet-cost/", label: "12×12 Room" },
-            { to: "/20x20-room-carpet-cost/", label: "20×20 Room" },
+            { to: "/carpet-cost-by-room-size/", label: "Cost by Room Size" },
             { to: "/stair-carpet-calculator/", label: "13 Stairs" },
             { to: "/cost-to-carpet-a-whole-house/", label: "Whole House" },
           ].map(x => (

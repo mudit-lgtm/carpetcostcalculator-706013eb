@@ -17,15 +17,15 @@ export const Footer = () => {
           <div className="flex items-start gap-3">
             <BadgeCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div>
-              <div className="font-semibold text-sm">Verified 2026 pricing</div>
-              <div className="text-xs text-muted-foreground">Based on published retailer pricing and national labor data.</div>
+              <div className="font-semibold text-sm">Transparent 2026 pricing</div>
+              <div className="text-xs text-muted-foreground">Based on published retailer price ranges and U.S. Bureau of Labor Statistics wage data.</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div>
               <div className="font-semibold text-sm">US-wide coverage</div>
-              <div className="text-xs text-muted-foreground">Regional labor rates for all 50 states, updated quarterly.</div>
+              <div className="text-xs text-muted-foreground">Enter a ZIP code to adjust labor and disposal for your region.</div>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export const Footer = () => {
               <h3 className="font-display text-base font-bold text-foreground">Carpet Cost Calculator</h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Independent 2026 US carpet installation cost research. Free calculators, transparent pricing, editorially reviewed each quarter.
+              Independent 2026 US carpet installation cost research. Free calculators with the formula and rate bands shown on every estimate.
             </p>
           </div>
 

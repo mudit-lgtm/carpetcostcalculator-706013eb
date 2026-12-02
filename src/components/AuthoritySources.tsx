@@ -27,7 +27,7 @@ export const AuthoritySources = ({ sources, heading = "Sources & further reading
 // Curated source bundles by topic — reused across pages for consistency.
 export const SOURCES = {
   general: [
-    { label: "HomeAdvisor — Carpet Installation Cost", url: "https://www.homeadvisor.com/cost/flooring/install-carpet/", note: "National cost data from verified pro projects" },
+    { label: "HomeAdvisor — Carpet Installation Cost", url: "https://www.homeadvisor.com/cost/flooring/install-carpet/", note: "National cost data from completed pro projects" },
     { label: "Angi — Cost to Install Carpet", url: "https://www.angi.com/articles/how-much-does-carpet-installation-cost.htm", note: "Updated US installation pricing & labor rates" },
     { label: "The Carpet & Rug Institute (CRI)", url: "https://carpet-rug.org/", note: "Industry trade association — fiber, padding, and installation standards" },
     { label: "U.S. Bureau of Labor Statistics — Flooring Installers", url: "https://www.bls.gov/ooh/construction-and-extraction/flooring-installers-and-tile-and-stone-setters.htm", note: "Official US labor wage data for flooring installers" },

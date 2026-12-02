@@ -39,11 +39,7 @@ export const QuickNavigation = () => {
 
         <div className="flex flex-wrap justify-center gap-1 mt-3 text-xs text-muted-foreground">
           <span>Popular:</span>
-          <Link to="/10x12-room-carpet-cost/" className="text-primary hover:underline">10×12 Room</Link>
-          <span>•</span>
-          <Link to="/12x12-room-carpet-cost/" className="text-primary hover:underline">12×12 Room</Link>
-          <span>•</span>
-          <Link to="/20x20-room-carpet-cost/" className="text-primary hover:underline">20×20 Room</Link>
+          <Link to="/carpet-cost-by-room-size/" className="text-primary hover:underline">Cost by Room Size</Link>
           <span>•</span>
           <Link to="/stair-carpet-calculator/" className="text-primary hover:underline">13 Stairs</Link>
           <span>•</span>

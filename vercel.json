@@ -12,6 +12,14 @@
     { "source": "/carpet-installation-cost-calculator", "destination": "/", "statusCode": 301 },
     { "source": "/carpet-replacement-cost-calculator/", "destination": "/", "statusCode": 301 },
     { "source": "/carpet-replacement-cost-calculator", "destination": "/", "statusCode": 301 },
+    { "source": "/10x12-room-carpet-cost/", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/10x12-room-carpet-cost", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/12x12-room-carpet-cost/", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/12x12-room-carpet-cost", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/15x15-room-carpet-cost/", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/15x15-room-carpet-cost", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/20x20-room-carpet-cost/", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/20x20-room-carpet-cost", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
     { "source": "/3-rooms-of-carpet-for-399-deals/", "destination": "/", "statusCode": 301 },
     { "source": "/3-rooms-of-carpet-for-399-deals", "destination": "/", "statusCode": 301 },
     { "source": "/:path*", "has": [{ "type": "host", "value": "carpetcostcalculator.vercel.app" }], "destination": "https://carpetcostcalc.site/:path*", "statusCode": 301 },
@@ -28,10 +36,10 @@
     { "source": "/replace-carpet-cost", "destination": "/", "statusCode": 308 },
     { "source": "/retailers", "destination": "/best-carpet-retailers-compared/", "statusCode": 308 },
     { "source": "/faq", "destination": "/carpet-cost-and-installation-faq/", "statusCode": 308 },
-    { "source": "/10x12-room", "destination": "/10x12-room-carpet-cost/", "statusCode": 308 },
-    { "source": "/12x12-room", "destination": "/12x12-room-carpet-cost/", "statusCode": 308 },
-    { "source": "/15x15-room", "destination": "/15x15-room-carpet-cost/", "statusCode": 308 },
-    { "source": "/20x20-room", "destination": "/20x20-room-carpet-cost/", "statusCode": 308 }
+    { "source": "/10x12-room", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/12x12-room", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/15x15-room", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 },
+    { "source": "/20x20-room", "destination": "/carpet-cost-by-room-size/", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }

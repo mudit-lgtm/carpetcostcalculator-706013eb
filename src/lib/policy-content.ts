@@ -20,7 +20,7 @@ export const POLICY_HTML: Record<string, string> = {
   "/contact/": `
 <p>Questions, corrections, or partnership inquiries? Email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a> and we will respond within 2 business days.</p>
 <h2>Pricing correction requests</h2>
-<p>If you see a price on this site that does not match a current retailer quote, please send the retailer name, ZIP code, quoted rate, and date. We re-verify and publish corrections within 7 days.</p>
+<p>If you see a price on this site that does not match a current retailer quote, please send the retailer name, ZIP code, quoted rate, and date. We check it and publish corrections within 7 days where we can confirm the error.</p>
 <h2>Media &amp; press</h2>
 <p>For interviews, data licensing, or syndicated content please use the same email with subject line "Press". We can provide the underlying rate bands behind any published figure, plus attribution guidance for charts and tables reproduced from this site.</p>
 <h2>What to include in your message</h2>
@@ -31,7 +31,7 @@ export const POLICY_HTML: Record<string, string> = {
   <li>The room dimensions and carpet tier you used, if an estimate looked wrong.</li>
 </ul>
 <h2>Response times</h2>
-<p>General questions and partnership enquiries are answered within two business days. Verified pricing corrections are published within seven days of confirmation. We do not sell leads, and we never pass your email to installers or retailers.</p>
+<p>General questions and partnership enquiries are answered within two business days. Pricing corrections are published within seven days of confirmation. We do not sell leads, and we never pass your email to installers or retailers.</p>
 <h2>What we cannot help with</h2>
 <p>We are a research and calculator publisher, not an installer or retailer. We cannot book installations, issue binding quotes, handle warranty claims, or mediate disputes with Lowe's, Home Depot, Empire Today or a local contractor. For those, contact the retailer directly with your order number.</p>`,
 
@@ -53,7 +53,7 @@ export const POLICY_HTML: Record<string, string> = {
 <p>To ask about or delete information you sent us, email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a>.</p>`,
 
   "/terms/": `
-<p><strong>Last updated:</strong> March 2026.</p>
+<p><strong>Last updated:</strong> December 2026.</p>
 <h2>Estimates are informational only</h2>
 <p>All cost estimates on this site are based on national averages and published retailer pricing. Actual quotes will vary by ZIP code, sub-floor condition, room shape, and installer. Use our numbers as a negotiating baseline, not a binding quote.</p>
 <h2>Use of the site</h2>
@@ -66,10 +66,10 @@ export const POLICY_HTML: Record<string, string> = {
   "/editorial-policy/": `
 <h2>How we write and review content</h2>
 <ol class="list-decimal pl-6">
-  <li><strong>Research</strong> — every cost figure is sourced from a published retailer page, a verified installer quote, or government labor data (BLS).</li>
-  <li><strong>Drafting</strong> — written by editors with 5+ years in home-improvement publishing.</li>
-  <li><strong>Technical review</strong> — reviewed by a carpet installer with NACI or CFI certification before publication.</li>
-  <li><strong>Refresh cadence</strong> — every page is re-verified at least every 6 months.</li>
+  <li><strong>Sources</strong> — cost ranges come from published retailer pricing pages and U.S. Bureau of Labor Statistics wage data. The sources are linked in the <a class="text-primary underline" href="/how-we-calculate/">methodology</a>.</li>
+  <li><strong>One formula</strong> — every calculator and every worked example on the site calls the same calculation, so published numbers match the tool.</li>
+  <li><strong>Estimates, not quotes</strong> — we show a low-to-high range and say where our own assumptions (such as regional labor factors) are estimates.</li>
+  <li><strong>Updates</strong> — prices are updated when we notice a change or when a reader reports one. There is no outside review panel; the site is run independently.</li>
 </ol>
 <h2>Corrections policy</h2>
 <p>We publish corrections within 7 days of verifying an error and label updated facts with an inline edit note. Email <a class="text-primary underline" href="mailto:contact@carpetcostcalc.site">contact@carpetcostcalc.site</a> to flag an issue.</p>
@@ -90,7 +90,7 @@ export const POLICY_HTML: Record<string, string> = {
   <li><strong>Standard (stain-resistant nylon):</strong> $2.50–$5.00/sq ft</li>
   <li><strong>Premium (wool, high face-weight nylon):</strong> $5.00–$9.00/sq ft</li>
 </ul>
-<p>These bands are taken from currently published in-stock and special-order carpet pricing at ${A("https://www.lowes.com/l/floors/carpet", "Lowe's")} and ${A("https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m", "The Home Depot")}, re-checked each quarter.</p>
+<p>These bands are taken from currently published in-stock and special-order carpet pricing at ${A("https://www.lowes.com/l/floors/carpet", "Lowe's")} and ${A("https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m", "The Home Depot")}.</p>
 <h2>Padding rate bands</h2>
 <ul class="list-disc pl-6">
   <li><strong>Standard 6 lb rebond:</strong> $0.30–$0.50/sq ft</li>
@@ -107,7 +107,7 @@ export const POLICY_HTML: Record<string, string> = {
 </ul>
 <p>Retail labor bands come from the retailers' own published installation pricing. Year-over-year labor movement is checked against wage data for floor-covering installers published by the ${A("https://www.bls.gov/oes/current/oes472041.htm", "U.S. Bureau of Labor Statistics (OES 47-2041)")}. Regional multipliers and the per-step stair bands are our own estimates derived from the installer quotes we sample — they are not drawn from a published source.</p>
 <h2>ZIP code, labor and disposal adjustments</h2>
-<p>When you enter a 5-digit ZIP code, the calculator maps it to one of six labor regions using the USPS national ZIP-area (first-digit) grouping — a published, sourced mapping. The regional cost factors applied to that region (Northeast 1.25×, West Coast 1.20×, Mountain 1.10×, Southwest 1.05×, Southeast 1.00×, Midwest 0.90×) are <strong>our own estimates</strong> derived from the installer quotes we sample, not a published dataset. The factor is applied to the two line items that actually move with local wages — installation labor and old-carpet removal/disposal — never to carpet or padding material. With no ZIP entered, the national default range is shown.</p>
+<p>When you enter a 5-digit ZIP code, the calculator maps it to one of six labor regions using the USPS national ZIP-area (first-digit) grouping — a published, sourced mapping. The regional cost factors applied to that region (Northeast 1.25×, West Coast 1.20×, Mountain 1.10×, Southwest 1.05×, Southeast 1.00×, Midwest 0.90×) are <strong>our own estimates</strong>, not a published dataset. The factor is applied to the two line items that actually move with local wages — installation labor and old-carpet removal/disposal — never to carpet or padding material. With no ZIP entered, the national default range is shown.</p>
 <h2>Optional line items</h2>
 <ul class="list-disc pl-6">
   <li><strong>Old carpet removal &amp; haul-away:</strong> $0.25–$0.50/sq ft plus $50–$150 disposal.</li>
@@ -115,7 +115,7 @@ export const POLICY_HTML: Record<string, string> = {
   <li><strong>Promo presets</strong> (for example the $99 whole-home and $399 three-room pages) substitute a flat labor line in place of the per-sq-ft labor calculation, then add normal material and upgrade costs on top.</li>
 </ul>
 <h2>Why we show a range, not one number</h2>
-<p>Real quotes vary with sub-floor condition, room shape, seam count, stair type and local labor supply. We publish a low-to-high range so you can see where a quote sits rather than being anchored on a single figure. In our own comparisons against collected quotes, real bids usually land inside the range we show; treat it as a negotiating baseline, not a binding quote.</p>
+<p>Real quotes vary with sub-floor condition, room shape, seam count, stair type and local labor supply. We publish a low-to-high range so you can see where a quote sits rather than being anchored on a single figure. Treat the range as a negotiating baseline, not a binding quote.</p>
 <h2>What we do not do</h2>
 <p>We do not accept payment to change a rate band, we do not use affiliate-driven pricing, and we do not publish review or rating scores because we do not operate a verified review system.</p>`,
 };

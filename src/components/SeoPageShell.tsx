@@ -110,13 +110,13 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
                 <div className="rounded-xl border border-border bg-primary/5 p-5">
                   <div className="flex items-center gap-2 text-sm font-display font-bold mb-3 text-primary">
                     <ShieldCheck className="h-4 w-4" />
-                    Why trust this
+                    How this is calculated
                   </div>
                   <ul className="space-y-2.5 text-xs text-muted-foreground">
-                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Verified 2026 US pricing</li>
-                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Reviewed by 40+ installers</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Based on published retailer price ranges</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Labor ranges checked against BLS wage data</li>
                     <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Independent — not sponsored</li>
-                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Updated quarterly</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Formula and rate bands shown on every estimate</li>
                   </ul>
                 </div>
               </div>
