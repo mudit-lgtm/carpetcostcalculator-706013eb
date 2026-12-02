@@ -4,6 +4,7 @@
 // per URL.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
+import { pathToFileURL } from "url";
 import { ROUTES, SITE_URL, toolFaq, toolSummary } from "../src/lib/routes";
 import { computeEstimate, SCENARIOS } from "../src/lib/carpet-calc";
 import { POLICY_HTML } from "../src/lib/policy-content";
@@ -93,7 +94,7 @@ function calculatorShell(route: typeof ROUTES[number]): string {
     </section>`;
 }
 
-function injectMeta(html: string, route: typeof ROUTES[number]): string {
+function injectMeta(html: string, route: typeof ROUTES[number], ssrHtml?: string): string {
   const url = `${SITE_URL}${route.path}`;
   const ogImage = `${SITE_URL}/carpet-icon.png`;
 
@@ -175,23 +176,45 @@ function injectMeta(html: string, route: typeof ROUTES[number]): string {
   const summaryShell = summary ? `<section><h2>Summary</h2><p>${summary}</p></section>` : "";
   const policyShell = POLICY_HTML[route.path] ?? "";
   const introShell = route.intro ? `<p>${route.intro}</p>` : "";
-  // Real markup inside #root so crawlers see the tool + content in the initial
-  // HTML response. React replaces it on mount with the identical live UI.
-  const rootShell = `<h1>${route.h1 ?? route.title}</h1>` +
+  // Real markup inside #root so crawlers see the full page in the initial HTML.
+  // Preferred: the actual React route rendered on the server (header nav, full
+  // article body, footer with privacy/terms/about/contact links). Fallback: the
+  // lightweight static shell below, used only if server rendering is unavailable.
+  const rootShell = ssrHtml ?? (`<h1>${route.h1 ?? route.title}</h1>` +
     (route.h2 ? `<h2>${route.h2}</h2>` : "") +
     introShell +
     (route.category === "policy" ? policyShell : calculatorShell(route)) +
-    summaryShell + faqShell;
+    summaryShell + faqShell);
   out = out.replace(/<div id="root"><\/div>/, `<div id="root">${rootShell}</div>`);
   return out;
 }
 
+// Load the server bundle built by `vite build --ssr src/entry-server.tsx --outDir dist-ssr`.
+let renderRoute: ((url: string) => string) | null = null;
+const ssrEntry = resolve("dist-ssr/entry-server.js");
+if (existsSync(ssrEntry)) {
+  renderRoute = (await import(pathToFileURL(ssrEntry).href)).render;
+} else {
+  console.warn("[prerender] dist-ssr/entry-server.js missing — falling back to the static shell");
+}
+
+const ssr = (route: typeof ROUTES[number]): string | undefined => {
+  if (!renderRoute) return undefined;
+  try { return renderRoute(route.path); }
+  catch (e) { console.warn(`[prerender] SSR failed for ${route.path}: ${(e as Error).message}`); return undefined; }
+};
+
+let ssrCount = 0;
 for (const route of ROUTES) {
   if (route.path === "/") continue;
   const dir = join(distDir, route.path.replace(/^\/|\/$/g, ""));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), injectMeta(indexHtml, route));
+  const html = ssr(route);
+  if (html) ssrCount++;
+  writeFileSync(join(dir, "index.html"), injectMeta(indexHtml, route, html));
 }
-writeFileSync(join(distDir, "index.html"), injectMeta(indexHtml, ROUTES[0]));
+const homeHtml = ssr(ROUTES[0]);
+if (homeHtml) ssrCount++;
+writeFileSync(join(distDir, "index.html"), injectMeta(indexHtml, ROUTES[0], homeHtml));
 
-console.log(`[prerender] wrote ${ROUTES.length} prerendered HTML files to dist/`);
+console.log(`[prerender] wrote ${ROUTES.length} prerendered HTML files to dist/ (${ssrCount} with full server-rendered content)`);

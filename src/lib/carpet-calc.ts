@@ -46,7 +46,7 @@ export const DEAL399_FLAT = 399;
 // disposal (removal/haul-away) are the two line items that move with local
 // wage levels, so the regional factor is applied to those only. Source note:
 // ZIP-area → state grouping is USPS-published; the regional cost factors
-// themselves are our own estimates derived from sampled installer quotes
+// themselves are our own estimates, not a published dataset
 // (see /how-we-calculate/).
 const ZIP_PREFIX_REGION: Record<string, keyof typeof regionalMultipliers> = {
   "0": "northeast", "1": "northeast",

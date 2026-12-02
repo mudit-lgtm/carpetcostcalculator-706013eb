@@ -12,6 +12,7 @@ import { AeoBlock } from "@/components/AeoBlock";
 import { AuthoritySources, SOURCES } from "@/components/AuthoritySources";
 import { ProseBlock, ResponsiveTable, Highlight, InstantAnswer, InternalLink, GeoNote } from "@/components/LongFormContent";
 import { getRoute } from "@/lib/routes";
+import { computeEstimate } from "@/lib/carpet-calc";
 
 const HOWTO_CALCULATOR = {
   name: "How to estimate carpet installation cost",
@@ -62,6 +63,42 @@ export const CommercialPage = () => {
           </tbody>
         </ResponsiveTable>
       </ProseBlock>
+      <ProseBlock>
+        <h2>Carpet tile vs broadloom for commercial spaces</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Factor</th><th>Carpet tile</th><th>Broadloom</th></tr></thead>
+          <tbody>
+            <tr><td>Replacing worn or stained areas</td><td>Swap individual tiles</td><td>Patch or replace whole sections</td></tr>
+            <tr><td>Under-floor access (cabling, floor boxes)</td><td>Lift tiles and re-lay</td><td>Cut and re-seam</td></tr>
+            <tr><td>Appearance</td><td>Visible grid unless a random pattern is used</td><td>Seamless look in large open areas</td></tr>
+            <tr><td>Up-front cost</td><td>Higher material cost per sq ft</td><td>Lower material cost per sq ft</td></tr>
+            <tr><td>Best fit</td><td>Open-plan offices, schools, retail with change-outs</td><td>Corridors, ballrooms, churches, long uninterrupted runs</td></tr>
+          </tbody>
+        </ResponsiveTable>
+
+        <h2>Glue-down vs double-stick installation</h2>
+        <p>Glue-down fixes the carpet directly to the slab with adhesive and is the most common method for commercial broadloom. Double-stick installs a pad glued to the floor and the carpet glued to the pad, which adds cushion but costs more. Carpet tile is usually installed with a releasable adhesive or peel-and-stick backing so tiles can be lifted later. Ask the installer which method the carpet manufacturer's warranty requires.</p>
+
+        <h2>Preparing a commercial subfloor</h2>
+        <p>Concrete slabs are tested for moisture before adhesive is applied, because high moisture can make the glue fail and the carpet release. Cracks, holes and uneven areas are patched and leveled, and old adhesive from previous flooring is removed. These preparation steps can add noticeably to a quote, so ask whether the price includes moisture testing and slab repair.</p>
+
+        <h2>Planning the job without shutting down</h2>
+        <ul>
+          <li>Install in phases (one department or floor at a time) so staff can keep working.</li>
+          <li>Use after-hours or weekend crews where you cannot close the space; this carries the premium noted in the FAQ below.</li>
+          <li>Allow adhesive to cure before furniture goes back, usually 12-24 hours.</li>
+          <li>Order a small extra quantity of carpet tile from the same dye lot so future repairs match.</li>
+        </ul>
+
+        <h2>Questions to ask a commercial installer</h2>
+        <ol>
+          <li>Is the price per square foot or per square yard, and does it include adhesive and subfloor preparation?</li>
+          <li>Who moves furniture and equipment, and what is charged for it?</li>
+          <li>Can the work be done after hours, and what is the premium?</li>
+          <li>What warranty applies to the carpet and to the installation?</li>
+        </ol>
+        <p>For homes rather than businesses use the <InternalLink to="/">main carpet cost calculator</InternalLink>.</p>
+      </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
     </SeoPageShell>
@@ -80,7 +117,7 @@ export const CarpetVsHardwoodPage = () => {
       <div className="mt-6"><FlagshipCalculator preset="compare" /></div>
       <WorkedExample scenario="compare" />
       <InstantAnswer>
-        Carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is 50-70% cheaper up front, but hardwood lasts 3-5× longer and adds 3-5% to home resale value.
+        Carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is usually far cheaper up front, but hardwood lasts several times longer and can be refinished instead of replaced.
       </InstantAnswer>
       <ProseBlock>
         <h2>Cost comparison at a glance</h2>
@@ -89,11 +126,53 @@ export const CarpetVsHardwoodPage = () => {
           <tbody>
             <tr><td>Installed cost</td><td>$3.50-$11/sq ft</td><td>$8-$25/sq ft</td></tr>
             <tr><td>Lifespan</td><td>7-12 years</td><td>25-100 years</td></tr>
-            <tr><td>Resale value add</td><td>0-1%</td><td>3-5%</td></tr>
+            <tr><td>Buyer preference in living areas</td><td>Often lower</td><td>Often higher</td></tr>
             <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
           </tbody>
         </ResponsiveTable>
         <p>See our <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet cost per square foot guide</InternalLink> for detailed carpet pricing or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house carpet cost calculator</InternalLink> to compare a full-home swap.</p>
+      </ProseBlock>
+      <ProseBlock>
+        <h2>Carpet vs hardwood cost for common room sizes</h2>
+        <p>Carpet totals come from the calculator (standard nylon, Midwest labor rates). Hardwood uses the $8-$25 per square foot installed range quoted above, which covers engineered and solid planks and varies widely with species, width and finish.</p>
+        <ResponsiveTable>
+          <thead><tr><th>Floor area</th><th>Carpet, standard (installed)</th><th>Hardwood (installed)</th></tr></thead>
+          <tbody>
+            {[120, 200, 400, 1000].map((sq) => {
+              const e = computeEstimate({ baseSqFt: sq });
+              return <tr key={sq}><td>{sq} sq ft</td><td>{money(e.grandLow)}-{money(e.grandHigh)}</td><td>{money(sq * 8)}-{money(sq * 25)}</td></tr>;
+            })}
+          </tbody>
+        </ResponsiveTable>
+
+        <h2>What is included in each price</h2>
+        <p>Carpet pricing bundles the carpet, pad and labor, and the calculator adds old-carpet removal and stairs on request. Hardwood pricing depends on whether the planks are prefinished or site-finished: site-finished floors add sanding and coating, and both types may need subfloor flattening or an underlayment. A quote that looks cheap per square foot can leave these items out, so ask for the line items.</p>
+
+        <h2>Where carpet makes more sense</h2>
+        <ul>
+          <li><Highlight>Bedrooms:</Highlight> warmth and softness underfoot, and a quieter room.</li>
+          <li><Highlight>Stairs:</Highlight> carpet adds grip and absorbs footfall noise; see the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> for per-step pricing.</li>
+          <li><Highlight>Basements and below-grade rooms:</Highlight> solid hardwood is generally not recommended over concrete or in damp spaces, while carpet with a moisture-barrier pad is a common choice.</li>
+          <li><Highlight>Tight budgets:</Highlight> the up-front difference is large, especially across a whole house.</li>
+        </ul>
+
+        <h2>Where hardwood makes more sense</h2>
+        <ul>
+          <li><Highlight>Entries, kitchens-adjacent living areas and hallways:</Highlight> hard surfaces are easier to wipe clean after spills and mud.</li>
+          <li><Highlight>Long-term cost:</Highlight> wood can be sanded and refinished instead of replaced, so the cost per year of use can be lower even though the price is higher on day one.</li>
+          <li><Highlight>Resale:</Highlight> many buyers prefer hard flooring in main living areas, though preferences differ by region and price range.</li>
+        </ul>
+
+        <h2>The mixed approach</h2>
+        <p>A common compromise is hard flooring in the living areas and carpet in bedrooms and stairs. Price each area separately: use the <InternalLink to="/multi-room-carpet-calculator/">multi-room calculator</InternalLink> for the carpeted rooms and a hardwood quote for the rest, rather than comparing one whole-house number.</p>
+
+        <h2>Questions to settle before you decide</h2>
+        <ol>
+          <li>Which rooms get the heaviest foot traffic, and do pets or small children use them?</li>
+          <li>Is the subfloor wood or concrete, and is it ever damp?</li>
+          <li>How long will you stay in the home?</li>
+          <li>Would you rather replace the floor on a schedule or maintain and refinish it?</li>
+        </ol>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -127,6 +206,43 @@ export const PaddingPage = () => {
           </tbody>
         </ResponsiveTable>
         <p>Padding is baked into every quote in the <InternalLink to="/">carpet installation cost calculator</InternalLink>. If you're re-carpeting stairs, check the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> which auto-selects 8 lb stair-rated pad.</p>
+      </ProseBlock>
+      <ProseBlock>
+        <h2>What carpet padding does</h2>
+        <p>Padding sits between the subfloor and the carpet. It cushions footsteps, absorbs impact so the carpet backing and fibers wear more slowly, adds some insulation and sound absorption, and keeps the carpet from shifting. Most carpet warranties are conditional on using a pad that meets the manufacturer's specification, so the pad is part of the product, not an optional extra.</p>
+
+        <h2>Types of carpet padding and when to use each</h2>
+        <ul>
+          <li><Highlight>Rebond foam</Highlight> is made from recycled foam scraps bonded together. It is the most common residential pad and is offered in several densities, so it suits most bedrooms, living rooms and stairs when the density is right.</li>
+          <li><Highlight>Memory foam and prime urethane</Highlight> are softer and cost more. They feel plush underfoot in bedrooms and offices, but very soft pad is a poor match for loop-pile carpets and high-traffic areas.</li>
+          <li><Highlight>Fiber cushion</Highlight> is firm and dense, and is sometimes specified for berber and other loop styles that need a stable base.</li>
+          <li><Highlight>Moisture-barrier pad</Highlight> has a film attached to the top or bottom surface. It is commonly used over concrete slabs, in basements and where pet accidents are a concern, because liquid is slower to soak into the pad and subfloor.</li>
+        </ul>
+
+        <h2>Density and thickness: why thicker is not better</h2>
+        <p>Density is the weight of a cubic foot of pad in pounds, and it is the number that predicts how long the pad keeps its cushioning. Thickness is measured in inches. Most carpet manufacturers set a minimum density of about 6 lb and a maximum thickness of roughly 7/16 inch, with a thinner limit (often 3/8 inch) for berber and other loop styles. A pad that is too thick or too soft lets the carpet flex and stretch, which leads to wrinkles, seam failure and premature wear. Always read the warranty section of the carpet's spec sheet before you choose a pad.</p>
+
+        <h2>Padding cost by room size</h2>
+        <p>Padding is priced on floor area, with no waste factor added in the calculator. These totals multiply the floor area by the price ranges in the table above.</p>
+        <ResponsiveTable>
+          <thead><tr><th>Floor area</th><th>Standard rebond ($0.30-$0.50)</th><th>Premium rebond ($0.50-$0.80)</th><th>Memory foam / moisture barrier ($0.80-$1.20)</th></tr></thead>
+          <tbody>
+            {[120, 180, 300, 600, 1000].map((sq) => (
+              <tr key={sq}><td>{sq} sq ft</td><td>{money(sq * 0.3)}-{money(sq * 0.5)}</td><td>{money(sq * 0.5)}-{money(sq * 0.8)}</td><td>{money(sq * 0.8)}-{money(sq * 1.2)}</td></tr>
+            ))}
+          </tbody>
+        </ResponsiveTable>
+
+        <h2>Special situations</h2>
+        <ul>
+          <li><Highlight>Stairs:</Highlight> use a firmer, denser pad (the stair calculator assumes 7-8 lb), because treads take concentrated impact.</li>
+          <li><Highlight>Concrete slabs and basements:</Highlight> choose a moisture-barrier pad or add a separate vapor barrier, and confirm the manufacturer allows it.</li>
+          <li><Highlight>Radiant floor heating:</Highlight> thick foam insulates the floor, so check the pad's thermal rating and the heating system's limits before you buy.</li>
+          <li><Highlight>Pets:</Highlight> a moisture-barrier pad is easier to protect from accidents, though it will not stop odor from reaching the carpet backing.</li>
+        </ul>
+
+        <h2>Should you replace the old pad?</h2>
+        <p>Yes in almost every re-carpeting job. Old pad compresses, absorbs odors and stains, and may no longer meet the warranty requirements of the new carpet. Pad is a small share of the total bill, so reusing it rarely saves much. Compare the cost with the <InternalLink to="/carpet-installation-cost-per-square-foot/">full per-square-foot installed price</InternalLink> and the <InternalLink to="/how-we-calculate/">rate bands we use</InternalLink>.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <RelatedCalculators slugs={r.relatedSlugs} />
@@ -326,76 +442,140 @@ export const StairsPage = () => {
 // ============================================================
 // Room pages — shared template
 // ============================================================
-const RoomPage = ({ slug, sqft, lo, hi, budgetLo, budgetHi, midLo, midHi, premLo, premHi, dims }: {
-  slug: string; sqft: number; lo: number; hi: number; budgetLo: number; budgetHi: number; midLo: number; midHi: number; premLo: number; premHi: number; dims: string;
-}) => {
-  const r = getRoute(slug);
+// ============================================================
+// /carpet-cost-by-room-size/  (replaces four near-identical per-size pages)
+// ============================================================
+interface RoomSize { w: number; l: number; label: string; body: (c: RoomCalc) => React.ReactNode }
+interface RoomCalc {
+  sqft: number; order: number; yards: number; hours: string;
+  budget: [number, number]; standard: [number, number]; premium: [number, number];
+  rollOrder: number; drops: number;
+}
+
+const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+const range = ([a, b]: [number, number]) => `${money(a)}-${money(b)}`;
+
+// Lay a 12 ft wide roll across either dimension and take the cheaper layout.
+const ROLL_WIDTH = 12;
+const rollLayout = (w: number, l: number) => {
+  const options = [[w, l], [l, w]].map(([across, length]) => {
+    const drops = Math.ceil(across / ROLL_WIDTH);
+    return { drops, ordered: drops * ROLL_WIDTH * length };
+  });
+  return options.reduce((best, o) => (o.ordered < best.ordered ? o : best));
+};
+
+const calcRoom = (w: number, l: number): RoomCalc => {
+  const sqft = w * l;
+  const tier = (quality: "budget" | "standard" | "premium"): [number, number] => {
+    const e = computeEstimate({ baseSqFt: sqft, quality });
+    return [e.grandLow, e.grandHigh];
+  };
+  const base = computeEstimate({ baseSqFt: sqft });
+  const layout = rollLayout(w, l);
+  return {
+    sqft,
+    order: Math.ceil(base.adjSqFt),
+    yards: base.adjSqFt / 9,
+    hours: sqft < 200 ? "1-2 hours" : sqft < 300 ? "2-3 hours" : "4-6 hours",
+    budget: tier("budget"), standard: tier("standard"), premium: tier("premium"),
+    rollOrder: layout.ordered, drops: layout.drops,
+  };
+};
+
+const ROOM_SIZES: RoomSize[] = [
+  { w: 8, l: 10, label: "8×10", body: (c) => (
+    <p>An 8×10 room ({c.sqft} sq ft) is a nursery, box room, small office or a large walk-in closet. The carpet is a small part of the bill here: many installers apply a minimum charge, so small rooms cost more per square foot than large ones. A 12 ft roll covers the room in one piece with no seam. Pad is {c.sqft} sq ft, and old carpet removal adds about {money(c.sqft * 0.25)}-{money(c.sqft * 0.5)}. If you are carpeting several small rooms, bundle them into one visit.</p>
+  ) },
+  { w: 10, l: 10, label: "10×10", body: (c) => (
+    <p>A 10×10 room ({c.sqft} sq ft) is a typical secondary bedroom or home office. It is cut from a single length of 12 ft roll, and the leftover strip is often reused in a closet or doorway. Order about {c.order} sq ft ({c.yards.toFixed(1)} sq yd) using the 10% allowance, buy {c.sqft} sq ft of pad, and expect {c.hours} on site for a two-person crew.</p>
+  ) },
+  { w: 10, l: 12, label: "10×12", body: (c) => (
+    <p>A 10×12 room ({c.sqft} sq ft) is the classic bedroom size. Turn the 12 ft roll width across the 12 ft wall and you need a single 10 ft length with no seam, which is why this size prices so cleanly. Tack strip runs about {Math.ceil((10 + 12) * 2)} linear feet around the perimeter. Installers usually allow a little extra for walls that are out of square, which is what the 10% waste factor in the calculator covers.</p>
+  ) },
+  { w: 12, l: 12, label: "12×12", body: (c) => (
+    <p>A 12×12 room ({c.sqft} sq ft) is the most common size retailers quote. It is exactly as wide as a standard roll, so there is no seam but also no slack: if a wall is slightly out of square, the installer has little room to trim. That is why a 12×12 is normally ordered with the full 10% allowance ({c.order} sq ft, {c.yards.toFixed(1)} sq yd) rather than the bare {c.sqft} sq ft.</p>
+  ) },
+  { w: 12, l: 15, label: "12×15", body: (c) => (
+    <p>A 12×15 room ({c.sqft} sq ft) is a living room or primary bedroom, and it is the sample room used in the worked examples across this site. The 12 ft roll width runs across the short wall and the 15 ft length runs along the room, so it is one piece with no seam. Plan on {c.hours} for installation and {c.sqft} sq ft of pad.</p>
+  ) },
+  { w: 15, l: 15, label: "15×15", body: (c) => (
+    <p>A 15×15 room ({c.sqft} sq ft) is wider than a 12 ft roll in both directions, so it needs two pieces and one seam. On a 12 ft roll the layout is a 12 ft piece plus a 3 ft strip, each 15 ft long, which means ordering about {c.rollOrder} sq ft unless the 9 ft wide remnant is used elsewhere. Some styles are sold on 15 ft rolls, which can remove the seam, so ask which widths your carpet comes in before you compare prices.</p>
+  ) },
+  { w: 16, l: 20, label: "16×20", body: (c) => (
+    <p>A 16×20 room ({c.sqft} sq ft) is a large family room or finished basement. Laying two drops of 16 ft across the 20 ft width uses about {c.rollOrder} sq ft of a 12 ft roll, with the seam running the 16 ft length. Ask the installer where the seam will fall: it should sit away from the main walking path and, where possible, run toward the main window rather than across the light.</p>
+  ) },
+  { w: 20, l: 20, label: "20×20", body: (c) => (
+    <p>A 20×20 room ({c.sqft} sq ft) is roughly the size of a two-car garage. On a 12 ft roll it takes two 20 ft drops (12 ft plus 8 ft), about {c.rollOrder} sq ft ordered, with one long seam down the room. Allow {c.hours} for installation, and see whether the 4 ft wide remnant can be used for a closet or hallway so it is not paid for twice.</p>
+  ) },
+];
+
+export const RoomSizePage = () => {
+  const r = getRoute("/carpet-cost-by-room-size/");
+  const rooms = ROOM_SIZES.map((s) => ({ ...s, c: calcRoom(s.w, s.l) }));
+  const r10 = rooms.find((x) => x.label === "10×12")!.c;
   return (
-    <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
+    <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR} webApp>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">A <Highlight>{dims} room ({sqft} sq ft)</Highlight> costs <Highlight>${lo.toLocaleString()}-${hi.toLocaleString()}</Highlight> to carpet installed in 2026 — full breakdown and live calculator below.</p>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Pick your room size in the table or enter exact measurements in the calculator. Every figure below is produced by the same formula as the tool, using Midwest labor rates.</p>
       <div className="mt-6"><FlagshipCalculator /></div>
-      <WorkedExample scenario="standard" />
       <InstantAnswer>
-        Carpeting a <Highlight>{dims} room</Highlight> costs <Highlight>${lo.toLocaleString()}-${hi.toLocaleString()} installed</Highlight> in 2026, including carpet, 6-8 lb pad and professional labor. Standard mid-grade nylon runs ${midLo.toLocaleString()}-${midHi.toLocaleString()}.
+        With standard nylon, a <Highlight>10×12 room costs {range(r10.standard)}</Highlight> installed and a <Highlight>12×12 room {range(rooms[3].c.standard)}</Highlight>. Across budget to premium carpet the full spread is wider, and rooms wider than 12 ft need a seam. Use the table for your size, then the calculator for your ZIP code.
       </InstantAnswer>
       <ProseBlock>
-        <h2>Cost breakdown by quality tier</h2>
+        <h2>Carpet cost by room size</h2>
+        <p>Totals include carpet, padding and professional installation with a 10% waste allowance. Budget, standard and premium follow the tiers in the calculator; see <InternalLink to="/how-we-calculate/">how we calculate</InternalLink> for the rate bands.</p>
         <ResponsiveTable>
-          <thead><tr><th>Tier</th><th>$/sq ft installed</th><th>Total ({sqft} sq ft)</th></tr></thead>
+          <thead><tr><th>Room</th><th>Sq ft</th><th>Carpet to order (+10%)</th><th>Budget</th><th>Standard</th><th>Premium</th></tr></thead>
           <tbody>
-            <tr><td>Budget polyester</td><td>$3.50-$5.00</td><td>${budgetLo.toLocaleString()}-${budgetHi.toLocaleString()}</td></tr>
-            <tr><td>Standard nylon</td><td>$5.00-$7.00</td><td>${midLo.toLocaleString()}-${midHi.toLocaleString()}</td></tr>
-            <tr><td>Premium wool / patterned</td><td>$7.00-$9.00</td><td>${premLo.toLocaleString()}-${premHi.toLocaleString()}</td></tr>
+            {rooms.map((x) => (
+              <tr key={x.label}><td><strong>{x.label}</strong></td><td>{x.c.sqft}</td><td>{x.c.order} sq ft ({x.c.yards.toFixed(1)} sq yd)</td><td>{range(x.c.budget)}</td><td>{range(x.c.standard)}</td><td>{range(x.c.premium)}</td></tr>
+            ))}
           </tbody>
         </ResponsiveTable>
         <GeoNote />
 
-        <h2>How much carpet do I need for a {dims} room?</h2>
-        <p>A {dims} room is <Highlight>{sqft} sq ft</Highlight>. Add 10% for waste and seams = <Highlight>{Math.ceil(sqft * 1.1)} sq ft</Highlight> of carpet to order, or about {(Math.ceil(sqft * 1.1) / 9).toFixed(1)} square yards. Most carpet rolls are 12 ft wide, so plan for one seam if your room exceeds 12 ft in either dimension.</p>
-        <ul>
-          <li><Highlight>Carpet material</Highlight>: {Math.ceil(sqft * 1.1)} sq ft</li>
-          <li><Highlight>Padding</Highlight>: {sqft} sq ft (no waste factor needed)</li>
-          <li><Highlight>Tack strip</Highlight>: ~{Math.ceil(Math.sqrt(sqft) * 4)} linear feet for room perimeter</li>
-        </ul>
+        <h2>How much does it cost to carpet a 10x12 room?</h2>
+        <p>A 10×12 room is 120 sq ft. With standard stain-resistant nylon it costs about <Highlight>{range(r10.standard)}</Highlight> installed, with budget polyester at {range(r10.budget)} and premium carpet at {range(r10.premium)}. Old carpet removal adds roughly {money(120 * 0.25)}-{money(120 * 0.5)} plus disposal, and furniture moving is typically $25-$75 per room.</p>
 
-        <h2>What affects the price of a {dims} room install?</h2>
-        <ul>
-          <li><Highlight>Carpet fiber</Highlight> — polyester cheapest, nylon mid, wool premium</li>
-          <li><Highlight>Face weight</Highlight> (oz/sq yd) — higher weight lasts longer but costs more</li>
-          <li><Highlight>Pile style</Highlight> — frieze, plush, berber, patterned each have different price points</li>
-          <li><Highlight>Padding density</Highlight> — 6 lb standard, 8 lb upgraded, 10 lb memory foam</li>
-          <li><Highlight>Old carpet removal</Highlight> — $0.25-$0.50/sq ft = ${Math.round(sqft * 0.25)}-${Math.round(sqft * 0.5)}</li>
-          <li><Highlight>Furniture moving</Highlight> — $25-$75 typically per room</li>
-          <li><Highlight>Stair add-ons</Highlight> — see our <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink></li>
-        </ul>
+        <h2>Room-by-room notes</h2>
+        {rooms.map((x) => (
+          <div key={x.label}>
+            <h3>{x.label} room: {range(x.c.standard)} with standard carpet</h3>
+            {x.body(x.c)}
+          </div>
+        ))}
 
-        <h2>How long does it take to install carpet in a {dims} room?</h2>
-        <p>A professional 2-person crew takes <Highlight>{sqft < 200 ? "1-2 hours" : sqft < 300 ? "2-3 hours" : "4-6 hours"}</Highlight> to install carpet in a {dims} room, including removing old carpet and pad. Plan a half-day on-site total when factoring in setup, furniture moves, and cleanup.</p>
-
-        <h2>Lowe's vs Home Depot pricing for a {dims} room</h2>
-        <p>Big-box pricing for a {dims} ({sqft} sq ft) room varies by carpet line and current promos. Use our <InternalLink to="/lowes-vs-home-depot-carpet-installation/">side-by-side comparison</InternalLink> for current 2026 pricing.</p>
+        <h2>Why roll width changes how much carpet you buy</h2>
+        <p>Broadloom carpet is sold on rolls that are usually 12 ft wide, and some styles come 15 ft wide. A room is cut from full-width lengths, so what you pay for is the area of those lengths, not the area of the floor. The table shows the simplified layout for a 12 ft roll, choosing whichever direction wastes less.</p>
         <ResponsiveTable>
-          <thead><tr><th>Retailer</th><th>$/sq ft installed</th><th>{dims} total</th></tr></thead>
+          <thead><tr><th>Room</th><th>Floor area</th><th>Pieces (drops)</th><th>Ordered on 12 ft roll</th><th>Seams</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$3.30-$8.55</td><td>${Math.round(sqft * 3.30).toLocaleString()}-${Math.round(sqft * 8.55).toLocaleString()}</td></tr>
-            <tr><td>Home Depot</td><td>$3.50-$8.85</td><td>${Math.round(sqft * 3.50).toLocaleString()}-${Math.round(sqft * 8.85).toLocaleString()}</td></tr>
-            <tr><td>Costco (member)</td><td>$3.20-$8.20</td><td>${Math.round(sqft * 3.20).toLocaleString()}-${Math.round(sqft * 8.20).toLocaleString()}</td></tr>
-            <tr><td>Local independent</td><td>$3.80-$11.00</td><td>${Math.round(sqft * 3.80).toLocaleString()}-${Math.round(sqft * 11).toLocaleString()}</td></tr>
+            {rooms.map((x) => (
+              <tr key={x.label}><td>{x.label}</td><td>{x.c.sqft} sq ft</td><td>{x.c.drops}</td><td>{x.c.rollOrder} sq ft</td><td>{x.c.drops - 1}</td></tr>
+            ))}
           </tbody>
         </ResponsiveTable>
+        <p>This is a simplified layout. It ignores pattern repeat and pile direction, and installers often reuse remnants in closets and doorways, so treat it as a way to spot rooms where the real order may be larger than the 10% rule suggests. If your room is one of them, raise the waste factor in the calculator's Advanced Options or ask the installer for a seam diagram before you sign.</p>
 
-        <h2>Tips to save on a {dims} room carpet install</h2>
+        <h2>How to measure your room</h2>
         <ol>
-          <li>Watch for <Highlight>$99 install promos</Highlight> at Lowe's and $159 at Home Depot — see our <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 install deal guide</InternalLink>.</li>
-          <li>Buy during Memorial Day, July 4th, Labor Day or Black Friday for stacked carpet + install discounts.</li>
-          <li>Bundle this room with other carpeted rooms to save trip fees ($75-$150 each).</li>
-          <li>Get 3+ quotes including 2 local installers — they often beat big-box by 10-20%.</li>
-          <li>Skip premium pad upgrades if this is a low-traffic bedroom.</li>
+          <li>Measure the longest and widest points of the floor, wall to wall, and round up to the next foot.</li>
+          <li>For L-shaped or irregular rooms, split the floor into rectangles, measure each one and add the areas together.</li>
+          <li>Add closets, alcoves and doorway thresholds that will be carpeted.</li>
+          <li>Leave out fixed cabinets or built-ins that carpet will not run under.</li>
+          <li>Enter the total in the calculator, then add stairs separately with the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>.</li>
         </ol>
 
-        <h2>Other room sizes</h2>
-        <p>See our other room-size calculators: <InternalLink to="/10x12-room-carpet-cost/">10×12</InternalLink>, <InternalLink to="/12x12-room-carpet-cost/">12×12</InternalLink>, <InternalLink to="/15x15-room-carpet-cost/">15×15</InternalLink>, <InternalLink to="/20x20-room-carpet-cost/">20×20</InternalLink>, or estimate a <InternalLink to="/cost-to-carpet-a-whole-house/">whole house</InternalLink>.</p>
+        <h2>What changes the price of the same room</h2>
+        <ul>
+          <li><Highlight>Carpet fiber and face weight:</Highlight> polyester is cheapest, nylon sits in the middle and wool is the premium option.</li>
+          <li><Highlight>Padding:</Highlight> 6-8 lb rebond is standard; memory foam or moisture-barrier pad costs more per square foot.</li>
+          <li><Highlight>Removal and disposal:</Highlight> $0.25-$0.50 per sq ft plus a disposal fee.</li>
+          <li><Highlight>Your region:</Highlight> enter a ZIP code and the calculator adjusts labor and disposal for your area.</li>
+          <li><Highlight>Where you buy:</Highlight> big-box stores and local installers price labor differently; see the <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot comparison</InternalLink>.</li>
+        </ul>
+        <p>Carpeting more than one room? Use the <InternalLink to="/multi-room-carpet-calculator/">multi-room calculator</InternalLink> or the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house cost guide</InternalLink>, since rooms are summed before the waste factor is applied and one visit saves repeat trip charges.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.general} />
@@ -403,11 +583,6 @@ const RoomPage = ({ slug, sqft, lo, hi, budgetLo, budgetHi, midLo, midHi, premLo
     </SeoPageShell>
   );
 };
-
-export const Room10x12Page = () => <RoomPage slug="/10x12-room-carpet-cost/" dims="10×12" sqft={120} lo={420} hi={1080} budgetLo={420} budgetHi={600} midLo={600} midHi={840} premLo={840} premHi={1080} />;
-export const Room12x12Page = () => <RoomPage slug="/12x12-room-carpet-cost/" dims="12×12" sqft={144} lo={500} hi={1300} budgetLo={500} budgetHi={720} midLo={720} midHi={1000} premLo={1000} premHi={1300} />;
-export const Room15x15Page = () => <RoomPage slug="/15x15-room-carpet-cost/" dims="15×15" sqft={225} lo={790} hi={2030} budgetLo={790} budgetHi={1125} midLo={1125} midHi={1575} premLo={1575} premHi={2030} />;
-export const Room20x20Page = () => <RoomPage slug="/20x20-room-carpet-cost/" dims="20×20" sqft={400} lo={1400} hi={3600} budgetLo={1400} budgetHi={2000} midLo={2000} midHi={2800} premLo={2800} premHi={3600} />;
 
 // ============================================================
 // /lowes-vs-home-depot-carpet-installation/
@@ -915,10 +1090,10 @@ export const ReplaceCarpetPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Room</th><th>Sq ft</th><th>Replacement total</th></tr></thead>
           <tbody>
-            <tr><td><InternalLink to="/10x12-room-carpet-cost/">10×12</InternalLink></td><td>120</td><td>$450-$1,150</td></tr>
-            <tr><td><InternalLink to="/12x12-room-carpet-cost/">12×12</InternalLink></td><td>144</td><td>$540-$1,374</td></tr>
-            <tr><td><InternalLink to="/15x15-room-carpet-cost/">15×15</InternalLink></td><td>225</td><td>$845-$2,140</td></tr>
-            <tr><td><InternalLink to="/20x20-room-carpet-cost/">20×20</InternalLink></td><td>400</td><td>$1,500-$3,800</td></tr>
+            <tr><td><InternalLink to="/carpet-cost-by-room-size/">10×12</InternalLink></td><td>120</td><td>$450-$1,150</td></tr>
+            <tr><td><InternalLink to="/carpet-cost-by-room-size/">12×12</InternalLink></td><td>144</td><td>$540-$1,374</td></tr>
+            <tr><td><InternalLink to="/carpet-cost-by-room-size/">15×15</InternalLink></td><td>225</td><td>$845-$2,140</td></tr>
+            <tr><td><InternalLink to="/carpet-cost-by-room-size/">20×20</InternalLink></td><td>400</td><td>$1,500-$3,800</td></tr>
             <tr><td><InternalLink to="/cost-to-carpet-a-whole-house/">1,500 sq ft home</InternalLink></td><td>1,500</td><td>$5,675-$14,400</td></tr>
           </tbody>
         </ResponsiveTable>
@@ -1188,7 +1363,39 @@ export const FaqPage = () => {
       <WorkedExample scenario="standard" />
       <ProseBlock>
         <h2>Carpet cost FAQ — top 2026 questions</h2>
-        <p>This page is our topical hub answering the most-asked questions about US carpet installation pricing. Each answer is sourced from current Lowe's, Home Depot, Empire Today and Bureau of Labor Statistics data, refreshed quarterly.</p>
+        <p>This page is our topical hub answering the most-asked questions about US carpet installation pricing. Answers draw on published Lowe's, Home Depot and Empire Today price ranges and Bureau of Labor Statistics wage data, and the same formula as the calculators.</p>
+      </ProseBlock>
+      <ProseBlock>
+        <h2>How to get an accurate carpet installation quote</h2>
+        <ol>
+          <li><Highlight>Measure every room</Highlight> and enter the totals in the calculator above to get a range before you talk to anyone.</li>
+          <li><Highlight>Ask for an itemized quote</Highlight> showing carpet, pad, labor, removal, furniture moving, stairs and transitions as separate lines.</li>
+          <li><Highlight>Compare like with like:</Highlight> carpet is sold by the square yard, labor often by the square foot, and quotes may mix the two.</li>
+          <li><Highlight>Check the pad and warranty:</Highlight> the quote should name the pad's density and thickness, and say whether the carpet warranty requires it.</li>
+          <li><Highlight>Ask who does the work:</Highlight> some stores subcontract installation, so ask about workmanship coverage and what happens if a seam fails.</li>
+        </ol>
+
+        <h2>What an installed price usually does not include</h2>
+        <ul>
+          <li>Removal and disposal of old carpet and pad, typically $0.25-$0.50 per sq ft plus a disposal fee.</li>
+          <li>Moving heavy furniture, often $25-$75 per room.</li>
+          <li>Stairs, which are priced per step rather than per square foot (see the <InternalLink to="/stair-carpet-calculator/">stair calculator</InternalLink>).</li>
+          <li>Subfloor repair, leveling or removal of glued-down flooring.</li>
+          <li>Transition strips, new baseboards or door trimming.</li>
+        </ul>
+
+        <h2>Carpet cost glossary</h2>
+        <ul>
+          <li><Highlight>Square yard:</Highlight> 9 square feet. Carpet material is commonly priced this way.</li>
+          <li><Highlight>Face weight:</Highlight> ounces of fiber per square yard. Higher usually means denser and longer-lasting.</li>
+          <li><Highlight>Rebond:</Highlight> pad made from recycled foam, the most common residential type.</li>
+          <li><Highlight>Drop:</Highlight> one full-width length of carpet cut from the roll. Rooms wider than the roll need more than one drop and a seam.</li>
+          <li><Highlight>Tack strip:</Highlight> the wood strip with pins around the room perimeter that holds stretched carpet in place.</li>
+          <li><Highlight>Waste factor:</Highlight> the extra carpet ordered to cover trimming, seams and pattern matching. The calculator defaults to 10%; see <InternalLink to="/carpet-cost-by-room-size/">carpet cost by room size</InternalLink> for rooms where roll width pushes it higher.</li>
+        </ul>
+
+        <h2>Where to go next</h2>
+        <p>For per-square-foot pricing by tier see the <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet installation cost per square foot guide</InternalLink>. To compare retailers see <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot</InternalLink>, and for a full house see the <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house cost guide</InternalLink>.</p>
       </ProseBlock>
       <FAQ />
       {r.aeo && <AeoBlock qa={r.aeo} />}

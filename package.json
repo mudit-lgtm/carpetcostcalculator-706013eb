@@ -7,7 +7,7 @@
     "predev": "tsx scripts/generate-sitemap.ts",
     "dev": "vite",
     "prebuild": "tsx scripts/generate-sitemap.ts",
-    "build": "vite build && tsx scripts/prerender.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
     "build:dev": "vite build --mode development && tsx scripts/prerender.ts",
     "seo:review": "tsx scripts/seo-review.ts",
     "validate:build": "tsx scripts/validate-build.ts",
