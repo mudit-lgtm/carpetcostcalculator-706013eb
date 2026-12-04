@@ -1,5 +1,6 @@
 import { CommercialCalculator } from "@/components/CommercialCalculator";
 import { SeoPageShell } from "@/components/SeoPageShell";
+import { computeEstimate as _est } from "@/lib/carpet-calc";
 import { WorkedExample } from "@/components/WorkedExample";
 import { FlagshipCalculator } from "@/components/FlagshipCalculator";
 import { StairCalculatorSection } from "@/components/StairCalculatorSection";
@@ -121,7 +122,7 @@ export const CarpetVsHardwoodPage = () => {
           <thead><tr><th>Factor</th><th>Carpet</th><th>Hardwood</th></tr></thead>
           <tbody>
             <tr><td>Installed cost</td><td>$3.25-$13.26/sq ft</td><td>$8-$25/sq ft</td></tr>
-            <tr><td>Lifespan</td><td>7-12 years</td><td>25-100 years</td></tr>
+            <tr><td>Lifespan</td><td>Replaced when worn</td><td>Can be refinished</td></tr>
             <tr><td>Buyer preference in living areas</td><td>Often lower</td><td>Often higher</td></tr>
             <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
           </tbody>
@@ -1390,6 +1391,74 @@ export const FaqPage = () => {
       {r.aeo && <AeoBlock qa={r.aeo} />}
       <AuthoritySources sources={[...SOURCES.general, ...SOURCES.retailer]} />
       <RelatedCalculators slugs={r.relatedSlugs} />
+    </SeoPageShell>
+  );
+};
+
+// ── Carpet replacement page ─────────────────────────────────────────────
+const REPLACE_SIZES: [string, number][] = [["10×12", 120], ["12×12", 144], ["15×15", 225], ["20×20", 400], ["1,000 sq ft", 1000], ["1,500 sq ft", 1500]];
+const repRow = (sqft: number) => {
+  const base = _est({ baseSqFt: sqft, quality: "standard" });
+  const full = _est({ baseSqFt: sqft, quality: "standard", includeRemoval: true, includeFurniture: true });
+  return { base: range([base.grandLow, base.grandHigh]), full: range([full.grandLow, full.grandHigh]), removal: money(full.removalCost) };
+};
+
+export const ReplacementPage = () => {
+  const r = getRoute("/carpet-replacement-cost/");
+  const r144 = repRow(144);
+  return (
+    <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR} webApp>
+      <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Replacing carpet costs more than carpeting a bare floor because the old carpet has to come out first. Tick the removal and furniture options in the calculator below to see the difference for your room.</p>
+      <div className="mt-6"><FlagshipCalculator /></div>
+      <InstantAnswer>
+        Replacing carpet in a 12×12 room with standard carpet costs about <Highlight>{r144.full}</Highlight> including old-carpet removal, haul-away and furniture moving, versus {r144.base} for the new carpet, pad and installation alone.
+      </InstantAnswer>
+      <ProseBlock>
+        <h2>What carpet replacement includes</h2>
+        <p>A replacement job has two halves. The first half is taking the old floor out: moving furniture, cutting and rolling the old carpet, pulling the pad, scraping staples and clearing old tack strip. The second half is the same work as any new installation: new pad, new carpet, stretching, seaming and trimming at doorways. Quotes that only mention the second half are cheaper on paper and more expensive once removal is added.</p>
+        <p>The figures on this page come from the same formula as the calculator above. Removal and haul-away is priced at about $1.50 per square foot of carpet area and moves with region; furniture moving is a flat allowance. See <InternalLink to="/how-we-calculate/">how we calculate</InternalLink> for every rate band.</p>
+
+        <h2>Carpet replacement cost by size</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Area</th><th>New carpet only (standard)</th><th>Removal alone</th><th>Replacement with removal + furniture</th></tr></thead>
+          <tbody>
+            {REPLACE_SIZES.map(([label, sq]) => { const x = repRow(sq); return (
+              <tr key={label}><td><strong>{label}</strong></td><td>{x.base}</td><td>{x.removal}</td><td>{x.full}</td></tr>
+            ); })}
+          </tbody>
+        </ResponsiveTable>
+        <GeoNote />
+
+        <h2>Repair or replace?</h2>
+        <p>Not every worn carpet needs replacing. A burn, a pet accident in one spot or a ripple along a wall can often be fixed with a patch or a re-stretch for a fraction of the cost. Replacement makes sense when the problems are widespread rather than local.</p>
+        <ul>
+          <li><strong>Repair or clean when:</strong> damage is limited to one area, the carpet is flat and the backing is intact, or a professional clean removes the stain or smell.</li>
+          <li><strong>Replace when:</strong> traffic lanes are matted through the room, odors come back after cleaning, the carpet has been wet and the pad stayed damp, seams are splitting, or the backing is crumbling.</li>
+          <li><strong>Check the subfloor first when:</strong> there has been a leak or flooding. New carpet over a damp floor fails early and can grow mold.</li>
+        </ul>
+
+        <h2>What can raise the price</h2>
+        <ul>
+          <li><strong>Stairs.</strong> Priced per step, not per square foot, in our calculator at $20-$70 per step. Use the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink> for a staircase.</li>
+          <li><strong>Subfloor repair or leveling.</strong> Not included in our estimates; ask any installer to inspect the floor before quoting.</li>
+          <li><strong>Pad upgrades.</strong> Moisture-barrier pad for basements costs more than basic foam; see the <InternalLink to="/carpet-padding-cost-guide/">carpet padding cost guide</InternalLink>.</li>
+          <li><strong>Region.</strong> Labor and disposal vary by area; enter your ZIP in the calculator to apply the regional factor.</li>
+        </ul>
+
+        <h2>Can you save by removing the old carpet yourself?</h2>
+        <p>Often, yes. Removal is labor and disposal, so doing it yourself takes that line out of the estimate. The job is physical rather than technical: cut the carpet into manageable strips, roll them, pull the pad and clear every staple. Check with your local waste service about disposal, since many haulers have size limits. Stretching and seaming new carpet needs specialist tools, so many homeowners remove the old floor themselves and hire a professional for installation only.</p>
+
+        <h2>Questions to ask before you sign a quote</h2>
+        <ol>
+          <li>Does the price include removal and disposal of the old carpet and pad?</li>
+          <li>Is furniture moving included, and which items will the crew not move?</li>
+          <li>What pad is included, and what density or thickness is it?</li>
+          <li>How is the subfloor inspected, and what happens if repairs are needed?</li>
+          <li>Are stairs, closets and transitions priced separately?</li>
+        </ol>
+        <p>Compare written quotes line by line using the same list. For more on how room size changes the total, see <InternalLink to="/carpet-cost-by-room-size/">carpet cost by room size</InternalLink>, and for per-square-foot rates see <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet installation cost per square foot</InternalLink>.</p>
+      </ProseBlock>
     </SeoPageShell>
   );
 };

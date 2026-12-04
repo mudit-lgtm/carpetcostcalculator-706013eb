@@ -41,6 +41,8 @@ export const QuickNavigation = () => {
           <span>Popular:</span>
           <Link to="/carpet-cost-by-room-size/" className="text-primary hover:underline">Cost by Room Size</Link>
           <span>•</span>
+          <Link to="/carpet-replacement-cost/" className="text-primary hover:underline">Replacement Cost</Link>
+          <span>•</span>
           <Link to="/stair-carpet-calculator/" className="text-primary hover:underline">13 Stairs</Link>
           <span>•</span>
           <Link to="/lowes-carpet-installation-cost-calculator/" className="text-primary hover:underline">Lowe's Prices</Link>
