@@ -65,7 +65,7 @@ export const Introduction = () => {
           </Button>
           <Badge variant="secondary" className="text-base px-4 py-2">
             <TrendingUp className="h-4 w-4 mr-2" />
-            Updated with 2025 Pricing Data
+            Updated with 2026 Pricing Data
           </Badge>
         </div>
       </div>

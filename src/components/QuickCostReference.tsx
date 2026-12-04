@@ -1,30 +1,33 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { tierRange, allTierRange, retailerPerSqFt } from "@/lib/figures";
 import { DollarSign, Home, Building2, ArrowUpDown, Store, Calendar } from "lucide-react";
 
 export const QuickCostReference = () => {
-  const roomCosts = [
-    { size: "10x10", sqft: 100, budget: "$200-$300", mid: "$300-$500", premium: "$500-$800" },
-    { size: "10x12", sqft: 120, budget: "$240-$360", mid: "$360-$600", premium: "$600-$960" },
-    { size: "12x12", sqft: 144, budget: "$290-$430", mid: "$430-$720", premium: "$720-$1,150" },
-    { size: "15x15", sqft: 225, budget: "$450-$675", mid: "$675-$1,125", premium: "$1,125-$1,800" },
-    { size: "20x20", sqft: 400, budget: "$800-$1,200", mid: "$1,200-$2,000", premium: "$2,000-$3,200" },
-  ];
+  const tiers = (sqft: number) => ({
+    budget: tierRange(sqft, "budget"),
+    mid: tierRange(sqft, "standard"),
+    premium: tierRange(sqft, "premium"),
+  });
 
-  const sqftCosts = [
-    { sqft: "300 sq ft", budget: "$1,050-$1,350", mid: "$1,650-$2,100", premium: "$2,100-$2,700" },
-    { sqft: "500 sq ft", budget: "$1,750-$2,250", mid: "$2,750-$3,500", premium: "$3,500-$4,500" },
-    { sqft: "700 sq ft", budget: "$1,400-$2,100", mid: "$2,800-$3,500", premium: "$4,200-$5,600" },
-    { sqft: "1000 sq ft", budget: "$2,000-$3,000", mid: "$4,000-$6,000", premium: "$7,000-$9,000" },
-    { sqft: "1500 sq ft", budget: "$3,000-$4,500", mid: "$6,000-$9,000", premium: "$10,500-$13,500" },
-    { sqft: "2000 sq ft", budget: "$4,000-$6,000", mid: "$8,000-$12,000", premium: "$14,000-$18,000" },
-  ];
+  const roomCosts = [
+    { size: "10x10", sqft: 100 },
+    { size: "10x12", sqft: 120 },
+    { size: "12x12", sqft: 144 },
+    { size: "15x15", sqft: 225 },
+    { size: "20x20", sqft: 400 },
+  ].map((r) => ({ ...r, ...tiers(r.sqft) }));
+
+  const sqftCosts = [300, 500, 700, 1000, 1500, 2000].map((n) => ({
+    sqft: `${n} sq ft`,
+    ...tiers(n),
+  }));
 
   const retailerPrices = [
-    { name: "Lowe's", labor: "$0.50-$2.00/sq ft", total: "$3.50-$8.00/sq ft", note: "5-10% less than Home Depot", url: "https://www.lowes.com/l/floors/carpet" },
-    { name: "Home Depot", labor: "$0.60-$2.10/sq ft", total: "$4.00-$9.00/sq ft", note: "Starting at $0.49/sq ft promos", url: "https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m" },
-    { name: "Costco", labor: "$0.40-$1.50/sq ft", total: "$3.00-$7.00/sq ft", note: "Membership required, best value", url: "https://www.costco.com/carpet-flooring.html" },
-    { name: "Local Contractor", labor: "$0.50-$1.75/sq ft", total: "$3.25-$7.50/sq ft", note: "15-20% lower, varies by quality", url: "#comparison-tool" },
+    { name: "Lowe's", labor: "$0.50-$2.00/sq ft", total: `${retailerPerSqFt("lowes")}/sq ft`, note: "About 5% below Home Depot in our calculator", url: "https://www.lowes.com/l/floors/carpet" },
+    { name: "Home Depot", labor: "$0.60-$2.10/sq ft", total: `${retailerPerSqFt("home-depot")}/sq ft`, note: "Baseline retailer in our calculator", url: "https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m" },
+    { name: "Costco", labor: "$0.40-$1.50/sq ft", total: `${retailerPerSqFt("costco")}/sq ft`, note: "Membership required; about 15% below Home Depot", url: "https://www.costco.com/carpet-flooring.html" },
+    { name: "Local Contractor", labor: "$0.50-$1.75/sq ft", total: `${retailerPerSqFt("local")}/sq ft`, note: "About 20% below Home Depot; quotes vary by installer", url: "#comparison-tool" },
   ];
 
   const stairCosts = [
@@ -41,7 +44,7 @@ export const QuickCostReference = () => {
         <div className="flex items-center justify-center gap-2">
           <Badge variant="outline" className="text-xs">
             <Calendar className="h-3 w-3 mr-1" />
-            Prices Updated February 2026
+            Updated December 2026
           </Badge>
         </div>
         <h2 className="text-2xl md:text-3xl font-bold flex items-center justify-center gap-2">
@@ -63,9 +66,9 @@ export const QuickCostReference = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3 mb-4">
-            <h3 className="text-sm font-medium text-muted-foreground">How much does it cost to carpet a 10x12 room? $240-$960</h3>
-            <h3 className="text-sm font-medium text-muted-foreground">How much does it cost to carpet a 12x12 room? $290-$1,150</h3>
-            <h3 className="text-sm font-medium text-muted-foreground">How much to carpet a 20x20 room? $800-$3,200</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">How much does it cost to carpet a 10x12 room? {allTierRange(120)}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">How much does it cost to carpet a 12x12 room? {allTierRange(144)}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">How much to carpet a 20x20 room? {allTierRange(400)}</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -104,9 +107,9 @@ export const QuickCostReference = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3 mb-4">
-            <h3 className="text-sm font-medium text-muted-foreground">700 sq ft carpet cost? $1,400-$5,600</h3>
-            <h3 className="text-sm font-medium text-muted-foreground">1000 sq ft carpet cost? $2,000-$9,000</h3>
-            <h3 className="text-sm font-medium text-muted-foreground">How much to carpet 2000 square feet? $4,000-$18,000</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">700 sq ft carpet cost? {allTierRange(700)}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">1000 sq ft carpet cost? {allTierRange(1000)}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">How much to carpet 2000 square feet? {allTierRange(2000)}</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

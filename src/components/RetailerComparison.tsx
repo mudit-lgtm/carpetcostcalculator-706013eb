@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { retailerPerSqFt } from "@/lib/figures";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, TrendingDown, Clock, ExternalLink, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ const retailers = [
       "Free in-home estimates"
     ],
     installationCost: "$0.50-$2.00/sq ft",
-    totalCost: "$3.50-$8.00/sq ft",
+    totalCost: `${retailerPerSqFt("lowes")}/sq ft`,
     rating: 4.3,
     specialty: "Best Value & Service",
     url: "https://www.lowes.com/l/floors/carpet"
@@ -33,7 +34,7 @@ const retailers = [
       "$0.49/sq ft promos"
     ],
     installationCost: "$0.60-$2.10/sq ft",
-    totalCost: "$4.00-$9.00/sq ft",
+    totalCost: `${retailerPerSqFt("home-depot")}/sq ft`,
     rating: 4.2,
     specialty: "DIY Friendly Options",
     url: "https://www.homedepot.com/b/Flooring-Carpet/N-5yc1vZaq7m"
@@ -50,7 +51,7 @@ const retailers = [
       "Free furniture moving"
     ],
     installationCost: "$0.40-$1.50/sq ft",
-    totalCost: "$3.00-$7.00/sq ft",
+    totalCost: `${retailerPerSqFt("costco")}/sq ft`,
     rating: 4.5,
     specialty: "Best for Members",
     url: "https://www.costco.com/carpet-flooring.html"
@@ -67,7 +68,7 @@ const retailers = [
       "Often best pricing"
     ],
     installationCost: "$0.50-$1.75/sq ft",
-    totalCost: "$3.25-$7.50/sq ft",
+    totalCost: `${retailerPerSqFt("local")}/sq ft`,
     rating: 4.4,
     specialty: "Custom Solutions",
     url: "#comparison-tool"
@@ -95,7 +96,7 @@ export const RetailerComparison = () => {
       <div className="text-center space-y-3">
         <Badge variant="outline" className="text-xs">
           <Calendar className="h-3 w-3 mr-1" />
-          Prices Updated February 2026
+          Updated December 2026
         </Badge>
         <h2 className="text-2xl md:text-3xl font-bold">Carpet Installation Cost Comparison 2026</h2>
         <h3 className="text-lg text-muted-foreground">Lowe's vs Home Depot vs Costco Prices</h3>
