@@ -1,3 +1,4 @@
+import { allTierRange } from "@/lib/figures";
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -144,9 +145,9 @@ export const MultiRoomCalculator = ({ mode = "multi" }: MultiRoomCalculatorProps
           
           {/* Quick whole-house cost reference */}
           <div className="flex flex-wrap justify-center gap-2 mb-3">
-            <span className="text-xs px-2 py-1 bg-primary/10 rounded">700 sq ft: $1,400-$5,600</span>
-            <span className="text-xs px-2 py-1 bg-primary/10 rounded">1000 sq ft: $2,000-$9,000</span>
-            <span className="text-xs px-2 py-1 bg-primary/10 rounded font-semibold">2000 sq ft: $4,000-$18,000</span>
+            <span className="text-xs px-2 py-1 bg-primary/10 rounded">700 sq ft: {allTierRange(700)}</span>
+            <span className="text-xs px-2 py-1 bg-primary/10 rounded">1000 sq ft: {allTierRange(1000)}</span>
+            <span className="text-xs px-2 py-1 bg-primary/10 rounded font-semibold">2000 sq ft: {allTierRange(2000)}</span>
           </div>
           
           <CardDescription>

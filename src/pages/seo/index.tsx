@@ -19,7 +19,7 @@ const HOWTO_CALCULATOR = {
   steps: [
     { name: "Measure your room", text: "Measure length × width in feet for each room. Round up to the nearest foot." },
     { name: "Add 10% waste", text: "Multiply total sq ft by 1.10 to cover seams, pattern matching and trimming." },
-    { name: "Pick a quality tier", text: "Budget polyester $3.50-$5/sq ft installed, Standard nylon $5-$7, Premium wool $7-$9 — all-in including pad and labor." },
+    { name: "Pick a quality tier", text: "Budget $3.25-$4.81/sq ft installed, Standard $4.81-$7.72, Premium $7.72-$13.26 — all-in including pad, labor and 10% waste." },
     { name: "Add stairs separately", text: "If applicable, add $20-$70 per stair step on top of the room total." },
     { name: "Add removal cost", text: "Old carpet removal adds $0.25-$0.50/sq ft plus $50-$150 disposal haul-away." },
   ],
@@ -36,30 +36,26 @@ export const CommercialPage = () => {
       <p className="text-base md:text-lg text-muted-foreground mt-2">Estimate <Highlight>commercial carpet installation cost</Highlight> for offices, retail, churches, gyms and hospitality — glue-down broadloom or carpet tile.</p>
       <div className="mt-6"><CommercialCalculator /></div>
       <InstantAnswer>
-        Commercial carpet installation costs <Highlight>$2.50-$7.00 per square foot installed</Highlight> in 2026 — offices $3.50-$5.50, retail/churches $2.50-$4.50, hospitality $5.00-$7.00. Carpet tile runs $3-$6/sq ft installed; broadloom $2.50-$5.50.
+        Commercial carpet installation costs <Highlight>$2.25-$6.23 per square foot installed</Highlight> in 2026 — carpet tile $2.85-$6.23, broadloom $2.25-$5.05, using our calculator's national-average assumptions.
       </InstantAnswer>
       <ProseBlock>
         <h2>Commercial vs residential carpet pricing</h2>
         <ResponsiveTable>
-          <thead><tr><th>Space</th><th>$/sq ft installed</th><th>Typical spec</th></tr></thead>
+          <thead><tr><th>Type</th><th>Installed $/sq ft</th><th>Typical use</th></tr></thead>
           <tbody>
-            <tr><td>Office (open plan)</td><td>$3.50-$5.50</td><td>Carpet tile, 26-32 oz nylon</td></tr>
-            <tr><td>Retail store</td><td>$2.50-$4.50</td><td>Glue-down broadloom, olefin/nylon</td></tr>
-            <tr><td>Church / school</td><td>$3.00-$5.00</td><td>Direct glue, 28 oz nylon</td></tr>
-            <tr><td>Hospitality / lobby</td><td>$5.00-$7.00</td><td>Patterned broadloom, wool blend</td></tr>
-            <tr><td>Gym / fitness</td><td>$3.00-$5.00</td><td>Solution-dyed olefin tile</td></tr>
+            <tr><td>Carpet tile</td><td>$2.85-$6.23</td><td>Open-plan offices, gyms, areas that change layout</td></tr>
+            <tr><td>Broadloom (glue-down)</td><td>$2.25-$5.05</td><td>Retail, churches, schools, large continuous floors</td></tr>
           </tbody>
         </ResponsiveTable>
         <p>Need residential pricing instead? Use our <InternalLink to="/">carpet installation cost calculator</InternalLink> or the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>. </p>
 
         <h2>Carpet tile installation cost</h2>
-        <p><Highlight>Carpet tile installation cost</Highlight> is $3.00-$6.00 per sq ft installed for most commercial jobs: tiles $2.00-$4.50 per sq ft plus $1.00-$1.50 per sq ft for adhesive and labor. Tiles waste less (about 3-5% vs 10% for broadloom) and single tiles can be swapped when damaged.</p>
+        <p><Highlight>Carpet tile installation cost</Highlight> is $2.85-$6.23 per sq ft installed: tiles $2.00-$4.50 per sq ft (with about 5% overage) plus $0.75-$1.50 per sq ft for adhesive and labor. Tiles waste less (about 5% vs 10% for broadloom) and single tiles can be swapped when damaged.</p>
         <ResponsiveTable>
-          <thead><tr><th>Carpet tile grade</th><th>Tile $/sq ft</th><th>Installed $/sq ft</th><th>5,000 sq ft office</th></tr></thead>
+          <thead><tr><th>Type</th><th>Material $/sq ft</th><th>Labor $/sq ft</th><th>Installed $/sq ft</th><th>5,000 sq ft office</th></tr></thead>
           <tbody>
-            <tr><td>Entry contract (20-22 oz)</td><td>$2.00-$2.75</td><td>$3.00-$4.00</td><td>$15,000-$20,000</td></tr>
-            <tr><td>Mid-grade (24-28 oz nylon)</td><td>$2.75-$3.75</td><td>$4.00-$5.00</td><td>$20,000-$25,000</td></tr>
-            <tr><td>Premium (30+ oz, cushion back)</td><td>$3.75-$4.50</td><td>$5.00-$6.00</td><td>$25,000-$30,000</td></tr>
+            <tr><td>Carpet tile</td><td>$2.00-$4.50</td><td>$0.75-$1.50</td><td>$2.85-$6.23</td><td>$14,250-$31,125</td></tr>
+            <tr><td>Broadloom</td><td>$1.50-$3.50</td><td>$0.60-$1.20</td><td>$2.25-$5.05</td><td>$11,250-$25,250</td></tr>
           </tbody>
         </ResponsiveTable>
       </ProseBlock>
@@ -117,14 +113,14 @@ export const CarpetVsHardwoodPage = () => {
       <div className="mt-6"><FlagshipCalculator preset="compare" /></div>
       <WorkedExample scenario="compare" />
       <InstantAnswer>
-        Carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is usually far cheaper up front, but hardwood lasts several times longer and can be refinished instead of replaced.
+        Carpet costs <Highlight>$3.25-$13.26/sq ft installed</Highlight>; hardwood costs <Highlight>$8-$25/sq ft installed</Highlight>. Carpet is usually far cheaper up front, but hardwood lasts several times longer and can be refinished instead of replaced.
       </InstantAnswer>
       <ProseBlock>
         <h2>Cost comparison at a glance</h2>
         <ResponsiveTable>
           <thead><tr><th>Factor</th><th>Carpet</th><th>Hardwood</th></tr></thead>
           <tbody>
-            <tr><td>Installed cost</td><td>$3.50-$11/sq ft</td><td>$8-$25/sq ft</td></tr>
+            <tr><td>Installed cost</td><td>$3.25-$13.26/sq ft</td><td>$8-$25/sq ft</td></tr>
             <tr><td>Lifespan</td><td>7-12 years</td><td>25-100 years</td></tr>
             <tr><td>Buyer preference in living areas</td><td>Often lower</td><td>Often higher</td></tr>
             <tr><td>Best for</td><td>Bedrooms, basements, stairs</td><td>Living, dining, entry</td></tr>
@@ -262,19 +258,19 @@ export const CalculatorPage = () => {
       <div className="mt-6"><FlagshipCalculator /></div>
       <WorkedExample scenario="standard" />
       <InstantAnswer>
-        Carpet installation costs <Highlight>$3.50-$11.00 per square foot installed</Highlight> in 2026 across the United States, including carpet, padding and pro labor. A 12×12 room costs $500-$1,300; a 1,500 sq ft home costs $5,250-$13,500 installed.
+        Carpet installation costs <Highlight>$3.25-$13.26 per square foot installed</Highlight> in 2026 across the United States, including carpet, padding and pro labor. A 12×12 room costs $692-$1,112; a 1,500 sq ft home costs $5,250-$13,500 installed.
       </InstantAnswer>
       <ProseBlock>
         <h2>2026 carpet installation cost — at a glance</h2>
         <ResponsiveTable>
           <thead><tr><th>Room size</th><th>Budget</th><th>Standard</th><th>Premium</th></tr></thead>
           <tbody>
-            <tr><td>10×12 (120 sq ft)</td><td>$420-$600</td><td>$600-$840</td><td>$840-$1,080</td></tr>
-            <tr><td>12×12 (144 sq ft)</td><td>$500-$720</td><td>$720-$1,000</td><td>$1,000-$1,300</td></tr>
-            <tr><td>15×15 (225 sq ft)</td><td>$790-$1,125</td><td>$1,125-$1,575</td><td>$1,575-$2,030</td></tr>
-            <tr><td>20×20 (400 sq ft)</td><td>$1,400-$2,000</td><td>$2,000-$2,800</td><td>$2,800-$3,600</td></tr>
-            <tr><td>Whole house 1,500 sq ft</td><td>$5,250-$7,500</td><td>$7,500-$10,500</td><td>$10,500-$13,500</td></tr>
-            <tr><td>13 stairs</td><td>$260-$390</td><td>$455-$715</td><td>$780-$910</td></tr>
+            <tr><td>10×12 (120 sq ft)</td><td>$389-$577</td><td>$577-$927</td><td>$927-$1,591</td></tr>
+            <tr><td>12×12 (144 sq ft)</td><td>$467-$692</td><td>$692-$1,112</td><td>$1,112-$1,909</td></tr>
+            <tr><td>15×15 (225 sq ft)</td><td>$730-$1,082</td><td>$1,082-$1,737</td><td>$1,737-$2,982</td></tr>
+            <tr><td>20×20 (400 sq ft)</td><td>$1,298-$1,923</td><td>$1,923-$3,089</td><td>$3,089-$5,302</td></tr>
+            <tr><td>Whole house 1,500 sq ft</td><td>$4,868-$7,211</td><td>$7,211-$11,583</td><td>$11,583-$19,883</td></tr>
+            <tr><td>13 stairs</td><td colSpan={3}>$260-$910 ($20-$70 per step; priced per step, not by tier)</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
@@ -319,12 +315,11 @@ export const CalculatorPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Region</th><th>Labor $/sq ft</th><th>All-in installed</th></tr></thead>
           <tbody>
-            <tr><td>Northeast (NY, MA, NJ, CT)</td><td>$0.75-$2.50</td><td>$4.00-$11.00</td></tr>
-            <tr><td>West Coast (CA, WA, OR)</td><td>$0.80-$2.50</td><td>$4.20-$11.00</td></tr>
-            <tr><td>Midwest (OH, IL, MI, IN)</td><td>$0.45-$1.75</td><td>$3.30-$8.00</td></tr>
-            <tr><td>South (TX, FL, GA, NC)</td><td>$0.50-$1.85</td><td>$3.50-$8.50</td></tr>
-            <tr><td>Mountain (CO, AZ, UT, NV)</td><td>$0.55-$1.90</td><td>$3.60-$9.00</td></tr>
-            <tr><td>Hawaii & Alaska</td><td>$1.20-$3.50</td><td>$5.50-$13.00</td></tr>
+            <tr><td>Northeast (NY, MA, NJ, CT)</td><td>$0.63-$2.50</td><td>$3.44-$14.03</td></tr>
+            <tr><td>West Coast (CA, WA, OR)</td><td>$0.60-$2.40</td><td>$3.41-$13.92</td></tr>
+            <tr><td>Midwest (OH, IL, MI, IN)</td><td>$0.45-$1.80</td><td>$3.25-$13.26</td></tr>
+            <tr><td>Southeast (TX, FL, GA, NC)</td><td>$0.50-$2.00</td><td>$3.30-$13.48</td></tr>
+            <tr><td>Mountain West (CO, AZ, UT, NV)</td><td>$0.55-$2.20</td><td>$3.36-$13.70</td></tr>
           </tbody>
         </ResponsiveTable>
 
@@ -602,10 +597,10 @@ export const LowesVsHomeDepotPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Retailer</th><th>Labor $/sq ft</th><th>All-in installed</th><th>Promo floor</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$3.30-$8.55</td><td>$99 whole-home</td></tr>
-            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$3.50-$8.85</td><td>$159 whole-home</td></tr>
-            <tr><td>Costco (member)</td><td>$0.45-$1.80</td><td>$3.20-$8.20</td><td>Shaw exclusive</td></tr>
-            <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.80-$11.00</td><td>Negotiable</td></tr>
+            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>$99 whole-home</td></tr>
+            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$4.81-$7.72</td><td>$159 whole-home</td></tr>
+            <tr><td>Costco (member)</td><td>$0.45-$1.80</td><td>$4.09-$6.56</td><td>Shaw exclusive</td></tr>
+            <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.85-$6.18</td><td>Negotiable</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
@@ -684,7 +679,7 @@ export const LowesPage = () => {
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Lowe's charges $0.50-$2.00 per sq ft</Highlight> for carpet installation labor in 2026. Get an instant all-in installed estimate below.</p>
       <InstantAnswer>
-        Lowe's carpet installation costs <Highlight>$3.30-$8.55 per square foot installed</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
+        Lowe's carpet installation costs <Highlight>$4.57-$7.34 per square foot installed (standard carpet)</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
       </InstantAnswer>
       <ProseBlock>
         <h2>Lowe's carpet install — 2026 line-item pricing</h2>
@@ -759,20 +754,20 @@ export const CostPerSqFtPage = () => {
   return (
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Carpet installation cost per square foot</Highlight> is $0.50-$2.00 for labor and $3.50-$11.00 installed with carpet and pad. Enter your room below, then compare budget, standard and premium tiers.</p>
+      <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Carpet installation cost per square foot</Highlight> is $0.50-$2.00 for labor and $3.25-$13.26 installed with carpet and pad. Enter your room below, then compare budget, standard and premium tiers.</p>
       <div className="mt-6"><FlagshipCalculator preset="perSqFt" /></div>
       <WorkedExample scenario="perSqFt" />
       <InstantAnswer>
-        Carpet installation costs <Highlight>$0.50-$2.00 per sq ft for labor only</Highlight> in 2026. Fully installed (carpet + pad + labor) averages <Highlight>$3.50-$11.00 per sq ft</Highlight> across the US. Big-box retailers (Lowe's, Home Depot) are typically 10-30% cheaper than independent installers.
+        Carpet installation costs <Highlight>$0.50-$2.00 per sq ft for labor only</Highlight> in 2026. Fully installed (carpet + pad + labor) averages <Highlight>$3.25-$13.26 per sq ft</Highlight> across the US. Big-box retailers (Lowe's, Home Depot) are typically 10-30% cheaper than independent installers.
       </InstantAnswer>
       <ProseBlock>
         <h2>Carpet price per square foot by carpet tier</h2>
         <ResponsiveTable>
-          <thead><tr><th>Tier</th><th>Carpet $/sq ft</th><th>Pad + labor $/sq ft</th><th>Installed $/sq ft</th><th>12x12 room</th></tr></thead>
+          <thead><tr><th>Tier</th><th>Carpet material $/sq ft</th><th>Installed $/sq ft</th><th>12x12 room</th></tr></thead>
           <tbody>
-            <tr><td>Budget (polyester / olefin)</td><td>$1.00-$2.50</td><td>$1.30-$2.50</td><td>$3.50-$5.00</td><td>$500-$720</td></tr>
-            <tr><td>Standard (nylon / Triexta)</td><td>$2.50-$4.50</td><td>$1.80-$3.00</td><td>$5.00-$7.50</td><td>$720-$1,080</td></tr>
-            <tr><td>Premium (wool / high-density nylon)</td><td>$4.50-$7.00</td><td>$2.50-$4.00</td><td>$7.50-$11.00</td><td>$1,080-$1,580</td></tr>
+            <tr><td>Budget (polyester / olefin)</td><td>$2.00-$3.00</td><td>$3.25-$4.81</td><td>$467-$692</td></tr>
+            <tr><td>Standard (nylon / Triexta)</td><td>$3.00-$5.00</td><td>$4.81-$7.72</td><td>$692-$1,112</td></tr>
+            <tr><td>Premium (wool / high-density nylon)</td><td>$5.00-$9.00</td><td>$7.72-$13.26</td><td>$1,112-$1,909</td></tr>
           </tbody>
         </ResponsiveTable>
 
@@ -780,18 +775,17 @@ export const CostPerSqFtPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Region</th><th>Labor $/sq ft</th><th>All-in installed</th></tr></thead>
           <tbody>
-            <tr><td>Northeast (NY, MA, NJ, CT, PA)</td><td>$0.75-$2.50</td><td>$4.00-$11.00</td></tr>
-            <tr><td>West Coast (CA, WA, OR)</td><td>$0.80-$2.50</td><td>$4.20-$11.00</td></tr>
-            <tr><td>Midwest (OH, IL, MI, IN, WI)</td><td>$0.45-$1.75</td><td>$3.30-$8.00</td></tr>
-            <tr><td>South (TX, FL, GA, NC, TN)</td><td>$0.50-$1.85</td><td>$3.50-$8.50</td></tr>
-            <tr><td>Mountain (CO, AZ, UT, NV)</td><td>$0.55-$1.90</td><td>$3.60-$9.00</td></tr>
-            <tr><td>Hawaii & Alaska</td><td>$1.20-$3.50</td><td>$5.50-$13.00</td></tr>
+            <tr><td>Northeast (NY, MA, NJ, CT, PA)</td><td>$0.63-$2.50</td><td>$3.44-$14.03</td></tr>
+            <tr><td>West Coast (CA, WA, OR)</td><td>$0.60-$2.40</td><td>$3.41-$13.92</td></tr>
+            <tr><td>Midwest (OH, IL, MI, IN, WI)</td><td>$0.45-$1.80</td><td>$3.25-$13.26</td></tr>
+            <tr><td>Southeast (TX, FL, GA, NC, TN)</td><td>$0.50-$2.00</td><td>$3.30-$13.48</td></tr>
+            <tr><td>Mountain West (CO, AZ, UT, NV)</td><td>$0.55-$2.20</td><td>$3.36-$13.70</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
 
         <h2>Labor cost vs fully installed cost — what's the difference?</h2>
-        <p><Highlight>Labor-only pricing</Highlight> ($0.50-$2.00/sq ft) covers just the install crew's time — tearing up old carpet, installing pad, stretching new carpet, trimming and seaming. <Highlight>Fully installed pricing</Highlight> ($3.50-$11/sq ft) includes the carpet itself, the pad, labor, and typically old carpet removal.</p>
+        <p><Highlight>Labor-only pricing</Highlight> ($0.50-$2.00/sq ft) covers just the install crew's time — tearing up old carpet, installing pad, stretching new carpet, trimming and seaming. <Highlight>Fully installed pricing</Highlight> ($3.25-$13.26/sq ft) includes the carpet itself, the pad, labor, and typically old carpet removal.</p>
 
         <h2>Carpet cost per square foot by fiber type</h2>
         <ResponsiveTable>
@@ -816,17 +810,16 @@ export const CostPerSqFtPage = () => {
         </ul>
 
         <h2>Has carpet cost gone up in 2026?</h2>
-        <p>Yes. <Highlight>Carpet material costs rose 4-6% in 2026</Highlight> driven by polypropylene and nylon yarn pricing. Labor rose 3-5% in line with overall flooring installer wages (per <a href="https://www.bls.gov/ooh/construction-and-extraction/flooring-installers-and-tile-and-stone-setters.htm" target="_blank" rel="noopener nofollow">US Bureau of Labor Statistics</a>). The 2026 national average <Highlight>$/sq ft installed is about 4-5% higher than 2025</Highlight>.</p>
+        <p>Prices move with yarn and petrochemical costs, installer wages and regional demand, so quotes can change from one season to the next. We do not publish a year-over-year percentage because we do not track one; for labor trends see the <a href="https://www.bls.gov/ooh/construction-and-extraction/flooring-installers-and-tile-and-stone-setters.htm" target="_blank" rel="noopener nofollow">US Bureau of Labor Statistics</a> flooring installer data, and always confirm current pricing with a written local quote.</p>
 
         <h2>Big-box vs independent installer per sq ft</h2>
         <ResponsiveTable>
           <thead><tr><th>Source</th><th>Labor $/sq ft</th><th>All-in installed</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$3.30-$8.55</td><td>STAINMASTER, $99 promos</td></tr>
-            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$3.50-$8.85</td><td>LifeProof, lifetime warranty</td></tr>
-            <tr><td>Costco</td><td>$0.45-$1.80</td><td>$3.20-$8.20</td><td>Members, Shaw exclusive</td></tr>
-            <tr><td>Empire Today</td><td>$0.70-$2.20</td><td>$4.00-$10.00</td><td>Next-day install</td></tr>
-            <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.80-$11.00</td><td>Custom jobs, BYO carpet</td></tr>
+            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>STAINMASTER, $99 promos</td></tr>
+            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$4.81-$7.72</td><td>LifeProof, lifetime warranty</td></tr>
+            <tr><td>Costco</td><td>$0.45-$1.80</td><td>$4.09-$6.56</td><td>Members, Shaw exclusive</td></tr>
+            <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.85-$6.18</td><td>Custom jobs, BYO carpet</td></tr>
           </tbody>
         </ResponsiveTable>
 
@@ -870,9 +863,7 @@ export const CheapInstallPage = () => {
           <tbody>
             <tr><td>Lowe's</td><td>$99 whole-home install</td><td>Memorial Day, July 4th, Labor Day, Black Friday</td></tr>
             <tr><td>Home Depot</td><td>$159 whole-home install</td><td>Spring Pro event, holiday weeks</td></tr>
-            <tr><td>Empire Today</td><td>50% off install</td><td>Year-round rotating</td></tr>
             <tr><td>Costco</td><td>Member Shaw deals</td><td>Quarterly</td></tr>
-            <tr><td>50 Floor</td><td>$399 / 3 rooms</td><td>Year-round rotating</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
@@ -1041,11 +1032,11 @@ export const ReplaceCarpetPage = () => {
   return (
     <SeoPageShell route={r} faq={r.aeo} howTo={HOWTO_CALCULATOR}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">Replacing carpet costs <Highlight>$3.50-$11/sq ft installed</Highlight> in 2026 including removal, disposal and new install. Free <Highlight>carpet replacement cost calculator</Highlight> below.</p>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">Replacing carpet costs <Highlight>$3.25-$13.26/sq ft installed</Highlight> in 2026 including removal, disposal and new install. Free <Highlight>carpet replacement cost calculator</Highlight> below.</p>
       <div className="mt-6"><FlagshipCalculator preset="replacement" /></div>
       <WorkedExample scenario="replacement" />
       <InstantAnswer>
-        Replacing carpet costs <Highlight>$3.50-$11.00/sq ft installed</Highlight> in 2026, including old carpet removal ($0.25-$0.50/sq ft), disposal ($50-$150 haul-away), new 6-8 lb pad, new carpet, and labor. A 12×12 room costs $540-$1,374 to replace; a 1,500 sq ft home costs $5,675-$14,400.
+        Replacing carpet costs <Highlight>$3.25-$13.26/sq ft installed</Highlight> in 2026, including old carpet removal ($0.25-$0.50/sq ft), disposal ($50-$150 haul-away), new 6-8 lb pad, new carpet, and labor. A 12×12 room costs $540-$1,374 to replace; a 1,500 sq ft home costs $5,675-$14,400.
       </InstantAnswer>
       <ProseBlock>
         <h2>Carpet replacement cost breakdown (2026)</h2>
@@ -1135,18 +1126,18 @@ export const WholeHousePage = () => {
       <div className="mt-6"><MultiRoomCalculator mode="whole-house" /></div>
       <WorkedExample scenario="wholeHouse" />
       <InstantAnswer>
-        Carpeting a <Highlight>1,500 sq ft house costs $5,250-$13,500</Highlight>, a <Highlight>2,000 sq ft house costs $7,000-$18,000</Highlight>, and a <Highlight>2,500 sq ft house costs $8,750-$22,500</Highlight> fully installed in 2026, including carpet, padding and pro labor across all rooms.
+        Carpeting a <Highlight>1,500 sq ft house costs $7,211-$11,583</Highlight>, a <Highlight>2,000 sq ft house costs $9,614-$15,444</Highlight>, and a <Highlight>2,500 sq ft house costs $12,018-$19,305</Highlight> with standard carpet fully installed in 2026, including carpet, padding and pro labor across all rooms.
       </InstantAnswer>
       <ProseBlock>
         <h2>Whole-house carpet cost by size (2026 US averages)</h2>
         <ResponsiveTable>
           <thead><tr><th>House size</th><th>Budget</th><th>Standard</th><th>Premium</th></tr></thead>
           <tbody>
-            <tr><td>1,000 sq ft</td><td>$3,500</td><td>$5,500</td><td>$9,000</td></tr>
-            <tr><td>1,500 sq ft</td><td>$5,250</td><td>$8,250</td><td>$13,500</td></tr>
-            <tr><td>2,000 sq ft</td><td>$7,000</td><td>$11,000</td><td>$18,000</td></tr>
-            <tr><td>2,500 sq ft</td><td>$8,750</td><td>$13,750</td><td>$22,500</td></tr>
-            <tr><td>3,000 sq ft</td><td>$10,500</td><td>$16,500</td><td>$27,000</td></tr>
+            <tr><td>1,000 sq ft</td><td>$3,245-$4,807</td><td>$4,807-$7,722</td><td>$7,722-$13,255</td></tr>
+            <tr><td>1,500 sq ft</td><td>$4,868-$7,211</td><td>$7,211-$11,583</td><td>$11,583-$19,883</td></tr>
+            <tr><td>2,000 sq ft</td><td>$6,490-$9,614</td><td>$9,614-$15,444</td><td>$15,444-$26,510</td></tr>
+            <tr><td>2,500 sq ft</td><td>$8,113-$12,018</td><td>$12,018-$19,305</td><td>$19,305-$33,138</td></tr>
+            <tr><td>3,000 sq ft</td><td>$9,735-$14,421</td><td>$14,421-$23,166</td><td>$23,166-$39,765</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
@@ -1217,7 +1208,7 @@ export const MultiRoomPage = () => {
       <div className="mt-6"><MultiRoomCalculator /></div>
       <WorkedExample scenario="multiRoom" />
       <InstantAnswer>
-        For multiple rooms, add each room's sq ft (length × width), add <Highlight>10% per room for waste</Highlight>, then multiply by your all-in $/sq ft tier — Budget $3.50, Standard $5.50, Premium $9.00. Add $20-$70 per stair step separately.
+        For multiple rooms, add each room's sq ft (length × width), add <Highlight>10% per room for waste</Highlight>, then multiply by your all-in $/sq ft tier — Budget $3.25-$4.81, Standard $4.81-$7.72, Premium $7.72-$13.26. Add $20-$70 per stair step separately.
       </InstantAnswer>
       <ProseBlock>
         <h2>How to calculate carpet for multiple rooms</h2>
@@ -1225,7 +1216,7 @@ export const MultiRoomPage = () => {
           <li>Measure each room's length × width in feet.</li>
           <li>Add 10% to each room individually for waste, seams and pattern matching.</li>
           <li>Add all rooms together to get total carpet sq ft to order.</li>
-          <li>Multiply by your $/sq ft tier (Budget $3.50, Standard $5.50, Premium $9.00 all-in).</li>
+          <li>Multiply by your $/sq ft tier (Budget $3.25-$4.81, Standard $4.81-$7.72, Premium $7.72-$13.26 all-in).</li>
           <li>Add $20-$70 per stair step using the <InternalLink to="/stair-carpet-calculator/">stair carpet calculator</InternalLink>.</li>
           <li>Add $0.25-$0.50/sq ft + $50-$150 disposal for old carpet removal.</li>
         </ol>
@@ -1261,10 +1252,10 @@ export const MultiRoomPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Total carpeted sq ft</th><th>Budget</th><th>Standard</th><th>Premium</th></tr></thead>
           <tbody>
-            <tr><td>500 sq ft (2 bedrooms + hallway)</td><td>$1,750</td><td>$2,750</td><td>$4,500</td></tr>
-            <tr><td>750 sq ft (3 bedrooms + hallway)</td><td>$2,625</td><td>$4,125</td><td>$6,750</td></tr>
-            <tr><td>1,000 sq ft (4 bedrooms + hallway)</td><td>$3,500</td><td>$5,500</td><td>$9,000</td></tr>
-            <tr><td>1,500 sq ft (full upstairs + basement)</td><td>$5,250</td><td>$8,250</td><td>$13,500</td></tr>
+            <tr><td>500 sq ft (2 bedrooms + hallway)</td><td>$1,623-$2,404</td><td>$2,404-$3,861</td><td>$3,861-$6,628</td></tr>
+            <tr><td>750 sq ft (3 bedrooms + hallway)</td><td>$2,434-$3,605</td><td>$3,605-$5,792</td><td>$5,792-$9,941</td></tr>
+            <tr><td>1,000 sq ft (4 bedrooms + hallway)</td><td>$3,245-$4,807</td><td>$4,807-$7,722</td><td>$7,722-$13,255</td></tr>
+            <tr><td>1,500 sq ft (full upstairs + basement)</td><td>$4,868-$7,211</td><td>$7,211-$11,583</td><td>$11,583-$19,883</td></tr>
           </tbody>
         </ResponsiveTable>
 
@@ -1296,18 +1287,16 @@ export const RetailersPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Retailer</th><th>Avg installed $/sq ft</th><th>Warranty</th><th>Speed</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$3.30-$8.55</td><td>1-year install</td><td>10-21 days</td><td>STAINMASTER, $99 promos</td></tr>
-            <tr><td>Home Depot</td><td>$3.50-$8.85</td><td>Lifetime (LifeProof)</td><td>7-14 days</td><td>LifeProof, lifetime warranty</td></tr>
-            <tr><td>Costco</td><td>$3.20-$8.20</td><td>2-year install</td><td>14-21 days</td><td>Members, Shaw deals</td></tr>
-            <tr><td>Empire Today</td><td>$4.00-$10.00</td><td>1-year install</td><td>Next day</td><td>Speed, in-home shopping</td></tr>
-            <tr><td>50 Floor</td><td>$3.80-$9.50</td><td>1-year install</td><td>3-7 days</td><td>3-room $399 promos</td></tr>
-            <tr><td>Local independent</td><td>$3.80-$11.00</td><td>1-2 year install</td><td>Negotiable</td><td>Custom, BYO carpet</td></tr>
+            <tr><td>Lowe's</td><td>$4.57-$7.34</td><td>1-year install</td><td>10-21 days</td><td>STAINMASTER, $99 promos</td></tr>
+            <tr><td>Home Depot</td><td>$4.81-$7.72</td><td>Lifetime (LifeProof)</td><td>7-14 days</td><td>LifeProof, lifetime warranty</td></tr>
+            <tr><td>Costco</td><td>$4.09-$6.56</td><td>2-year install</td><td>14-21 days</td><td>Members, Shaw deals</td></tr>
+            <tr><td>Local independent</td><td>$3.85-$6.18</td><td>1-2 year install</td><td>Negotiable</td><td>Custom, BYO carpet</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
 
         <h2>How much does Home Depot charge to install carpet?</h2>
-        <p>Home Depot charges about <Highlight>$0.60-$2.10 per sq ft</Highlight> for carpet installation labor, or $3.50-$8.85 per sq ft installed with carpet and pad. A 12x12 room typically comes to $504-$1,274. Install promotions can cut the labor charge on qualifying carpet, but pad, removal and stairs are usually billed separately.</p>
+        <p>Home Depot charges about <Highlight>$0.60-$2.10 per sq ft</Highlight> for carpet installation labor, or $4.81-$7.72 per sq ft installed with standard carpet and pad. A 12x12 room comes to about $692-$1,112 at standard quality. Install promotions can cut the labor charge on qualifying carpet, but pad, removal and stairs are usually billed separately.</p>
 
         <h2>Promo example: "3 rooms of carpet for $399"</h2>
         <p>Regional chains such as 50 Floor advertise bundles like <Highlight>3 rooms of carpet for $399</Highlight>. These offers usually cap each room (often around 12x12), restrict you to entry-level carpet and add charges for pad upgrades, old carpet removal, furniture moving and stairs. Compare the final installed total against a standard per-square-foot quote from the table above before you sign.</p>

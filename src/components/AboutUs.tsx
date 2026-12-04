@@ -49,7 +49,7 @@ export const AboutUs = () => {
         <div className="text-center mt-8">
           <p className="text-muted-foreground">
             Our free tool provides accurate estimates based on real market data from major retailers and regional pricing variations. 
-            <span className="text-primary font-medium"> Updated for 2025 pricing trends!</span>
+            <span className="text-primary font-medium"> Updated for 2026 pricing.</span>
           </p>
         </div>
       </div>

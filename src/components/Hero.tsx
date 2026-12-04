@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Calculator, TrendingUp, Users, Timer, ShieldCheck, Star } from "lucide-react";
+import { Calculator, TrendingUp, Users, Timer, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export const Hero = () => {
@@ -14,9 +14,7 @@ export const Hero = () => {
       <div className="container mx-auto max-w-4xl text-center relative z-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-background border border-border shadow-sm text-xs font-medium mb-5">
           <ShieldCheck className="h-3.5 w-3.5 text-success" />
-          <span>Independent · Updated March 2026</span>
-          <span className="text-border">|</span>
-          <span className="flex items-center gap-0.5"><Star className="h-3 w-3 fill-warning text-warning" />4.8 from 3,247 users</span>
+          <span>Independent · Free · No signup</span>
         </div>
 
         <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-foreground">
@@ -61,12 +59,12 @@ export const Hero = () => {
         <div className="grid grid-cols-3 gap-2 md:gap-4 mt-8 pt-8 border-t border-border/60 max-w-2xl mx-auto">
           <div>
             <Users className="h-5 w-5 text-primary mx-auto mb-1.5" />
-            <div className="text-xl md:text-2xl font-display font-bold text-foreground">50K+</div>
-            <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">Estimates run</div>
+            <div className="text-xl md:text-2xl font-display font-bold text-foreground">5</div>
+            <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">Retailers compared</div>
           </div>
           <div>
             <TrendingUp className="h-5 w-5 text-success mx-auto mb-1.5" />
-            <div className="text-xl md:text-2xl font-display font-bold text-foreground">$3.50–$11</div>
+            <div className="text-xl md:text-2xl font-display font-bold text-foreground">$3.25–$13.26</div>
             <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">Per sq ft, all-in</div>
           </div>
           <div>
