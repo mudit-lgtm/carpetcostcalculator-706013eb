@@ -8,7 +8,7 @@ import { CookieConsent } from "./components/CookieConsent";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import {
-  StairsPage, RoomSizePage,
+  StairsPage, RoomSizePage, ReplacementPage,
   LowesVsHomeDepotPage, LowesPage, CostPerSqFtPage, CheapInstallPage, 
   WholeHousePage, MultiRoomPage, RetailersPage, FaqPage,
   CommercialPage, CarpetVsHardwoodPage, PaddingPage,
@@ -84,10 +84,12 @@ export const AppRoutes = () => (
       <Route path="/99-dollar-carpet-installation-near-me/" element={<CheapInstallPage />} />
       <Route path="/3-rooms-of-carpet-for-399-deals" element={legacyRedirect("/")} />
       <Route path="/3-rooms-of-carpet-for-399-deals/" element={legacyRedirect("/")} />
-      <Route path="/carpet-replacement-cost-calculator" element={legacyRedirect("/")} />
-      <Route path="/carpet-replacement-cost-calculator/" element={legacyRedirect("/")} />
+      <Route path="/carpet-replacement-cost-calculator" element={legacyRedirect("/carpet-replacement-cost/")} />
+      <Route path="/carpet-replacement-cost-calculator/" element={legacyRedirect("/carpet-replacement-cost/")} />
       <Route path="/best-carpet-retailers-compared" element={<RetailersPage />} />
       <Route path="/best-carpet-retailers-compared/" element={<RetailersPage />} />
+      <Route path="/carpet-replacement-cost" element={<ReplacementPage />} />
+      <Route path="/carpet-replacement-cost/" element={<ReplacementPage />} />
       <Route path="/carpet-cost-by-room-size" element={<RoomSizePage />} />
       <Route path="/carpet-cost-by-room-size/" element={<RoomSizePage />} />
       <Route path="/carpet-cost-and-installation-faq" element={<FaqPage />} />
