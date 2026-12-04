@@ -128,7 +128,7 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
         <div className="py-4"><NativeBanner /></div>
         <QuickNavigation />
         {BRAND_PAGES.includes(route.path) && (
-          <p className="mt-8 text-xs text-muted-foreground border-t border-border/60 pt-4">Carpet Cost Calculator is an independent tool and is not affiliated with, endorsed by, or sponsored by Lowe's or The Home Depot. All brand names are the property of their respective owners.</p>
+          <p className="mt-8 text-xs text-muted-foreground border-t border-border/60 pt-4">Carpet Cost Calculator is an independent tool and is not affiliated with, endorsed by, or sponsored by Lowe's or The Home Depot. All brand names are the property of their respective owners. Retailer promotions, warranties and policies change often and vary by store, so treat mentions of them as general guidance and confirm current terms with the retailer. Dollar figures on this site are estimates produced by our calculator's published rate bands, not quotes.</p>
         )}
       </main>
       <Footer />
