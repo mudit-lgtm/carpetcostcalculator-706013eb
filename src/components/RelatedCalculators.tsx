@@ -11,7 +11,9 @@ const ICON_MAP: Record<string, any> = {
   "/lowes-carpet-installation-cost-calculator/": Store,
   "/home-depot-carpet-installation-cost-calculator/": Store,
   "/carpet-installation-cost-per-square-foot/": DollarSign,
-  "/carpet-replacement-cost-calculator/": Repeat,
+  "/carpet-replacement-cost/": Repeat,
+  "/carpet-cost-by-room-size/": Grid3X3,
+  "/carpet-cost-and-installation-faq/": Calculator,
   "/best-carpet-retailers-compared/": Building2,
   "/carpet-installation-near-me/": MapPin,
   "/3-rooms-of-carpet-for-399-deals/": Tag,
@@ -40,20 +42,21 @@ export const RelatedCalculators = ({ slugs, title = "Specialized carpet calculat
         {items.map(r => {
           const Icon = ICON_MAP[r.path] ?? Calculator;
           return (
-            <Link
+            <div
               key={r.path}
-              to={r.path}
-              className="group flex flex-col gap-2 p-5 rounded-xl border border-border bg-card hover:border-primary hover:shadow-[var(--shadow-card)] transition-all"
+              className="group relative flex flex-col gap-2 p-5 rounded-xl border border-border bg-card hover:border-primary hover:shadow-[var(--shadow-card)] transition-all"
             >
               <div className="flex items-center gap-3">
                 <div className="flex-none w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-semibold text-base leading-tight">{r.h1 ?? r.title.split(/[—|]/)[0].trim()}</h3>
+                <h3 className="font-semibold text-base leading-tight">
+                  <Link to={r.path} className="after:absolute after:inset-0 after:content-['']">{r.h1 ?? r.title.split(/[—|]/)[0].trim()}</Link>
+                </h3>
               </div>
               <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{blurbFor(r)}</p>
-              <span className="text-sm text-primary font-medium mt-auto group-hover:underline">Use calculator →</span>
-            </Link>
+              <span aria-hidden="true" className="text-sm text-primary font-medium mt-auto group-hover:underline">Open →</span>
+            </div>
           );
         })}
       </div>

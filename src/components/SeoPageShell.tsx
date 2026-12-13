@@ -94,10 +94,10 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
                 <div className="rounded-xl border border-border bg-card p-5 shadow-card">
                   <div className="flex items-center gap-2 text-sm font-display font-bold mb-3">
                     <Calculator className="h-4 w-4 text-primary" />
-                    Popular calculators
+                    Related guides
                   </div>
                   <ul className="space-y-2 text-sm">
-                    {ROUTES.filter(r => r.category === "calculator" && r.path !== route.path && r.path !== "/").slice(0, 6).map(r => (
+                    {(route.relatedSlugs ?? []).map(sl => ROUTES.find(x => x.path === sl)).filter((r): r is NonNullable<typeof r> => !!r && r.path !== route.path).slice(0, 6).map(r => (
                       <li key={r.path}>
                         <Link to={r.path} className="text-muted-foreground hover:text-primary flex items-start gap-1 leading-snug">
                           <ChevronRight className="h-3.5 w-3.5 mt-0.5 shrink-0" />
@@ -113,8 +113,8 @@ export const SeoPageShell = ({ route, children, faq: faqProp, breadcrumbName, ho
                     How this is calculated
                   </div>
                   <ul className="space-y-2.5 text-xs text-muted-foreground">
-                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Based on published retailer price ranges</li>
-                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Labor ranges checked against BLS wage data</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Rate bands cross-checked against published price guides</li>
+                    <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Sources and comparisons on our methodology page</li>
                     <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Independent — not sponsored</li>
                     <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" />Formula and rate bands shown on every estimate</li>
                   </ul>
