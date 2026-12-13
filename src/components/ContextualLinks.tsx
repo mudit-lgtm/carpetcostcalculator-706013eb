@@ -5,22 +5,26 @@ import { ROUTES, RouteMeta } from "@/lib/routes";
 // Consistent anchor-text contextual interlink strip.
 // Renders near the top of every tool page — carpet ↔ stair ↔ commercial ↔ padding ↔ multi-room.
 const ANCHORS: Record<string, string> = {
-  "/carpet-installation-cost-calculator/": "carpet installation cost calculator",
   "/stair-carpet-calculator/": "stair carpet calculator",
   "/commercial-carpet-installation-cost/": "commercial carpet installation cost",
   "/multi-room-carpet-calculator/": "multi-room carpet calculator",
   "/cost-to-carpet-a-whole-house/": "whole-house carpet cost",
   "/carpet-vs-hardwood-flooring-cost/": "carpet vs hardwood cost",
   "/carpet-padding-cost-guide/": "carpet padding cost",
-  "/carpet-replacement-cost-calculator/": "carpet replacement cost",
-  "/carpet-installation-cost-per-square-foot/": "cost per square foot",
-  "/lowes-vs-home-depot-carpet-installation/": "Lowe's vs Home Depot",
+  "/carpet-replacement-cost/": "carpet replacement cost",
+  "/carpet-cost-by-room-size/": "carpet cost by room size",
+  "/carpet-installation-cost-per-square-foot/": "carpet cost per square foot",
+  "/lowes-vs-home-depot-carpet-installation/": "Lowe's vs Home Depot carpet installation",
   "/lowes-carpet-installation-cost-calculator/": "Lowe's carpet install cost",
   "/best-carpet-retailers-compared/": "best carpet retailers",
+  "/99-dollar-carpet-installation-near-me/": "$99 carpet installation deals",
+  "/carpet-cost-and-installation-faq/": "carpet cost FAQ",
 };
 
 export const ContextualLinks = ({ currentPath }: { currentPath: string }) => {
-  const picks = ["/stair-carpet-calculator/", "/commercial-carpet-installation-cost/", "/multi-room-carpet-calculator/", "/carpet-padding-cost-guide/"]
+  const current = ROUTES.find(r => r.path === currentPath);
+  const picks = (current?.relatedSlugs ?? [])
+    .slice(0, 4)
     .filter(p => p !== currentPath)
     .map(p => ROUTES.find(r => r.path === p))
     .filter(Boolean) as RouteMeta[];

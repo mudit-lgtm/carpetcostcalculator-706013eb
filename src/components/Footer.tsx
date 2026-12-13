@@ -50,6 +50,9 @@ export const Footer = () => {
               <Link to="/stair-carpet-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><ArrowUpDown className="h-3.5 w-3.5" />Stair Calculator</Link>
               <Link to="/multi-room-carpet-calculator/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Grid3X3 className="h-3.5 w-3.5" />Multi-Room</Link>
               <Link to="/cost-to-carpet-a-whole-house/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Home className="h-3.5 w-3.5" />Whole House</Link>
+              <Link to="/carpet-cost-by-room-size/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Cost by Room Size</Link>
+              <Link to="/carpet-replacement-cost/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Carpet Replacement Cost</Link>
+              <Link to="/commercial-carpet-installation-cost/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Commercial Carpet Cost</Link>
             </nav>
           </div>
 
@@ -61,6 +64,8 @@ export const Footer = () => {
               <Link to="/best-carpet-retailers-compared/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><Building2 className="h-3.5 w-3.5" />Best Retailers</Link>
               <Link to="/carpet-installation-cost-per-square-foot/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Cost per Sq Ft</Link>
               <Link to="/99-dollar-carpet-installation-near-me/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />$99 Install Deals</Link>
+              <Link to="/carpet-padding-cost-guide/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Carpet Padding Guide</Link>
+              <Link to="/carpet-vs-hardwood-flooring-cost/" className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2"><DollarSign className="h-3.5 w-3.5" />Carpet vs Hardwood</Link>
             </nav>
           </div>
 
