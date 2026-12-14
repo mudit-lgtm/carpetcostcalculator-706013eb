@@ -36,17 +36,17 @@ export const POLICY_HTML: Record<string, string> = {
 <p>We are a research and calculator publisher, not an installer or retailer. We cannot book installations, issue binding quotes, handle warranty claims, or mediate disputes with Lowe's, Home Depot, Empire Today or a local contractor. For those, contact the retailer directly with your order number.</p>`,
 
   "/privacy/": `
-<p><strong>Last updated:</strong> November 8, 2026.</p>
+<p><strong>Last updated:</strong> December 14, 2026.</p>
 <p>This Privacy Policy explains how Carpet Cost Calculator (carpetcostcalc.site) handles information when you use this website.</p>
 <h2>Calculator inputs</h2>
 <p>All calculations run in your browser. Room sizes, carpet choices, ZIP codes and other values you enter are not sent to or stored on our servers. If you create a shareable link, your inputs are placed in that link's address so you control who sees them.</p>
 <h2>Advertising and cookies</h2>
 <p>This site uses Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</p>
-<p>Users may opt out of personalized advertising by visiting Google's ${A("https://adssettings.google.com/", "Ads Settings")}. You can also learn how Google uses data at ${A("https://policies.google.com/technologies/partner-sites", "How Google uses information from sites that use its services")}.</p>
+<p>Users may opt out of personalized advertising by visiting Google's ${A("https://adssettings.google.com/", "Ads Settings")}. You can also learn how Google uses data at ${A("https://policies.google.com/technologies/partner-sites", "How Google uses information from sites that use its services")}. To opt out of personalized advertising from other participating third-party vendors, visit ${A("https://optout.aboutads.info/", "aboutads.info")} or, in the EU, ${A("https://www.youronlinechoices.eu/", "youronlinechoices.eu")}.</p>
 <h2>Consent for visitors in the EEA, UK and Switzerland</h2>
 <p>For visitors from the European Economic Area, the United Kingdom and Switzerland, ad-personalization cookies stay off until you choose "Accept" in the cookie banner. If you choose "Manage preferences" and leave personalized ads off, only non-personalized ads are shown. Your choice is saved in your browser's local storage; clear site data to see the banner again.</p>
 <h2>Analytics</h2>
-<p>This site does not install a separate analytics service. Our hosting provider keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
+<p>We use Google Tag Manager to load measurement tags such as Google Analytics, which uses cookies to count visits and see which pages and calculators are used. This data is aggregated and is not used to identify you. Where consent is required, analytics cookies stay off until you accept them in the cookie banner. You can also opt out with the ${A("https://tools.google.com/dlpage/gaoptout", "Google Analytics opt-out browser add-on")}. Our hosting provider also keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
 <h2>Contact form and email</h2>
 <p>The contact form opens your own email app; we only receive what you choose to send. We use your email address only to reply and never sell or share it.</p>
 <h2>Your rights</h2>

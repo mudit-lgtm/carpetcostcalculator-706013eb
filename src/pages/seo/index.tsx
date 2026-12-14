@@ -326,7 +326,7 @@ export const CalculatorPage = () => {
 
         <h2>How to save money on carpet installation</h2>
         <ol>
-          <li>Time your purchase around <Highlight>Memorial Day, July 4th, Labor Day or Black Friday</Highlight> — install promos run 4-6× per year and stack with carpet sales.</li>
+          <li>Watch retailer weekly ads: install promotions come and go and the terms change, so compare the promo price with a standard quote.</li>
           <li>Get <Highlight>3+ quotes</Highlight>: bundle a big-box quote with two independent installers. Locals often beat retail by 10-20%.</li>
           <li>Bundle multiple rooms in one job — saves $75-$150 in trip fees per visit.</li>
           <li>Skip premium padding upgrades in low-traffic bedrooms — standard 6 lb pad lasts the carpet's full lifetime there.</li>
@@ -591,15 +591,15 @@ export const LowesVsHomeDepotPage = () => {
       <p className="text-base md:text-lg text-muted-foreground mt-2">2026 side-by-side comparison of <Highlight>Lowe's vs Home Depot carpet installation</Highlight> — labor, materials, warranty, financing and promotions.</p>
       <div className="mt-6"><CarpetComparisonTool /></div>
       <InstantAnswer>
-        <Highlight>Lowe's averages $0.50-$2.00/sq ft</Highlight> for carpet install labor in 2026; <Highlight>Home Depot averages $0.60-$2.10/sq ft</Highlight>. Lowe's is typically <Highlight>5-10% cheaper on labor</Highlight>, but Home Depot wins on <Highlight>lifetime install warranty</Highlight> for LifeProof carpet.
+        <Highlight>Lowe's averages $0.50-$2.00/sq ft</Highlight> for carpet install labor in 2026; <Highlight>Home Depot averages $0.60-$2.10/sq ft</Highlight>. In our calculator Lowe's comes out <Highlight>about 5% cheaper</Highlight>, while Home Depot advertises a <Highlight>lifetime labor warranty</Highlight> versus Lowe's 1-year limited labor warranty.
       </InstantAnswer>
       <ProseBlock>
         <h2>Lowe's vs Home Depot — head-to-head 2026 pricing</h2>
         <ResponsiveTable>
           <thead><tr><th>Retailer</th><th>Labor $/sq ft</th><th>All-in installed</th><th>Promo floor</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>$99 whole-home</td></tr>
-            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$4.81-$7.72</td><td>$159 whole-home</td></tr>
+            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>Periodic free-install offers</td></tr>
+            <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$4.81-$7.72</td><td>Install from $0.69/sq ft (advertised)</td></tr>
             <tr><td>Costco (member)</td><td>$0.45-$1.80</td><td>$4.09-$6.56</td><td>Shaw exclusive</td></tr>
             <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.85-$6.18</td><td>Negotiable</td></tr>
           </tbody>
@@ -641,22 +641,22 @@ export const LowesVsHomeDepotPage = () => {
         <h2>Free in-home measurement</h2>
         <p>Both Lowe's and Home Depot offer free professional in-home measurement with a $35-$50 refundable deposit credited toward your final purchase. Costco includes free measurement at no deposit for members.</p>
 
-        <h2>$99 install promo — Lowe's vs $159 — Home Depot</h2>
-        <p>Both run recurring whole-home install promos around major US holidays. The headline pricing comes with caveats — see our deep-dive on the <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 carpet install promo</InternalLink>.</p>
+        <h2>Install promotions at Lowe's and Home Depot</h2>
+        <p>Both stores advertise installation offers, and the terms change often. When we checked their own pages in December 2026, <a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a> listed a free in-home measurement, a 1-year limited labor warranty, furniture moving for an additional charge and a separate offer of free carpet installation with a $499 minimum purchase on carpet priced at 99¢ per sq ft or more. <a href="https://www.homedepot.com/services/carpet-installation/" target="_blank" rel="noopener nofollow">Home Depot's carpet installation page</a> advertised installation starting at 69¢ per sq ft, a lifetime labor warranty and basic furniture moving. Always read the current offer details in store, and see our guide to <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 carpet installation deals</InternalLink> for what such offers usually leave out.</p>
         <ResponsiveTable>
-          <thead><tr><th>Promo</th><th>Lowe's</th><th>Home Depot</th></tr></thead>
+          <thead><tr><th>As stated on the retailer's page (Dec 2026)</th><th>Lowe's</th><th>Home Depot</th></tr></thead>
           <tbody>
-            <tr><td>Headline price</td><td>$99 whole home</td><td>$159 whole home</td></tr>
-            <tr><td>Min carpet purchase</td><td>$299+</td><td>$699+</td></tr>
-            <tr><td>Stair add-on</td><td>$5-$15/step</td><td>$10-$20/step</td></tr>
-            <tr><td>Frequency</td><td>4-6× per year</td><td>3-4× per year</td></tr>
+            <tr><td>Install price / offer</td><td>Free install, $499 min. purchase (carpet 99¢+/sq ft)</td><td>From 69¢ per sq ft</td></tr>
+            <tr><td>Labor warranty</td><td>1-year limited</td><td>Lifetime</td></tr>
+            <tr><td>Furniture moving</td><td>Additional charge</td><td>Basic moving included</td></tr>
+            <tr><td>Measurement</td><td>Free in-home</td><td>Free in-home</td></tr>
           </tbody>
         </ResponsiveTable>
 
         <h2>Verdict — which should you pick?</h2>
         <ul>
-          <li><Highlight>Pick Lowe's if</Highlight>: you want STAINMASTER carpet, the lowest labor cost, or you're shopping a $99 promo window.</li>
-          <li><Highlight>Pick Home Depot if</Highlight>: you want LifeProof carpet, lifetime install warranty, or faster scheduling.</li>
+          <li><Highlight>Pick Lowe's if</Highlight>: you want STAINMASTER carpet or a current free-install offer fits your purchase.</li>
+          <li><Highlight>Pick Home Depot if</Highlight>: you want LifeProof carpet or a lifetime labor warranty.</li>
           <li><Highlight>Pick a local installer if</Highlight>: you want to use your own carpet, beat both quotes by 10-20%, or have a complex install (pie stairs, multi-level patterns).</li>
         </ul>
 
@@ -680,7 +680,7 @@ export const LowesPage = () => {
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2"><Highlight>Lowe's charges $0.50-$2.00 per sq ft</Highlight> for carpet installation labor in 2026. Get an instant all-in installed estimate below.</p>
       <InstantAnswer>
-        Lowe's carpet installation costs <Highlight>$4.57-$7.34 per square foot installed (standard carpet)</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Whole-home install drops to <Highlight>$99 flat</Highlight> during promo windows with qualifying STAINMASTER carpet.
+        Lowe's carpet installation costs <Highlight>$4.57-$7.34 per square foot installed (standard carpet)</Highlight> in 2026 — labor $0.50-$2.00 + pad $0.30-$0.80 + carpet $1.00-$7.00. Lowe's also advertises periodic free-installation offers with minimum purchases; check the current terms before you buy.
       </InstantAnswer>
       <ProseBlock>
         <h2>Lowe's carpet install — 2026 line-item pricing</h2>
@@ -694,7 +694,7 @@ export const LowesPage = () => {
             <tr><td>Disposal / haul-away</td><td>$50-$150 flat</td></tr>
             <tr><td>Stair add-on (per step)</td><td>$5-$15</td></tr>
             <tr><td>Furniture moving (per room)</td><td>$25-$75</td></tr>
-            <tr><td>Whole-home install promo</td><td>$99 (qualifying)</td></tr>
+            <tr><td>Install promotions</td><td>Periodic; check current offer terms</td></tr>
           </tbody>
         </ResponsiveTable>
         <GeoNote />
@@ -711,29 +711,27 @@ export const LowesPage = () => {
           </tbody>
         </ResponsiveTable>
 
-        <h2>How the Lowe's $99 install promo works</h2>
-        <p>The Lowe's <Highlight>$99 whole-home carpet install</Highlight> promo runs 4-6 times a year — typically around Memorial Day, July 4th, Labor Day and Black Friday. Here's what's covered and what isn't:</p>
+        <h2>Lowe's install offers: what the official page says</h2>
+        <p><a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a> (checked December 2026) lists a free in-home measurement, installation backed by a 1-year limited labor warranty, furniture moving for an additional charge, pad installed when needed, and surface prep up to a 1/4-inch adjustment. A separate Lowe's flooring page advertised free carpet installation with a $499 minimum purchase on carpet priced at 99¢ per sq ft or more. Exact installation cost is given in the quote after measurement. Typical items that cost extra:</p>
         <ul>
-          <li>✅ Whole-home install labor (unlimited rooms)</li>
-          <li>✅ Basic tack strips, seams, basic furniture moving</li>
-          <li>✅ Standard carpet stretching and trimming</li>
-          <li>❌ Carpet, padding, or old carpet removal</li>
-          <li>❌ Stairs (charged $5-$15 extra per step)</li>
-          <li>❌ Specialty cuts (pie steps, custom borders)</li>
+          <li>Old carpet removal and disposal ("dump fees may apply")</li>
+          <li>Furniture moving</li>
+          <li>Stairs, which are usually priced per step</li>
+          <li>Mileage fees for sites more than 20 miles from the store</li>
         </ul>
 
         <h2>Lowe's price match guarantee</h2>
-        <p>Lowe's matches any local competitor's in-stock carpet price within <Highlight>30 days of purchase</Highlight>. Show a current ad, printed quote or online listing — they'll refund the difference. Does not apply to Home Depot exclusive brands (LifeProof, Home Decorators Collection).</p>
+        <p>Lowe's publishes a price-match policy and a separate install-project price guarantee. Conditions and exclusions apply, so read the current policy on Lowe's site before relying on it.</p>
 
         <h2>Lowe's financing for carpet</h2>
-        <p>Lowe's offers <Highlight>0% APR financing for 6-24 months</Highlight> on $299+ purchases via the Lowe's Advantage Card. Standard 5% off everyday discount also applies — making Lowe's the cheapest big-box net price for most large carpet jobs.</p>
+        <p>Lowe's carpet installation page advertised <Highlight>12 months special financing on installed flooring</Highlight> with a $299 minimum purchase (December 2026), subject to credit approval. Financing terms change, so confirm them at checkout.</p>
 
         <h2>How to get the lowest Lowe's carpet install quote</h2>
         <ol>
           <li>Book free in-home measurement (refundable $35-$50 deposit).</li>
-          <li>Choose carpet during a $99 install promo window.</li>
-          <li>Bundle whole-home — never single rooms — to hit promo minimums.</li>
-          <li>Use the Lowe's Advantage Card for 5% off + 0% financing.</li>
+          <li>Ask whether a current install offer applies to your carpet choice.</li>
+          <li>Quote all rooms together to avoid repeat trip and minimum charges.</li>
+          <li>Compare the written quote with a local independent installer.</li>
           <li>Get a competing <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Home Depot quote</InternalLink> and request price match.</li>
         </ol>
 
@@ -817,7 +815,7 @@ export const CostPerSqFtPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Source</th><th>Labor $/sq ft</th><th>All-in installed</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>STAINMASTER, $99 promos</td></tr>
+            <tr><td>Lowe's</td><td>$0.50-$2.00</td><td>$4.57-$7.34</td><td>STAINMASTER, periodic free-install offers</td></tr>
             <tr><td>Home Depot</td><td>$0.60-$2.10</td><td>$4.81-$7.72</td><td>LifeProof, lifetime warranty</td></tr>
             <tr><td>Costco</td><td>$0.45-$1.80</td><td>$4.09-$6.56</td><td>Members, Shaw exclusive</td></tr>
             <tr><td>Local independent</td><td>$1.00-$3.50</td><td>$3.85-$6.18</td><td>Custom jobs, BYO carpet</td></tr>
@@ -827,7 +825,7 @@ export const CostPerSqFtPage = () => {
         <h2>How to lower your per-sq-ft cost</h2>
         <ol>
           <li>Bundle multiple rooms — saves $75-$150 trip fees per visit.</li>
-          <li>Time your purchase around <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 install promos</InternalLink>.</li>
+          <li>Check current <InternalLink to="/99-dollar-carpet-installation-near-me/">carpet installation deals</InternalLink> before you buy.</li>
           <li>Pick mid-grade nylon ($4.80-$8.30 installed) — best 10-year value per sq ft.</li>
           <li>Get 3+ quotes; bundle one big-box quote with two local installers.</li>
           <li>For whole homes, see <InternalLink to="/cost-to-carpet-a-whole-house/">whole-house cost</InternalLink> for bulk-discount pricing.</li>
@@ -851,72 +849,63 @@ export const CheapInstallPage = () => {
   return (
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">Find legitimate <Highlight>$99 carpet installation deals near you</Highlight> in 2026 — promo windows, fine print, and a free cost calculator to see your real total.</p>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">What <Highlight>$99 carpet installation</Highlight> and free-install offers actually cover, what they leave out, and a calculator to see your real total.</p>
       <div className="mt-6"><FlagshipCalculator preset="promo99" /></div>
       <WorkedExample scenario="promo99" />
       <InstantAnswer>
-        Lowe's, Home Depot and Empire Today run <Highlight>$99-$159 whole-home carpet install</Highlight> promos 4-6 times a year — Memorial Day, July 4th, Labor Day, Black Friday and Spring Pro events. The $99 covers labor only; you still pay for carpet, pad and any stair add-ons.
+        A "$99" or "free" carpet installation offer covers <Highlight>basic installation labor only</Highlight>, usually with a minimum carpet purchase. You still pay for carpet, pad, removal, stairs and extras, so the real total for a whole home is usually in the thousands.
       </InstantAnswer>
       <ProseBlock>
-        <h2>Where $99 install promos run in 2026</h2>
+        <h2>What big-box stores advertise right now</h2>
+        <p>Install offers change through the year, so treat any fixed "promo calendar" with caution. This is what the retailers' own pages said when we checked in December 2026:</p>
         <ResponsiveTable>
-          <thead><tr><th>Retailer</th><th>Promo</th><th>Typical window</th></tr></thead>
+          <thead><tr><th>Retailer</th><th>Offer stated on its own page</th><th>Labor warranty</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$99 whole-home install</td><td>Memorial Day, July 4th, Labor Day, Black Friday</td></tr>
-            <tr><td>Home Depot</td><td>$159 whole-home install</td><td>Spring Pro event, holiday weeks</td></tr>
-            <tr><td>Costco</td><td>Member Shaw deals</td><td>Quarterly</td></tr>
+            <tr><td>Lowe's</td><td>Free carpet install with a $499 minimum purchase on carpet 99¢/sq ft or more; free in-home measurement</td><td>1-year limited</td></tr>
+            <tr><td>Home Depot</td><td>Installation starting at 69¢ per sq ft; basic furniture moving</td><td>Lifetime</td></tr>
           </tbody>
         </ResponsiveTable>
+        <p>Sources: <a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a>, <a href="https://lowes.com/l/shop/flooring-for-a-lifetime" target="_blank" rel="noopener nofollow">Lowe's flooring offers page</a> and <a href="https://www.homedepot.com/services/carpet-installation/" target="_blank" rel="noopener nofollow">Home Depot's carpet installation page</a>. Offers vary by store and can end without notice.</p>
         <GeoNote />
 
-        <h2>What does "$99 carpet installation near me" actually include?</h2>
-        <p>The headline $99 is real — but it's <Highlight>labor only on qualifying carpet purchases</Highlight>. Here's what is and isn't covered at Lowe's:</p>
+        <h2>What a "$99" or "free" install usually includes</h2>
         <ul>
-          <li>✅ Whole-home install labor (unlimited room count)</li>
-          <li>✅ Tack strips, basic seams, standard furniture moving</li>
-          <li>✅ Free in-home measurement (refundable deposit)</li>
-          <li>❌ Carpet itself ($1.00-$7.00/sq ft separate)</li>
-          <li>❌ Padding ($0.30-$0.80/sq ft separate)</li>
-          <li>❌ Old carpet removal ($0.25-$0.50/sq ft + $50-$150 disposal)</li>
-          <li>❌ Stair carpeting ($5-$15 extra per step)</li>
+          <li>✅ Basic installation labor for carpet bought from that retailer</li>
+          <li>✅ Stretching, seaming and trimming at doorways</li>
+          <li>✅ In-home measurement (often free)</li>
+          <li>❌ The carpet itself and the pad</li>
+          <li>❌ Old carpet removal and disposal</li>
+          <li>❌ Stairs (usually priced per step)</li>
+          <li>❌ Furniture moving at some retailers, and mileage fees for distant sites</li>
         </ul>
 
         <h2>Is $99 carpet installation legit?</h2>
-        <p>Yes — Lowe's and Home Depot $99/$159 promos are <Highlight>genuine national promotions</Highlight> run 4-6 times per year. Independent advertisers offering "$99 install" without naming a retailer often have hidden minimums or charge per-room — read fine print carefully.</p>
+        <p>Offers from large retailers are real, but they are tied to a minimum purchase and cover labor only. Before you sign, ask for a written quote that lists carpet, pad, removal, stairs and every fee separately, then compare that total with a quote that has no promotion. Ads that offer "$99 install" without naming a store often add per-room or minimum charges, so read the fine print.</p>
 
-        <h2>Real-world example: $99 install + 1,000 sq ft of carpet</h2>
+        <h2>Real-world example: a "$99" install on 1,000 sq ft</h2>
         <ResponsiveTable>
           <thead><tr><th>Line item</th><th>Cost</th></tr></thead>
           <tbody>
-            <tr><td>Carpet (mid-grade nylon @ $3/sq ft × 1,100 sq ft)</td><td>$3,300</td></tr>
-            <tr><td>Padding ($0.50/sq ft × 1,000 sq ft)</td><td>$500</td></tr>
-            <tr><td>Whole-home install</td><td>$99</td></tr>
-            <tr><td>Old carpet removal & disposal</td><td>$350</td></tr>
-            <tr><td>13 stair add-on ($10/step)</td><td>$130</td></tr>
-            <tr><td><Highlight>Real total</Highlight></td><td><Highlight>$4,379</Highlight></td></tr>
+            <tr><td>Budget carpet (about 1,100 sq ft with waste, at $2.00-$3.00/sq ft)</td><td>$2,200-$3,300</td></tr>
+            <tr><td>Padding (about $0.50-$0.65/sq ft)</td><td>$550-$715</td></tr>
+            <tr><td>Promotional install labor</td><td>$99</td></tr>
+            <tr><td>Old carpet removal & disposal (about $1.50/sq ft)</td><td>about $1,500</td></tr>
+            <tr><td>13 stairs ($20-$70 per step)</td><td>$260-$910</td></tr>
           </tbody>
         </ResponsiveTable>
+        <p>The headline $99 is a small share of the total. Run your own numbers in the calculator above, which uses the same rate bands as the rest of this site.</p>
 
-        <h2>Best time to buy carpet on sale in 2026</h2>
-        <ul>
-          <li><Highlight>Memorial Day weekend</Highlight> (late May) — install promo + 20-30% off carpet</li>
-          <li><Highlight>July 4th</Highlight> — install promo + 15-25% off select lines</li>
-          <li><Highlight>Labor Day weekend</Highlight> (early Sept) — biggest install promo of the year</li>
-          <li><Highlight>Black Friday / Cyber Monday</Highlight> — 25-40% off carpet, $99 install</li>
-          <li><Highlight>December clearance</Highlight> — discontinued styles, no install promo</li>
-        </ul>
-
-        <h2>How to find $99 install near me</h2>
+        <h2>How to find a genuine carpet installation deal near you</h2>
         <ol>
-          <li>Check Lowe's, Home Depot and Empire Today weekly ads (in-store or online).</li>
-          <li>Sign up for retailer email lists 6-8 weeks before major holidays.</li>
-          <li>Confirm the promo is honored at your local store — some markets exclude it.</li>
-          <li>Book free in-home measurement during the promo to lock in pricing.</li>
-          <li>Compare against <InternalLink to="/best-carpet-retailers-compared/">local independent installers</InternalLink> — they often beat promo pricing 10-20%.</li>
+          <li>Check the retailer's own installation page and weekly ad, not third-party listings.</li>
+          <li>Confirm the offer applies at your local store and to the carpet you want.</li>
+          <li>Book the in-home measurement and get the written quote with every line item.</li>
+          <li>Ask whether removal, furniture moving and stairs are included or extra.</li>
+          <li>Compare with <InternalLink to="/best-carpet-retailers-compared/">other retailers and local installers</InternalLink>.</li>
         </ol>
 
-        <h2>Beyond $99 — other budget carpet options</h2>
-        <p>If the $99 promo isn't running, look at the <InternalLink to="/">3 rooms for $399 deal</InternalLink> (Empire Today, 50 Floor, Carpet One) or use our <InternalLink to="/">free calculator</InternalLink> to get a baseline for negotiation.</p>
+        <h2>Other ways to keep carpet costs down</h2>
+        <p>Choose a budget or standard carpet tier, remove the old carpet yourself, and quote all rooms in one job. Our <InternalLink to="/carpet-installation-cost-per-square-foot/">carpet cost per square foot</InternalLink> guide shows how much each tier adds.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
@@ -927,106 +916,6 @@ export const CheapInstallPage = () => {
 
 // ============================================================
 // /3-rooms-of-carpet-for-399-deals/
-// ============================================================
-export const ThreeRooms399Page = () => {
-  const r = getRoute("/3-rooms-of-carpet-for-399-deals/");
-  return (
-    <SeoPageShell route={r} faq={r.aeo}>
-      <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">The popular <Highlight>"3 rooms of carpet for $399"</Highlight> promo — what's included, what's extra, and the real installed total in 2026.</p>
-      <div className="mt-6"><FlagshipCalculator preset="deal399" /></div>
-      <WorkedExample scenario="deal399" />
-      <InstantAnswer>
-        The <Highlight>$399 3-room carpet deal</Highlight> is real — but the headline price typically covers builder-grade polyester carpet up to 300-360 sq ft total, basic 6 lb pad, and install. Real total after typical upcharges averages <Highlight>$850-$1,400</Highlight>.
-      </InstantAnswer>
-      <ProseBlock>
-        <h2>What $399 actually buys you in 2026</h2>
-        <ResponsiveTable>
-          <thead><tr><th>✅ Included</th><th>❌ NOT included</th></tr></thead>
-          <tbody>
-            <tr><td>Up to 360 sq ft builder-grade polyester</td><td>Stairs (+$20-$40/step)</td></tr>
-            <tr><td>Basic 6 lb rebond pad</td><td>Hallways / closets (+$50-$120)</td></tr>
-            <tr><td>Standard install in 3 rooms</td><td>Premium pad upgrade (+$80-$150)</td></tr>
-            <tr><td>Old carpet removal (those 3 rooms)</td><td>Carpet upgrade (+$300-$600)</td></tr>
-            <tr><td>Basic furniture moving</td><td>Oversized rooms over 120 sq ft (+$50-$200 each)</td></tr>
-          </tbody>
-        </ResponsiveTable>
-        <GeoNote />
-
-        <h2>How "3 rooms for $399" promo pricing usually works</h2>
-        <p>These offers are generally run by in-home / shop-at-home flooring sellers rather than big-box stores. The structure is broadly the same wherever you see it, and none of the figures below are tied to any retailer's current live offer — always read the fine print of the specific promotion you are quoted:</p>
-        <ul>
-          <li><Highlight>Square-foot cap</Highlight> — the flat price usually covers a combined cap (commonly around 300-360 sq ft across three rooms). Anything over the cap is billed per sq ft.</li>
-          <li><Highlight>Room-count definition</Highlight> — hallways, closets, stairs and landings typically count as extra, not as one of the three rooms.</li>
-          <li><Highlight>Carpet tier</Highlight> — the headline price assumes the entry-level builder-grade style; upgrading is the most common upsell.</li>
-          <li><Highlight>Pad tier</Highlight> — basic 6 lb pad is included; 8 lb or moisture-barrier pad is an upgrade.</li>
-          <li><Highlight>Exclusions</Highlight> — stairs, subfloor repair, oversized rooms and premium furniture moving are usually excluded.</li>
-          <li>Big-box stores (<InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's, Home Depot</InternalLink>) typically run flat <InternalLink to="/99-dollar-carpet-installation-near-me/">install-fee promos</InternalLink> instead of bundled room deals.</li>
-        </ul>
-
-        <h2>Promo price vs a real calculated estimate (same square footage)</h2>
-        <ResponsiveTable>
-          <thead><tr><th>360 sq ft, 3 rooms</th><th>Typical promo</th><th>Calculator estimate</th></tr></thead>
-          <tbody>
-            <tr><td>Carpet (builder-grade polyester)</td><td>Included in flat price</td><td>$396 - $990</td></tr>
-            <tr><td>Padding (6 lb rebond)</td><td>Included (basic only)</td><td>$108 - $180</td></tr>
-            <tr><td>Installation labor</td><td>Included, up to cap</td><td>$180 - $720</td></tr>
-            <tr><td>Old carpet removal</td><td>Often included</td><td>$90 - $180</td></tr>
-            <tr><td><Highlight>Headline / total</Highlight></td><td><Highlight>$399</Highlight></td><td><Highlight>$774 - $2,070</Highlight></td></tr>
-          </tbody>
-        </ResponsiveTable>
-        <p>A promo beats an open-market estimate only while you stay inside the cap and the base carpet tier. Run your own room sizes through the calculator above before you sign — if your true square footage or carpet tier is above the promo baseline, the flat price stops being the cheaper option.</p>
-
-        <h2>Real total cost of a 3-room $399 deal</h2>
-        <p>The $399 base is the floor — most homes hit $850-$1,400 after standard upcharges. Example breakdown for a typical US family room + 2 bedrooms:</p>
-        <ResponsiveTable>
-          <thead><tr><th>Line item</th><th>Cost</th></tr></thead>
-          <tbody>
-            <tr><td>Base 3-room promo (360 sq ft)</td><td>$399</td></tr>
-            <tr><td>Hallway add-on (60 sq ft)</td><td>$120</td></tr>
-            <tr><td>Oversized master bedroom (180 sq ft, 60 sq ft over)</td><td>$150</td></tr>
-            <tr><td>Premium pad upgrade (8 lb)</td><td>$120</td></tr>
-            <tr><td>13 stair add-on</td><td>$330</td></tr>
-            <tr><td>Carpet upgrade to mid-grade nylon</td><td>$400</td></tr>
-            <tr><td><Highlight>Real total</Highlight></td><td><Highlight>$1,519</Highlight></td></tr>
-          </tbody>
-        </ResponsiveTable>
-
-        <h2>Is the carpet quality in $399 deals any good?</h2>
-        <p><Highlight>Builder-grade polyester</Highlight> (8-15 oz face weight) is the standard $399-promo carpet. It lasts <Highlight>3-5 years</Highlight> in light-traffic bedrooms — acceptable for rentals, kids' rooms, or short-term flip homes. Avoid for hallways, stairs, or families with pets where wear shows fast.</p>
-
-        <h2>Should I upgrade the carpet in a $399 deal?</h2>
-        <p>Most retailers let you upgrade to <Highlight>mid-grade nylon for $300-$700 more total</Highlight>. Often a better value than the $399 base — you go from a 3-5 year lifespan to 10-15 years. Use our <InternalLink to="/">calculator</InternalLink> to compare both options for your sq ft.</p>
-
-        <h2>Compare 3-rooms-for-$399 vs $99 install promos</h2>
-        <ResponsiveTable>
-          <thead><tr><th>Promo</th><th>Headline</th><th>Real avg total</th><th>Best for</th></tr></thead>
-          <tbody>
-            <tr><td>Lowe's $99 install</td><td>$99</td><td>$1,200-$3,500</td><td>Whole homes (5+ rooms)</td></tr>
-            <tr><td>Home Depot $159 install</td><td>$159</td><td>$1,400-$3,800</td><td>Whole homes with LifeProof</td></tr>
-            <tr><td>Empire 3 rooms for $399</td><td>$399</td><td>$850-$1,400</td><td>3-room rental refresh</td></tr>
-            <tr><td>50 Floor 3 rooms for $399</td><td>$399</td><td>$900-$1,500</td><td>Quick 3-room install</td></tr>
-          </tbody>
-        </ResponsiveTable>
-
-        <h2>Tips before signing a $399 contract</h2>
-        <ol>
-          <li>Request a <Highlight>written all-in quote</Highlight> with every upcharge itemized before signing.</li>
-          <li>Confirm the included carpet's face weight (should be ≥15 oz) and warranty.</li>
-          <li>Ask if old carpet removal in all 3 rooms is included (some only cover 2).</li>
-          <li>Get 1-2 competing quotes from local installers before committing.</li>
-          <li>Confirm install date and lock in pricing in writing.</li>
-        </ol>
-      </ProseBlock>
-      <AeoBlock qa={r.aeo!} />
-      <AuthoritySources sources={SOURCES.retailer} />
-      <RelatedCalculators slugs={r.relatedSlugs} />
-    </SeoPageShell>
-  );
-};
-
-// ============================================================
-// /carpet-replacement-cost-calculator/
 // ============================================================
 export const ReplaceCarpetPage = () => {
   const r = getRoute("/carpet-replacement-cost-calculator/");
@@ -1102,7 +991,7 @@ export const ReplaceCarpetPage = () => {
         <h2>How to save money on carpet replacement</h2>
         <ol>
           <li>DIY removal — save $0.25-$0.50/sq ft by pulling up and bagging old carpet yourself.</li>
-          <li>Bundle with $99 install promo windows at Lowe's.</li>
+          <li>Ask whether a current install offer applies.</li>
           <li>Replace whole-home at once vs room-by-room — saves 10-20%.</li>
           <li>Choose mid-grade nylon over premium wool — $4,000+ savings on whole-home jobs.</li>
           <li>Get 3+ quotes; bundle <InternalLink to="/lowes-vs-home-depot-carpet-installation/">big-box</InternalLink> with 2 independent installers.</li>
@@ -1160,7 +1049,7 @@ export const WholeHousePage = () => {
         </ul>
 
         <h2>Should I carpet the whole house at once?</h2>
-        <p><Highlight>Yes — bundling saves 10-20%</Highlight> in trip fees and qualifies you for <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promos</InternalLink> at Lowe's. Replacing room-by-room over years can cost 30-50% more total. The only good reason to phase is cash flow — and even then, 0% APR financing (6-24 months) usually beats phased pricing.</p>
+        <p>Usually yes. One job avoids repeat trip and minimum charges, and larger orders are more likely to meet the minimum purchase on <InternalLink to="/99-dollar-carpet-installation-near-me/">free-install offers</InternalLink>. Replacing room-by-room over years can cost 30-50% more total. The only good reason to phase is cash flow — and even then, 0% APR financing (6-24 months) usually beats phased pricing.</p>
 
         <h2>Financing whole-house carpet</h2>
         <ul>
@@ -1183,7 +1072,7 @@ export const WholeHousePage = () => {
 
         <h2>Tips to save on whole-house carpet</h2>
         <ol>
-          <li>Time the order for a <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 install promo window</InternalLink> at Lowe's.</li>
+          <li>Check current <InternalLink to="/99-dollar-carpet-installation-near-me/">install offers</InternalLink> and their minimum purchase.</li>
           <li>Pick <Highlight>mid-grade nylon</Highlight> ($5-$7/sq ft installed) for the best 10-year value.</li>
           <li>Bundle stairs and bedrooms in one install — saves $150-$300 trip fees.</li>
           <li>Get 3+ quotes; <InternalLink to="/lowes-vs-home-depot-carpet-installation/">compare big-box prices</InternalLink> against 2 local installers.</li>
@@ -1247,7 +1136,7 @@ export const MultiRoomPage = () => {
         <p>Yes — but use the <Highlight>same brand and line in connecting rooms</Highlight> (e.g., bedroom + hallway) to keep transitions clean. Bedrooms can use lower-grade carpet than family rooms and hallways without visual mismatch since they're separated by doors.</p>
 
         <h2>Should I order all rooms at once?</h2>
-        <p>Yes. Ordering all rooms in one job ensures <Highlight>dye-lot match</Highlight> across the home and saves on trip fees ($75-$150 per visit). It also qualifies you for <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promos</InternalLink> at Lowe's that require 3+ rooms.</p>
+        <p>Yes. Ordering all rooms in one job ensures <Highlight>dye-lot match</Highlight> across the home and saves on trip fees ($75-$150 per visit). A larger order is also more likely to meet the minimum purchase on <InternalLink to="/99-dollar-carpet-installation-near-me/">free-install offers</InternalLink>.</p>
 
         <h2>Multi-room cost by carpet tier</h2>
         <ResponsiveTable>
@@ -1288,7 +1177,7 @@ export const RetailersPage = () => {
         <ResponsiveTable>
           <thead><tr><th>Retailer</th><th>Avg installed $/sq ft</th><th>Warranty</th><th>Speed</th><th>Best for</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$4.57-$7.34</td><td>1-year install</td><td>10-21 days</td><td>STAINMASTER, $99 promos</td></tr>
+            <tr><td>Lowe's</td><td>$4.57-$7.34</td><td>1-year install</td><td>10-21 days</td><td>STAINMASTER, periodic free-install offers</td></tr>
             <tr><td>Home Depot</td><td>$4.81-$7.72</td><td>Lifetime (LifeProof)</td><td>7-14 days</td><td>LifeProof, lifetime warranty</td></tr>
             <tr><td>Costco</td><td>$4.09-$6.56</td><td>2-year install</td><td>14-21 days</td><td>Members, Shaw deals</td></tr>
             <tr><td>Local independent</td><td>$3.85-$6.18</td><td>1-2 year install</td><td>Negotiable</td><td>Custom, BYO carpet</td></tr>
@@ -1302,8 +1191,8 @@ export const RetailersPage = () => {
         <h2>Promo example: "3 rooms of carpet for $399"</h2>
         <p>Regional chains such as 50 Floor advertise bundles like <Highlight>3 rooms of carpet for $399</Highlight>. These offers usually cap each room (often around 12x12), restrict you to entry-level carpet and add charges for pad upgrades, old carpet removal, furniture moving and stairs. Compare the final installed total against a standard per-square-foot quote from the table above before you sign.</p>
 
-        <h2>Lowe's — Best for STAINMASTER and $99 promos</h2>
-        <p>Lowe's carries the exclusive <Highlight>STAINMASTER</Highlight> line and runs the most aggressive recurring <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 whole-home install promo</InternalLink> (4-6× per year). Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison.</p>
+        <h2>Lowe's — Best for STAINMASTER carpet</h2>
+        <p>Lowe's carries the <Highlight>STAINMASTER</Highlight> line and periodically advertises <InternalLink to="/99-dollar-carpet-installation-near-me/">free carpet installation offers</InternalLink> with a minimum purchase. Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison.</p>
 
         <h2>Home Depot — Best for lifetime warranty</h2>
         <p>Home Depot carries the exclusive <Highlight>LifeProof</Highlight> carpet line, which includes a <Highlight>lifetime installation warranty</Highlight>. They also carry Home Decorators Collection and Mohawk SmartStrand. Best for: long-term homeowners who want zero warranty risk. See <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot</InternalLink>.</p>
@@ -1312,7 +1201,7 @@ export const RetailersPage = () => {
         <p>Costco partners with <Highlight>Shaw Floors</Highlight> for member-exclusive pricing. Free in-home measurement at no deposit, 30-day price-match guarantee. Best for: Costco members wanting Shaw quality at the lowest price.</p>
 
         <h2>Empire Today — Best for speed</h2>
-        <p>Empire Today's <Highlight>next-day install</Highlight> in most US metros is unmatched. They bring carpet samples to your home (no showroom trip needed) and run recurring 50%-off install promos. Material pricing runs 10-20% higher than Lowe's/Home Depot — best when you need speed.</p>
+        <p>Empire Today's <Highlight>next-day install</Highlight> in most US metros is unmatched. They bring carpet samples to your home (no showroom trip needed) and advertise install promotions from time to time. Material pricing runs 10-20% higher than Lowe's/Home Depot — best when you need speed.</p>
 
         <h2>50 Floor — Best for 3-room $399 deals</h2>
         <p>50 Floor runs frequent <InternalLink to="/">$399 / 3-room promotions</InternalLink>, free in-home consultation, and same-week install in most markets. Best for: 3-room rental refreshes and quick budget installs.</p>
@@ -1323,7 +1212,7 @@ export const RetailersPage = () => {
         <h2>How to pick the right retailer for you</h2>
         <ul>
           <li><Highlight>Budget under $1,000</Highlight> → 50 Floor or Empire Today 3-room deals</li>
-          <li><Highlight>Whole-home renovation</Highlight> → Lowe's $99 promo with STAINMASTER</li>
+          <li><Highlight>Whole-home renovation</Highlight> → compare Lowe's and Home Depot written quotes</li>
           <li><Highlight>Long-term home, low maintenance</Highlight> → Home Depot LifeProof</li>
           <li><Highlight>Costco member</Highlight> → Costco Shaw exclusive</li>
           <li><Highlight>Need next-day install</Highlight> → Empire Today</li>

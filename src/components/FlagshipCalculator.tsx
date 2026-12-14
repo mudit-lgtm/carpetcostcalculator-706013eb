@@ -52,7 +52,7 @@ const PRESET_META: Record<CalculatorPreset, { title: string; description: string
   perSqFt:    { title: "Cost per Square Foot Calculator",                    description: "Enter total sq ft — see the $/sq ft breakdown for carpet, pad, labor and waste.", badge: "$/sq ft view" },
   replacement:{ title: "Carpet Replacement Cost Calculator",                 description: "Includes old carpet removal, disposal haul-away and new carpet install.", badge: "Removal included" },
   lowes:      { title: "Lowe's Carpet Installation Cost Calculator",         description: "Locked to Lowe's 2026 labor band ($0.50–$2.00/sq ft) with STAINMASTER pricing.", badge: "Lowe's pricing" },
-  promo99:    { title: "$99 Carpet Installation Estimator",                  description: "Flat $99 install labor on qualifying whole-home purchase — carpet + pad priced separately.", badge: "$99 promo" },
+  promo99:    { title: "$99 Carpet Installation Estimator",                  description: "What-if: a flat $99 install labor offer — carpet, pad and extras priced separately.", badge: "$99 promo" },
   deal399:    { title: "3 Rooms for $399 — Real Cost Estimator",             description: "Flat $399 install cap for 3 rooms up to 360 sq ft. See upcharges for stairs, oversize rooms and premium pad.", badge: "$399 deal" },
   commercial: { title: "Commercial Carpet Installation Cost Calculator",     description: "Office, retail, church and hospitality pricing — glue-down broadloom or carpet tile.", badge: "Commercial" },
   compare:    { title: "Carpet vs Hardwood — Cost Comparison Calculator",    description: "Side-by-side carpet vs hardwood installed cost for the same room size.", badge: "vs Hardwood" },
@@ -626,7 +626,7 @@ export const FlagshipCalculator = ({ preset = "standard" }: FlagshipCalculatorPr
       )}
 
       {preset === "promo99" && (
-        <p className="text-xs text-muted-foreground text-center">$99 install labor is a Lowe's / Home Depot promo — carpet, pad, stairs and removal are billed separately. Runs 4–6× per year around Memorial Day, July 4th, Labor Day and Black Friday.</p>
+        <p className="text-xs text-muted-foreground text-center">A $99 or free install offer covers basic labor only and usually needs a minimum purchase — carpet, pad, stairs and removal are billed separately. Check the retailer's current offer terms.</p>
       )}
       {preset === "deal399" && (
         <p className="text-xs text-muted-foreground text-center">$399 covers install labor for 3 rooms up to 360 sq ft with builder-grade carpet + 6 lb pad. Stairs, hallways and rooms &gt; 120 sq ft each are upcharged.</p>
