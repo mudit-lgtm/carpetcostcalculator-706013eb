@@ -37,7 +37,7 @@ const Index = () => {
         {/* Quick Cost Reference — SEO content tables */}
         <section className="py-6 px-4 bg-secondary/20">
           <div className="container mx-auto">
-            <p className="text-sm text-muted-foreground mb-4">Want the price by carpet tier? See our <Link to="/carpet-installation-cost-per-square-foot/" className="text-primary underline">carpet installation cost per square foot</Link> table.</p>
+            <p className="text-sm text-muted-foreground mb-4">Want the price by carpet tier? See our <Link to="/carpet-installation-cost-per-square-foot/" className="text-primary underline">carpet installation cost per square foot</Link> table. Saw an ad? Check what a <Link to="/99-dollar-carpet-installation-near-me/" className="text-primary underline">$99 carpet installation</Link> really covers, or see <Link to="/stair-carpet-calculator/" className="text-primary underline">how much it costs to carpet 13 stairs</Link>.</p>
             <QuickCostReference />
           </div>
         </section>

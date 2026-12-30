@@ -82,8 +82,8 @@ export const AppRoutes = () => (
       <Route path="/carpet-installation-cost-per-square-foot-2026/" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
       <Route path="/99-dollar-carpet-installation-near-me" element={<CheapInstallPage />} />
       <Route path="/99-dollar-carpet-installation-near-me/" element={<CheapInstallPage />} />
-      <Route path="/3-rooms-of-carpet-for-399-deals" element={legacyRedirect("/")} />
-      <Route path="/3-rooms-of-carpet-for-399-deals/" element={legacyRedirect("/")} />
+      <Route path="/3-rooms-of-carpet-for-399-deals" element={legacyRedirect("/best-carpet-retailers-compared/")} />
+      <Route path="/3-rooms-of-carpet-for-399-deals/" element={legacyRedirect("/best-carpet-retailers-compared/")} />
       <Route path="/carpet-replacement-cost-calculator" element={legacyRedirect("/carpet-replacement-cost/")} />
       <Route path="/carpet-replacement-cost-calculator/" element={legacyRedirect("/carpet-replacement-cost/")} />
       <Route path="/best-carpet-retailers-compared" element={<RetailersPage />} />
@@ -129,8 +129,8 @@ export const AppRoutes = () => (
       <Route path="/installation-cost-per-sq-ft/" element={legacyRedirect("/carpet-installation-cost-per-square-foot/")} />
       <Route path="/cheap-carpet-installation" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
       <Route path="/cheap-carpet-installation/" element={legacyRedirect("/99-dollar-carpet-installation-near-me/")} />
-      <Route path="/3-rooms-carpet-399" element={legacyRedirect("/")} />
-      <Route path="/3-rooms-carpet-399/" element={legacyRedirect("/")} />
+      <Route path="/3-rooms-carpet-399" element={legacyRedirect("/best-carpet-retailers-compared/")} />
+      <Route path="/3-rooms-carpet-399/" element={legacyRedirect("/best-carpet-retailers-compared/")} />
       <Route path="/replace-carpet-cost" element={legacyRedirect("/")} />
       <Route path="/replace-carpet-cost/" element={legacyRedirect("/")} />
       <Route path="/retailers" element={legacyRedirect("/best-carpet-retailers-compared/")} />

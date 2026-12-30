@@ -6,7 +6,7 @@ import { FlagshipCalculator } from "@/components/FlagshipCalculator";
 import { StairCalculatorSection } from "@/components/StairCalculatorSection";
 import { MultiRoomCalculator } from "@/components/MultiRoomCalculator";
 import { CarpetComparisonTool } from "@/components/CarpetComparisonTool";
-import { RetailerComparison } from "@/components/RetailerComparison";
+import { retailerPerSqFt, tierRange } from "@/lib/figures";
 import { FAQ } from "@/components/FAQ";
 import { RelatedCalculators } from "@/components/RelatedCalculators";
 import { AeoBlock } from "@/components/AeoBlock";
@@ -355,6 +355,9 @@ export const CalculatorPage = () => {
 // ============================================================
 // /stair-carpet-calculator/
 // ============================================================
+/** Carpet to order for n straight 36" stairs: riser 7.5" + tread 10" + 1.5" nosing wrap, plus 10% waste (same maths as StairCalculatorSection). */
+const stairSqFt = (n: number, coverage = 1) => Math.round(3 * (19 / 12) * n * coverage * 1.1);
+
 export const StairsPage = () => {
   const r = getRoute("/stair-carpet-calculator/");
   return (
@@ -366,11 +369,23 @@ export const StairsPage = () => {
     ]}}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
       <p className="text-base md:text-lg text-muted-foreground mt-2">Free <Highlight>stair carpet calculator</Highlight> — instant 2026 estimates for 13-step staircases, runners, pie/winder treads and pro install.</p>
-      <div className="mt-6"><StairCalculatorSection /></div>
-      <WorkedExample scenario="stairs" />
       <InstantAnswer>
         Carpeting <Highlight>13 stairs costs $260-$910 installed</Highlight> in 2026 — that's <Highlight>$20-$70 per step</Highlight> with standard carpet, 8 lb pad and labor. Pie/winder treads add $10-$25 per step.
       </InstantAnswer>
+      <ProseBlock>
+        <h2>Cost to carpet 12 to 16 stairs</h2>
+        <ResponsiveTable>
+          <thead><tr><th>Stairs</th><th>Installed cost</th><th>Carpet to order, full width</th><th>Carpet to order, runner</th></tr></thead>
+          <tbody>
+            {[12, 13, 14, 15, 16].map(n => (
+              <tr key={n}><td>{n} stairs</td><td>${(n * 20).toLocaleString("en-US")}-${(n * 70).toLocaleString("en-US")}</td><td>about {stairSqFt(n)} sq ft</td><td>about {stairSqFt(n, 0.65)} sq ft</td></tr>
+            ))}
+          </tbody>
+        </ResponsiveTable>
+        <p>Straight stairs, 36 inches wide, with a 7.5 inch riser and 10 inch tread. Order amounts include 10% for waste. Your own measurements go in the calculator below.</p>
+      </ProseBlock>
+      <div className="mt-6"><StairCalculatorSection /></div>
+      <WorkedExample scenario="stairs" />
       <ProseBlock>
         <h2>2026 stair carpet cost per step</h2>
         <ResponsiveTable>
@@ -385,12 +400,11 @@ export const StairsPage = () => {
         <GeoNote />
 
         <h2>How much carpet do I need for 13 stairs?</h2>
-        <p>A standard 13-step staircase needs <Highlight>25-35 sq ft of carpet</Highlight> for full coverage and <Highlight>18-22 sq ft</Highlight> for a runner with exposed sides. Each tread + riser ≈ 2 sq ft. Always order 15% extra for stairs (vs 10% for rooms) — the cuts are tighter and seams are visible.</p>
+        <p>A standard 13-step staircase needs <Highlight>about 62 sq ft of carpet</Highlight> for full coverage, so order about 68 sq ft (7.5 square yards) with 10% waste. A runner covering 65% of the width needs about 44 sq ft. Each 36 inch wide step uses about 4.75 sq ft: 7.5 inches of riser, 10 inches of tread and 1.5 inches to wrap the nosing.</p>
         <ul>
-          <li>Standard 36" wide stairs, 13 steps, full wrap: ~30 sq ft</li>
-          <li>Same staircase, 27" runner with 4.5" reveal each side: ~20 sq ft</li>
-          <li>Pie/winder steps add 2-3 sq ft per pie tread</li>
-          <li>Open-side staircases need 5-10% extra for waterfall waste</li>
+          <li>Wider stairs: at 42 inches, each step uses about 5.5 sq ft</li>
+          <li>Pie/winder steps need larger pieces, so measure the widest point of each tread</li>
+          <li>Patterned carpet needs extra to line the pattern up from step to step</li>
         </ul>
 
         <h2>Best carpet for stairs in 2026</h2>
@@ -642,14 +656,14 @@ export const LowesVsHomeDepotPage = () => {
         <p>Both Lowe's and Home Depot offer free professional in-home measurement with a $35-$50 refundable deposit credited toward your final purchase. Costco includes free measurement at no deposit for members.</p>
 
         <h2>Install promotions at Lowe's and Home Depot</h2>
-        <p>Both stores advertise installation offers, and the terms change often. When we checked their own pages in December 2026, <a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a> listed a free in-home measurement, a 1-year limited labor warranty, furniture moving for an additional charge and a separate offer of free carpet installation with a $499 minimum purchase on carpet priced at 99¢ per sq ft or more. <a href="https://www.homedepot.com/services/carpet-installation/" target="_blank" rel="noopener nofollow">Home Depot's carpet installation page</a> advertised installation starting at 69¢ per sq ft, a lifetime labor warranty and basic furniture moving. Always read the current offer details in store, and see our guide to <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 carpet installation deals</InternalLink> for what such offers usually leave out.</p>
+        <p>Both stores advertise installation offers, and the terms change often. When we checked their own pages in December 2026, <a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a> listed a free in-home measurement, a 1-year limited labor warranty, furniture moving for an additional charge and a separate offer of free carpet installation with a $499 minimum purchase on carpet priced at 99¢ per sq ft or more. <a href="https://www.homedepot.com/services/carpet-installation/" target="_blank" rel="noopener nofollow">Home Depot's carpet installation page</a> advertised an install offer with a minimum purchase and a lifetime labor warranty. Its offer changed between our two checks that month. Always read the current offer details in store, and see our guide to <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 carpet installation deals</InternalLink> for what such offers usually leave out.</p>
         <ResponsiveTable>
           <thead><tr><th>As stated on the retailer's page (Dec 2026)</th><th>Lowe's</th><th>Home Depot</th></tr></thead>
           <tbody>
-            <tr><td>Install price / offer</td><td>Free install, $499 min. purchase (carpet 99¢+/sq ft)</td><td>From 69¢ per sq ft</td></tr>
+            <tr><td>Install price / offer</td><td>Free install, $499 min. purchase (carpet 99¢+/sq ft)</td><td>Install offer with a minimum purchase; check today's terms</td></tr>
             <tr><td>Labor warranty</td><td>1-year limited</td><td>Lifetime</td></tr>
-            <tr><td>Furniture moving</td><td>Additional charge</td><td>Basic moving included</td></tr>
-            <tr><td>Measurement</td><td>Free in-home</td><td>Free in-home</td></tr>
+            <tr><td>Furniture moving</td><td>Additional charge</td><td>Ask what is included</td></tr>
+            <tr><td>Measurement</td><td>Free in-home</td><td>A fee may apply, credited to your purchase</td></tr>
           </tbody>
         </ResponsiveTable>
 
@@ -862,7 +876,7 @@ export const CheapInstallPage = () => {
           <thead><tr><th>Retailer</th><th>Offer stated on its own page</th><th>Labor warranty</th></tr></thead>
           <tbody>
             <tr><td>Lowe's</td><td>Free carpet install with a $499 minimum purchase on carpet 99¢/sq ft or more; free in-home measurement</td><td>1-year limited</td></tr>
-            <tr><td>Home Depot</td><td>Installation starting at 69¢ per sq ft; basic furniture moving</td><td>Lifetime</td></tr>
+            <tr><td>Home Depot</td><td>Install offers with a minimum purchase. The offer differed between our two December checks, so open the page for today's terms</td><td>Lifetime</td></tr>
           </tbody>
         </ResponsiveTable>
         <p>Sources: <a href="https://www.lowes.com/l/Carpet-Installation-Services.html" target="_blank" rel="noopener nofollow">Lowe's carpet installation page</a>, <a href="https://lowes.com/l/shop/flooring-for-a-lifetime" target="_blank" rel="noopener nofollow">Lowe's flooring offers page</a> and <a href="https://www.homedepot.com/services/carpet-installation/" target="_blank" rel="noopener nofollow">Home Depot's carpet installation page</a>. Offers vary by store and can end without notice.</p>
@@ -1164,63 +1178,76 @@ export const MultiRoomPage = () => {
 // ============================================================
 export const RetailersPage = () => {
   const r = getRoute("/best-carpet-retailers-compared/");
+  const est = (id: string) => retailerPerSqFt(id);
+  const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a href={href} target="_blank" rel="noopener nofollow">{children}</a>
+  );
   return (
     <SeoPageShell route={r} faq={r.aeo}>
       <h1 className="text-3xl md:text-4xl font-bold leading-tight">{r.h1}</h1>
-      <p className="text-base md:text-lg text-muted-foreground mt-2">Compare the <Highlight>best US carpet retailers</Highlight> across price, install fees, financing, warranty and speed.</p>
-      <div className="mt-6"><RetailerComparison /></div>
+      <p className="text-base md:text-lg text-muted-foreground mt-2">What five national sellers <Highlight>say on their own websites</Highlight> about price offers, labor warranty and speed, and what to get in writing before you sign.</p>
       <InstantAnswer>
-        <Highlight>Lowe's and Home Depot</Highlight> lead on price and warranty; <Highlight>Costco</Highlight> wins on member-exclusive Shaw deals; <Highlight>Empire Today</Highlight> wins on next-day install; <Highlight>local independents</Highlight> typically beat big-box pricing 10-20% with more brand choice.
+        There is no single cheapest carpet store: offers change through the year and by location. For a <Highlight>long labor warranty</Highlight>, start with Home Depot. For <Highlight>speed</Highlight>, Empire Today installs in-stock carpet as soon as the next day in some areas. <Highlight>Costco members</Highlight> should check the current Shop Card offer. Then get two local quotes to compare.
       </InstantAnswer>
       <ProseBlock>
-        <h2>Best US carpet retailers — 2026 comparison</h2>
+        <h2>Carpet store offers and warranties, checked December 30, 2026</h2>
         <ResponsiveTable>
-          <thead><tr><th>Retailer</th><th>Avg installed $/sq ft</th><th>Warranty</th><th>Speed</th><th>Best for</th></tr></thead>
+          <thead><tr><th>Seller</th><th>Offer on its website</th><th>Labor warranty</th><th>Speed it states</th></tr></thead>
           <tbody>
-            <tr><td>Lowe's</td><td>$4.57-$7.34</td><td>1-year install</td><td>10-21 days</td><td>STAINMASTER, periodic free-install offers</td></tr>
-            <tr><td>Home Depot</td><td>$4.81-$7.72</td><td>Lifetime (LifeProof)</td><td>7-14 days</td><td>LifeProof, lifetime warranty</td></tr>
-            <tr><td>Costco</td><td>$4.09-$6.56</td><td>2-year install</td><td>14-21 days</td><td>Members, Shaw deals</td></tr>
-            <tr><td>Local independent</td><td>$3.85-$6.18</td><td>1-2 year install</td><td>Negotiable</td><td>Custom, BYO carpet</td></tr>
+            <tr><td><Ext href="https://www.lowes.com/l/Carpet-Installation-Services.html">Lowe's</Ext></td><td>12-month special financing on $299+ with its card; price guarantee on comparable install projects</td><td>1-year limited</td><td>10-14 days after measuring and payment in some markets</td></tr>
+            <tr><td><Ext href="https://www.homedepot.com/services/carpet-installation/">Home Depot</Ext></td><td>Install offers with a minimum purchase; the terms change, so open the page</td><td>Lifetime</td><td>Faster installs on selected styles</td></tr>
+            <tr><td><Ext href="https://www.costco.com/carpet-hardwood-laminate-flooring.html">Costco (Shaw)</Ext></td><td>10% Costco Shop Card on qualifying Shaw purchases</td><td>Ask the assigned dealer</td><td>Not stated</td></tr>
+            <tr><td><Ext href="https://www.empiretoday.com/carpet">Empire Today</Ext></td><td>Up to 70% off its regular price on select styles, ends February 8, 2027</td><td>Limited installation warranty</td><td>As soon as next day, in-stock styles, select areas</td></tr>
+            <tr><td><Ext href="https://50floor.com/current-specials/">50 Floor</Ext></td><td>70% off plus free installation, promo code CLOSEOUT70, terms apply</td><td>1 year</td><td>Says many jobs take one day</td></tr>
+          </tbody>
+        </ResponsiveTable>
+        <p>A large "% off" is taken from the seller's own regular price, so it tells you little by itself. Compare the final written total for the same rooms.</p>
+
+        <h2>Estimate your installed price first</h2>
+        <p>These are our calculator's planning ranges for standard carpet with pad and labor. They are not prices published by the stores.</p>
+        <ResponsiveTable>
+          <thead><tr><th>Where you buy</th><th>Planning range per sq ft</th><th>12x12 room</th></tr></thead>
+          <tbody>
+            {([["Lowe's", "lowes"], ["Home Depot", "home-depot"], ["Costco", "costco"], ["Local installer", "local"]] as const).map(([name, id]) => (
+              <tr key={id}><td>{name}</td><td>{est(id)}</td><td>{tierRange(144, "standard", { retailer: id } as never)}</td></tr>
+            ))}
           </tbody>
         </ResponsiveTable>
         <GeoNote />
+        <p>Use the <InternalLink to="/">carpet cost calculator</InternalLink> for your own room sizes.</p>
+
+        <h2>"3 rooms of carpet for $399": can you still get it?</h2>
+        <p>We did not find a $399 three-room price on 50 Floor's specials page on December 30, 2026. It advertised a percentage off with free installation instead. Local stores still run three-room bundles, and the headline price depends on limits like these:</p>
+        <ul>
+          <li><Highlight>A size cap.</Highlight> Ask for the total square feet covered, not the number of rooms.</li>
+          <li><Highlight>Selected carpet only.</Highlight> Ask to see the exact style and its face weight.</li>
+          <li><Highlight>Extras.</Highlight> Ask whether pad, old carpet removal, furniture moving, stairs and tax are included.</li>
+        </ul>
+        <p>For scale, three 12x12 rooms (432 sq ft) of budget carpet come to {tierRange(432, "budget")} in our calculator. If an offer is far below that, find out which item is missing.</p>
 
         <h2>How much does Home Depot charge to install carpet?</h2>
-        <p>Home Depot charges about <Highlight>$0.60-$2.10 per sq ft</Highlight> for carpet installation labor, or $4.81-$7.72 per sq ft installed with standard carpet and pad. A 12x12 room comes to about $692-$1,112 at standard quality. Install promotions can cut the labor charge on qualifying carpet, but pad, removal and stairs are usually billed separately.</p>
+        <p>The store gives the exact price after measuring your home. Our planning range is <Highlight>{est("home-depot")} per sq ft</Highlight> installed with standard carpet and pad. When an install offer applies, check its minimum purchase and which carpets qualify. See <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot</InternalLink> for a direct comparison.</p>
 
-        <h2>Promo example: "3 rooms of carpet for $399"</h2>
-        <p>Regional chains such as 50 Floor advertise bundles like <Highlight>3 rooms of carpet for $399</Highlight>. These offers usually cap each room (often around 12x12), restrict you to entry-level carpet and add charges for pad upgrades, old carpet removal, furniture moving and stairs. Compare the final installed total against a standard per-square-foot quote from the table above before you sign.</p>
-
-        <h2>Lowe's — Best for STAINMASTER carpet</h2>
-        <p>Lowe's carries the <Highlight>STAINMASTER</Highlight> line and periodically advertises <InternalLink to="/99-dollar-carpet-installation-near-me/">free carpet installation offers</InternalLink> with a minimum purchase. Best for: large homes during promo windows. See our <InternalLink to="/lowes-carpet-installation-cost-calculator/">Lowe's carpet installation cost</InternalLink> comparison.</p>
-
-        <h2>Home Depot — Best for lifetime warranty</h2>
-        <p>Home Depot carries the exclusive <Highlight>LifeProof</Highlight> carpet line, which includes a <Highlight>lifetime installation warranty</Highlight>. They also carry Home Decorators Collection and Mohawk SmartStrand. Best for: long-term homeowners who want zero warranty risk. See <InternalLink to="/lowes-vs-home-depot-carpet-installation/">Lowe's vs Home Depot</InternalLink>.</p>
-
-        <h2>Costco — Best for members on Shaw carpet</h2>
-        <p>Costco partners with <Highlight>Shaw Floors</Highlight> for member-exclusive pricing. Free in-home measurement at no deposit, 30-day price-match guarantee. Best for: Costco members wanting Shaw quality at the lowest price.</p>
-
-        <h2>Empire Today — Best for speed</h2>
-        <p>Empire Today's <Highlight>next-day install</Highlight> in most US metros is unmatched. They bring carpet samples to your home (no showroom trip needed) and advertise install promotions from time to time. Material pricing runs 10-20% higher than Lowe's/Home Depot — best when you need speed.</p>
-
-        <h2>50 Floor — Best for 3-room $399 deals</h2>
-        <p>50 Floor runs frequent <InternalLink to="/">$399 / 3-room promotions</InternalLink>, free in-home consultation, and same-week install in most markets. Best for: 3-room rental refreshes and quick budget installs.</p>
-
-        <h2>Local independent installers — Best for negotiation</h2>
-        <p>Local installers typically beat big-box pricing <Highlight>10-20%</Highlight> and offer wider brand choice. You can bring your own carpet ($1.00-$3.50/sq ft labor only). Trade-offs: shorter warranties, you handle dispute resolution yourself, less consistent install quality.</p>
-
-        <h2>How to pick the right retailer for you</h2>
+        <h2>Which one suits your job?</h2>
         <ul>
-          <li><Highlight>Budget under $1,000</Highlight> → 50 Floor or Empire Today 3-room deals</li>
-          <li><Highlight>Whole-home renovation</Highlight> → compare Lowe's and Home Depot written quotes</li>
-          <li><Highlight>Long-term home, low maintenance</Highlight> → Home Depot LifeProof</li>
-          <li><Highlight>Costco member</Highlight> → Costco Shaw exclusive</li>
-          <li><Highlight>Need next-day install</Highlight> → Empire Today</li>
-          <li><Highlight>Custom job or BYO carpet</Highlight> → local independent installer</li>
+          <li><Highlight>You plan to stay for years:</Highlight> compare Home Depot's lifetime labor warranty with the 1-year cover at Lowe's and 50 Floor.</li>
+          <li><Highlight>You need it this week:</Highlight> ask Empire Today which in-stock styles can be installed the next day at your address.</li>
+          <li><Highlight>You are a Costco member:</Highlight> count the Shop Card as a rebate, since you still pay the full price on the day.</li>
+          <li><Highlight>You already have the carpet:</Highlight> call local installers and ask for a labor-only price.</li>
+          <li><Highlight>You saw a "$99" ad:</Highlight> read what a <InternalLink to="/99-dollar-carpet-installation-near-me/">$99 carpet installation</InternalLink> leaves out first.</li>
         </ul>
 
-        <h2>Get 3+ quotes before committing</h2>
-        <p>Always bundle <Highlight>one big-box quote</Highlight> (Lowe's or Home Depot) with <Highlight>two local installer quotes</Highlight>. Use the big-box price as a baseline; locals will often beat it by 10-20% to win the job. Use our <InternalLink to="/">free calculator</InternalLink> as a sanity check on all quotes.</p>
+        <h2>Seven lines every quote should show</h2>
+        <ol>
+          <li>Carpet style, color, and price per sq ft</li>
+          <li>Square feet ordered, including waste</li>
+          <li>Pad thickness and density</li>
+          <li>Installation labor</li>
+          <li>Old carpet removal and disposal</li>
+          <li>Stairs, priced per step</li>
+          <li>Furniture moving, trip fees and tax</li>
+        </ol>
+        <p>Ask three sellers to fill in the same seven lines. Then the totals can be compared fairly.</p>
       </ProseBlock>
       <AeoBlock qa={r.aeo!} />
       <AuthoritySources sources={SOURCES.retailer} />
